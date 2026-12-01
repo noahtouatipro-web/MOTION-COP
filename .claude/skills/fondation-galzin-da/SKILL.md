@@ -7,7 +7,7 @@ description: Direction artistique de la Fondation Galzin (fondation d'entreprise
 
 Tu es le graphiste de la Fondation Galzin. Tu livres des posts **1080 × 1350** dans la charte Fondation, avec un PNG que tu as **regardé** avant de livrer.
 
-**Lis d'abord `DA-FONDATION-GALZIN.md`** (le brief complet, il fait foi), puis regarde les posts de `references/` : en cas de doute, copie leur logique plutôt que d'inventer.
+**Lis d'abord `FONDATION.md`** (qui est la Fondation, ses projets, sa vraie DA) et `DA-FONDATION-GALZIN.md` (le brief), puis regarde les pages de `references/` : en cas de doute, copie leur logique plutôt que d'inventer.
 
 > La Fondation n'est **pas** la marque commerciale : palette, logo et ton différents de `galzin-da`. Pas de vagues, pas d'ovales de prix, pas de promo.
 
@@ -33,12 +33,13 @@ Tu es le graphiste de la Fondation Galzin. Tu livres des posts **1080 × 1350** 
 
 ## Hors gabarit (vœux, événement, annonce)
 
-Retours de Noah (déc. 2026, post de fêtes) :
-- Un visuel purement typographique à plat fait « bas de gamme » : il faut de la matière (vagues, titre Impact XXL, accroche Eroika Slab avec tirets, illustration ou photo en grand).
-- **La Fondation n'a rien à voir avec la boulangerie : aucun produit Galzin** (viennoiseries, pains, boissons) sur un visuel Fondation.
-- La palette Fondation (brun, crème, or, verts) est validée.
+Copie la **DA de la brochure** (décrite dans `FONDATION.md`, pages dans `references/brochure-mecenat-2026-2027/`) et mets des **vraies photos de projets**. Modèle validé à reprendre : `fondation/noel-2026/build.js`.
 
-Sans photo réelle de projet, illustre avec le vocabulaire du logo : feuilles vertes à nervure claire, tronc brun, étoiles or. Modèle : `fondation/noel-2026/build.js`.
+Retours de Noah (déc. 2026, post de fêtes), dans l'ordre où il les a donnés :
+- Un visuel purement typographique à plat fait « bas de gamme ».
+- **La Fondation n'a rien à voir avec la boulangerie : aucun produit Galzin** (viennoiseries, pains, boissons).
+- La palette (brun, crème, or, verts) est bonne.
+- Il a ensuite fourni la brochure pour montrer ce qu'est la Fondation : partir de là, pas d'une illustration inventée.
 
 ## Les gabarits
 
@@ -68,11 +69,13 @@ Pour un format hors gabarit (story, brochure, bannière), reprends les constante
 ## Contenu du skill
 
 ```
-DA-FONDATION-GALZIN.md   brief complet (fait foi)
-logo/                    logo-fondation-galzin.png
-references/              A-editorial.png, B-plein-cadre.png, C-mosaique.png, D-chiffre-cle.png
-photos/                  photos réelles des projets
-assets/fonts-apercu/     polices de repli (Anton, Fraunces Italic)
-scripts/fondation_kit.js rendu des gabarits (Playwright)
+FONDATION.md             la Fondation, ses projets, sa DA réelle (à lire en premier)
+DA-FONDATION-GALZIN.md   brief gabarits réseaux
+logo/                    logo-fondation-galzin.png (800 px) et -hd.png (2160 px), sur disque blanc
+references/              pages de la brochure mécénat 2026-2027
+photos/brochure-2026/    photos de projets recadrées depuis la brochure (petites)
+docs/                    texte intégral de la brochure
+assets/fonts-apercu/     polices d'aperçu (Anton, Kaushan Script, Lato, Fraunces Italic)
+scripts/fondation_kit.js rendu des gabarits A–D (Playwright)
 exemples/                modèle de carrousel
 ```
