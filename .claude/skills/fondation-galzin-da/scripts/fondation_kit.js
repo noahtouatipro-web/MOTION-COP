@@ -148,33 +148,6 @@ ${logo()}
 </body>`;
   },
 
-  // E · Vœux — fêtes de fin d'année, nouvelle année (sans photo, ciel étoilé)
-  E(v) {
-    const etoile = (x, y, r, fill, o = 1) => {
-      const k = r * 0.22;
-      return `<path transform="translate(${x} ${y})" fill="${fill}" opacity="${o}" d="M0 ${-r}Q${k} ${-k} ${r} 0Q${k} ${k} 0 ${r}Q${-k} ${k} ${-r} 0Q${-k} ${-k} 0 ${-r}Z"/>`;
-    };
-    const ciel = [
-      [540, 190, 150, C.or], [170, 90, 34, C.creme, .9], [860, 70, 44, C.creme, .9], [330, 300, 26, C.creme, .6],
-      [770, 300, 30, C.creme, .7], [60, 250, 18, C.creme, .5], [960, 220, 20, C.creme, .5], [300, 110, 14, C.creme, .45],
-      [700, 120, 16, C.creme, .5],
-    ].map((e) => etoile(...e)).join('');
-    const points = [[240, 215, 8], [820, 180, 9], [450, 60, 6], [640, 345, 7], [45, 110, 6], [985, 100, 6]]
-      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.vert}"/>`).join('');
-    return `<body style="background:${C.brun};color:${C.creme}">
-${logo()}
-<p class="accroche" style="position:absolute;right:${M}px;top:${M}px;height:195px;width:600px;display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:46px;color:${C.or}">${txt(v.accroche)}</p>
-<svg style="position:absolute;left:${M - 30}px;top:${M + 195 + 20}px" width="${W - 2 * M + 60}" height="390" viewBox="0 0 1030 390">${ciel}${points}</svg>
-<div style="position:absolute;left:${M}px;right:${M}px;bottom:${M + 74}px">
-  <h1 class="titre" data-fit="3" style="font-size:124px;line-height:1.1">${txt(v.titre)}</h1>
-  <p class="courant" data-fit="3" style="margin-top:26px;max-width:860px">${txt(v.texte)}</p>
-</div>
-<div class="label" style="position:absolute;left:${M}px;right:${M}px;bottom:${M - 34}px;height:58px;border-top:2px solid ${C.creme};display:flex;align-items:flex-end;justify-content:space-between;font-size:24px">
-  <span>Fondation Galzin</span>
-  <span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${C.vert};margin-right:10px"></span>Sous l'égide de la Fondation de France</span>
-</div>
-</body>`;
-  },
 };
 
 // Réduit le corps d'un texte tant qu'il dépasse son nombre de lignes max (data-fit) ou la largeur.
@@ -205,7 +178,7 @@ function controle(v, i) {
   fs.mkdirSync(out, { recursive: true });
   const slug = (spec.projet || 'projet').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ver = 'v' + String(spec.version || 1).padStart(2, '0');
-  const noms = { A: 'editorial', B: 'plein-cadre', C: 'mosaique', D: 'chiffre-cle', E: 'voeux' };
+  const noms = { A: 'editorial', B: 'plein-cadre', C: 'mosaique', D: 'chiffre-cle' };
 
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
@@ -213,7 +186,7 @@ function controle(v, i) {
   const vus = {};
   for (const [i, v] of (spec.visuels || []).entries()) {
     const g = String(v.gabarit || '').toUpperCase();
-    if (!G[g]) { warn(`Visuel ${i + 1} : gabarit « ${v.gabarit} » inconnu (A, B, C, D ou E).`); continue; }
+    if (!G[g]) { warn(`Visuel ${i + 1} : gabarit « ${v.gabarit} » inconnu (A, B, C ou D).`); continue; }
     controle(v, i);
     vus[g] = (vus[g] || 0) + 1;
     const nom = `fondation_${slug}_${g}-${noms[g]}${vus[g] > 1 ? '-' + vus[g] : ''}_${ver}`;
