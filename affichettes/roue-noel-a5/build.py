@@ -51,13 +51,69 @@ DEFS = f"""
   </defs>"""
 
 
+VECTORISE = True   # True : textes convertis en tracés (rendu identique partout, sans polices installées)
+FONTS = HERE.parents[1] / "videos/galzin-baguette/assets/fonts"
+_FICHIERS = {(BEBAS, False): "bebas-neue-latin-400-normal.woff2", (CRIMSON, False): "crimson-pro-latin-700-normal.woff2",
+             (CRIMSON, True): "crimson-pro-latin-600-italic.woff2", (SCRIPT, False): "dancing-script-latin-700-normal.woff2"}
+_cache = {}
+
+
+def _police(font, italic):
+    k = (font, italic)
+    if k not in _cache:
+        from fontTools.ttLib import TTFont
+        f = TTFont(FONTS / _FICHIERS[k])
+        _cache[k] = (f, f.getGlyphSet(), f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm)
+    return _cache[k]
+
+
+def _traces(x, y, txt, size, font, anchor, italic, spacing):
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    f, gs, cmap, hmtx, upm = _police(font, italic)
+    k = size / upm
+    noms = []
+    for ch in str(txt):
+        g = cmap.get(ord(ch)) or cmap.get(ord(" " if ch == NB else ch))
+        if g is None:
+            raise SystemExit(f"glyphe manquant {ch!r} dans {font}")
+        noms.append(g)
+    larg = sum(hmtx[g][0] * k + spacing for g in noms) - spacing
+    cur = x - {"middle": larg / 2, "end": larg, "start": 0}[anchor]
+    d = []
+    for g in noms:
+        pen = SVGPathPen(gs, lambda v: f"{v:.1f}")
+        gs[g].draw(TransformPen(pen, (k, 0, 0, -k, cur, y)))
+        d.append(pen.getCommands())
+        cur += hmtx[g][0] * k + spacing
+    return "".join(d)
+
+
 def t(x, y, txt, size, fill, font=BEBAS, anchor="middle", italic=False, weight=None, rot=0, spacing=0):
+    if VECTORISE:
+        tr = f' transform="rotate({rot} {x:.0f} {y:.0f})"' if rot else ""
+        return f'<path d="{_traces(x, y, txt, size, font, anchor, italic, spacing)}" fill="{fill}"{tr}/>'
     a = ' font-style="italic"' if italic else ""
     a += f' font-weight="{weight}"' if weight else ""
     a += f' letter-spacing="{spacing}"' if spacing else ""
     a += f' transform="rotate({rot} {x:.0f} {y:.0f})"' if rot else ""
     return (f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-family="{font}" '
             f'font-size="{size:.0f}" fill="{fill}"{a}>{escape(str(txt), quote=False)}</text>')
+
+
+def rogne(pts):
+    """Rogne un polygone convexe au format de la page (rien ne dépasse du plan de travail)."""
+    for axe, lim, garde in ((0, 0, 1), (0, W, -1), (1, 0, 1), (1, H, -1)):
+        out = []
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            da, db = (a[axe] - lim) * garde, (b[axe] - lim) * garde
+            if da >= 0:
+                out.append(a)
+            if (da >= 0) != (db >= 0):
+                u = da / (da - db)
+                out.append((a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])))
+        pts = out
+    return "M" + " L".join(f"{px:.0f} {py:.0f}" for px, py in pts) + "Z" if pts else ""
 
 
 def titre(x, y, txt, size, fill=CREAM, **k):
@@ -74,8 +130,10 @@ def fond(cy=945):
     o.append('<g id="RAYONS">')
     for i in range(24):
         a0, a1 = math.radians(i * 15 - 3.75), math.radians(i * 15 + 3.75)
-        o.append(f'<path d="M740 {cy} L{740 + 2000 * math.cos(a0):.0f} {cy + 2000 * math.sin(a0):.0f} '
-                 f'L{740 + 2000 * math.cos(a1):.0f} {cy + 2000 * math.sin(a1):.0f}Z" fill="url(#Rayon)"/>')
+        d = rogne([(740, cy), (740 + 2600 * math.cos(a0), cy + 2600 * math.sin(a0)),
+                   (740 + 2600 * math.cos(a1), cy + 2600 * math.sin(a1))])
+        if d:
+            o.append(f'<path d="{d}" fill="url(#Rayon)"/>')
     o.append('</g></g>')
     return "".join(o)
 
@@ -101,7 +159,7 @@ def sapins(seed, hmax=250, trou=None):
         w, h = r.uniform(170, 250), r.uniform(hmax * .5, hmax)
         cx = x + w / 2
         if not (trou and trou[0] < cx < trou[1]):
-            o.append(f'<path d="M{x:.0f} {H} L{cx:.0f} {H - h:.0f} L{x + w:.0f} {H}Z" fill="{GREEN if i % 2 else GREEN2}"/>')
+            o.append(f'<path d="{rogne([(x, H), (cx, H - h), (x + w, H)])}" fill="{GREEN if i % 2 else GREEN2}"/>')
         x += w * .62
         i += 1
     return "".join(o) + "</g>"
@@ -285,7 +343,8 @@ def prop3():
 
 
 if __name__ == "__main__":
-    for i, f in enumerate((prop1, prop2, prop3), 1):
-        p = HERE / f"galzin-roue-noel-A5-prop{i}.svg"
-        p.write_text(f(), encoding="utf-8")
-        print(p.name, f"{p.stat().st_size / 1024:.0f} Ko")
+    for VECTORISE, suffixe in ((True, ""), (False, "-textes-modifiables")):
+        for i, f in enumerate((prop1, prop2, prop3), 1):
+            p = HERE / f"galzin-roue-noel-A5-prop{i}{suffixe}.svg"
+            p.write_text(f(), encoding="utf-8")
+            print(p.name, f"{p.stat().st_size / 1024:.0f} Ko")
