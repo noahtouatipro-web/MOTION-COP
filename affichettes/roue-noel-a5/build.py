@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""PLV vitrine A5 « La Roue de Noël » — 3 propositions (DA Noël 2026, skill galzin-noel).
+
+usage : python3 build.py   → galzin-roue-noel-A5-prop{1,2,3}.svg
+Le QR code officiel se place dans `qr/qr-roue-noel.png` (ou .svg) : s'il est présent il est
+incrusté tel quel, sinon un emplacement « QR À PLACER » est dessiné.
+1 unité = 0,1 mm (A5 = 1480 × 2100).
+"""
+import base64
+import math
+import random
+import sys
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1] / ".claude/skills/galzin-da/scripts"))
+from galzin_kit import logo  # noqa: E402
+
+W, H = 1480, 2100
+NOEL, NOEL2, NOEL3, NOEL4 = "#c8162f", "#8e0d1c", "#5a0812", "#3d050c"
+CREAM, INK, BROWN2 = "#fdf0e2", "#2a1d14", "#3c1f0e"
+GOLD, GOLD2, YELLOW = "#c99a4a", "#e3a35a", "#ffcc4d"
+GREEN, GREEN2, RED = "#1f6b3a", "#124a27", "#e2132b"
+BEBAS, CRIMSON, SCRIPT = "Bebas Neue", "Crimson Pro", "Dancing Script"
+NB = " "
+
+DEFS = f"""
+  <defs>
+    <radialGradient id="FondNoel" gradientUnits="userSpaceOnUse" cx="740" cy="945" r="1400">
+      <stop offset="0" stop-color="{NOEL}"/><stop offset=".5" stop-color="{NOEL2}"/>
+      <stop offset=".85" stop-color="{NOEL3}"/><stop offset="1" stop-color="{NOEL4}"/>
+    </radialGradient>
+    <radialGradient id="Rayon" gradientUnits="userSpaceOnUse" cx="740" cy="945" r="1250">
+      <stop offset=".1" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="Or" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="{YELLOW}"/>
+      <stop offset=".75" stop-color="{GOLD2}"/><stop offset="1" stop-color="{GOLD}"/>
+    </linearGradient>
+    <linearGradient id="OrPlat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8662d"/><stop offset=".5" stop-color="{YELLOW}"/><stop offset="1" stop-color="{GOLD2}"/>
+    </linearGradient>
+    <linearGradient id="Sapin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a8a4c"/><stop offset="1" stop-color="{GREEN2}"/>
+    </linearGradient>
+    <linearGradient id="RougePill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{RED}"/><stop offset="1" stop-color="{NOEL2}"/>
+    </linearGradient>
+    <linearGradient id="Niche" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{NOEL4}"/><stop offset="1" stop-color="{NOEL2}"/>
+    </linearGradient>
+  </defs>"""
+
+
+def t(x, y, txt, size, fill, font=BEBAS, anchor="middle", italic=False, weight=None, rot=0, spacing=0):
+    a = ' font-style="italic"' if italic else ""
+    a += f' font-weight="{weight}"' if weight else ""
+    a += f' letter-spacing="{spacing}"' if spacing else ""
+    a += f' transform="rotate({rot} {x:.0f} {y:.0f})"' if rot else ""
+    return (f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-family="{font}" '
+            f'font-size="{size:.0f}" fill="{fill}"{a}>{escape(str(txt), quote=False)}</text>')
+
+
+def titre(x, y, txt, size, fill=CREAM, **k):
+    """Titre Bebas Neue avec ombre dure bordeaux décalée (effet « sticker »), sans filtre."""
+    return t(x, y + size * .05, txt, size, NOEL4, **k) + t(x, y, txt, size, fill, **k)
+
+
+def manuscrit(x, y, txt, size, **k):
+    return t(x + 3, y + 5, txt, size, NOEL4, SCRIPT, weight=700, **k) + t(x, y, txt, size, YELLOW, SCRIPT, weight=700, **k)
+
+
+def fond(cy=945):
+    o = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="url(#FondNoel)"/>']
+    o.append('<g id="RAYONS">')
+    for i in range(24):
+        a0, a1 = math.radians(i * 15 - 3.75), math.radians(i * 15 + 3.75)
+        o.append(f'<path d="M740 {cy} L{740 + 2000 * math.cos(a0):.0f} {cy + 2000 * math.sin(a0):.0f} '
+                 f'L{740 + 2000 * math.cos(a1):.0f} {cy + 2000 * math.sin(a1):.0f}Z" fill="url(#Rayon)"/>')
+    o.append('</g></g>')
+    return "".join(o)
+
+
+def neige(seed, eviter=()):
+    r = random.Random(seed)
+    o = ['<g id="NEIGE">']
+    n = 0
+    while n < 46:
+        x, y, s = r.uniform(30, W - 30), r.uniform(150, H - 200), r.uniform(4, 10)
+        if any(x0 - 20 < x < x1 + 20 and y0 - 20 < y < y1 + 20 for x0, y0, x1, y1 in eviter):
+            continue
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{s:.1f}" fill="#ffffff" opacity="{r.uniform(.35, .85):.2f}"/>')
+        n += 1
+    return "".join(o) + "</g>"
+
+
+def sapins(seed, hmax=250, trou=None):
+    r = random.Random(seed)
+    o = ['<g id="SAPINS">']
+    x, i = -60, 0
+    while x < W + 40:
+        w, h = r.uniform(170, 250), r.uniform(hmax * .5, hmax)
+        cx = x + w / 2
+        if not (trou and trou[0] < cx < trou[1]):
+            o.append(f'<path d="M{x:.0f} {H} L{cx:.0f} {H - h:.0f} L{x + w:.0f} {H}Z" fill="{GREEN if i % 2 else GREEN2}"/>')
+        x += w * .62
+        i += 1
+    return "".join(o) + "</g>"
+
+
+def guirlande(n=5, y0=18, creux=95):
+    cols = [YELLOW, RED, "#3fae5a", CREAM]
+    pas = W / n
+    d = f"M0 {y0}"
+    amp = []
+    for i in range(n):
+        xa, xb = i * pas, (i + 1) * pas
+        d += f" Q{(xa + xb) / 2:.0f} {y0 + 2 * creux} {xb:.0f} {y0}"
+        for k in (1, 2, 3, 4):
+            u = k / 5
+            px = (1 - u) ** 2 * xa + 2 * u * (1 - u) * (xa + xb) / 2 + u * u * xb
+            py = (1 - u) ** 2 * y0 + 2 * u * (1 - u) * (y0 + 2 * creux) + u * u * y0
+            amp.append((px, py))
+    o = [f'<g id="GUIRLANDE"><path d="{d}" fill="none" stroke="{BROWN2}" stroke-width="7"/>']
+    for j, (px, py) in enumerate(amp):
+        c = cols[j % 4]
+        o.append(f'<circle cx="{px:.0f}" cy="{py + 30:.0f}" r="34" fill="{c}" opacity=".22"/>'
+                 f'<rect x="{px - 9:.0f}" y="{py - 4:.0f}" width="18" height="16" fill="{BROWN2}"/>'
+                 f'<ellipse cx="{px:.0f}" cy="{py + 32:.0f}" rx="17" ry="24" fill="{c}"/>'
+                 f'<ellipse cx="{px - 5:.0f}" cy="{py + 24:.0f}" rx="4" ry="8" fill="#ffffff" opacity=".6"/>')
+    return "".join(o) + "</g>"
+
+
+def pill(cx, cy, w, h, txt, size, style="vert", rot=0):
+    fill, stroke, col = {"vert": ("url(#Sapin)", GOLD2, CREAM), "rouge": ("url(#RougePill)", GOLD2, CREAM),
+                         "or": ("url(#Or)", NOEL2, NOEL2)}[style]
+    g = (f'<rect x="{cx - w / 2:.0f}" y="{cy - h / 2 + 10:.0f}" width="{w}" height="{h}" rx="{h / 2:.0f}" fill="{NOEL4}"/>'
+         f'<rect x="{cx - w / 2:.0f}" y="{cy - h / 2:.0f}" width="{w}" height="{h}" rx="{h / 2:.0f}" fill="{fill}" '
+         f'stroke="{stroke}" stroke-width="8"/>' + t(cx, cy + size * .36, txt, size, col, spacing=2))
+    return f'<g transform="rotate({rot} {cx} {cy})">{g}</g>' if rot else g
+
+
+def qr(x, y, s):
+    """QR officiel si le fichier existe, sinon emplacement réservé (à remplacer, calque QR)."""
+    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml")):
+        f = HERE / "qr" / f"qr-roue-noel.{ext}"
+        if f.exists():
+            data = base64.b64encode(f.read_bytes()).decode()
+            return (f'<g id="QR"><image x="{x}" y="{y}" width="{s}" height="{s}" '
+                    f'xlink:href="data:{mime};base64,{data}"/></g>')
+    c = x + s / 2
+    return (f'<g id="QR"><rect x="{x}" y="{y}" width="{s}" height="{s}" fill="#ffffff" stroke="{NOEL2}" '
+            f'stroke-width="5" stroke-dasharray="22 14"/>'
+            + t(c, y + s / 2 - 10, "VOTRE QR CODE", s * .11, NOEL2)
+            + t(c, y + s / 2 + s * .1, "(à placer ici, inchangé)", s * .062, INK, CRIMSON, italic=True, weight=600) + "</g>")
+
+
+def carte(x, y, w, h, rx=30):
+    return (f'<rect x="{x + 8}" y="{y + 22}" width="{w}" height="{h}" rx="{rx}" fill="{NOEL4}" opacity=".55"/>'
+            f'<rect x="{x - 14}" y="{y - 14}" width="{w + 28}" height="{h + 28}" rx="{rx + 14}" fill="{GREEN}"/>'
+            f'<rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{h + 12}" rx="{rx + 6}" fill="{GOLD2}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{CREAM}"/>')
+
+
+def mentions(y, lignes, size=34, x=740, anchor="middle"):
+    return "".join(t(x, y + i * size * 1.22, l, size, CREAM, CRIMSON, anchor=anchor, italic=True, weight=600)
+                   for i, l in enumerate(lignes))
+
+
+MENTIONS = [f"1 partie par jour avec votre carte de fidélité Galzin, jusqu'au 24 décembre.",
+            "Dans la limite des stocks, selon l'assortiment de la boutique."]
+
+
+def svg(body, title):
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" '
+            f'xmlns:xlink="http://www.w3.org/1999/xlink" width="{W / 10}mm" height="{H / 10}mm" '
+            f'viewBox="0 0 {W} {H}">\n  <title>{title}</title>{DEFS}\n{body}\n</svg>\n')
+
+
+# --- Proposition 1 : le QR au cœur de la roue --------------------------------------------
+def prop1():
+    cx, cy, R = 740, 1400, 545
+    cols = [NOEL, CREAM, GREEN, GOLD2]
+    roue = [f'<g id="ROUE"><circle cx="{cx}" cy="{cy + 22}" r="{R + 34}" fill="{NOEL4}" opacity=".6"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{R + 34}" fill="url(#OrPlat)" stroke="{BROWN2}" stroke-width="8"/>']
+    for i in range(10):
+        a0, a1 = math.radians(i * 36 - 90), math.radians(i * 36 - 54)
+        roue.append(f'<path d="M{cx} {cy} L{cx + R * math.cos(a0):.1f} {cy + R * math.sin(a0):.1f} '
+                    f'A{R} {R} 0 0 1 {cx + R * math.cos(a1):.1f} {cy + R * math.sin(a1):.1f}Z" '
+                    f'fill="{cols[i % 4]}" stroke="{BROWN2}" stroke-width="5"/>')
+    for i in range(20):
+        a = math.radians(i * 18 - 90)
+        roue.append(f'<circle cx="{cx + (R + 17) * math.cos(a):.1f}" cy="{cy + (R + 17) * math.sin(a):.1f}" r="9" '
+                    f'fill="{CREAM if i % 2 else NOEL}"/>')
+    roue.append(f'<path d="M{cx - 62} {cy - R - 78} L{cx + 62} {cy - R - 78} L{cx} {cy - R + 48}Z" fill="url(#Or)" '
+                f'stroke="{BROWN2}" stroke-width="8" stroke-linejoin="round"/>'
+                f'<circle cx="{cx}" cy="{cy - R - 62}" r="20" fill="{NOEL}" stroke="{BROWN2}" stroke-width="6"/></g>')
+    s = 600
+    body = [fond(cy), neige(11, [(cx - R - 40, cy - R - 40, cx + R + 40, cy + R + 40)]), guirlande(),
+            sapins(3, 210), "".join(roue),
+            '<g id="CARTE_QR">', carte(cx - s / 2 - 30, cy - s / 2 - 30, s + 60, s + 60), qr(cx - s / 2, cy - s / 2, s), '</g>',
+            '<g id="TEXTES">',
+            manuscrit(740, 300, "Maison Galzin vous offre", 96),
+            titre(740, 560, "LA ROUE DE NOËL", 236, "url(#Or)", spacing=4),
+            pill(740, 700, 1240, 130, f"SCANNEZ, TOURNEZ{NB}: 100{NB}% GAGNANT{NB}!", 86, "vert"),
+            '</g>',
+            '<g id="PASTILLE_REMISE">', pill(1125, 885, 610, 140, f"JUSQU'À -30{NB}%", 100, "or", rot=8), '</g>',
+            '<g id="LOGO_MENTIONS">', logo(40, 1850, 210),
+            f'<rect x="270" y="1985" width="1210" height="115" fill="{NOEL4}" opacity=".78"/>',
+            mentions(2030, MENTIONS, 33, 290, "start"), '</g>']
+    return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 1 (la roue)")
+
+
+# --- Proposition 2 : la porte du calendrier de l'Avent (composition du visuel d'origine) ---
+def prop2():
+    nx, ny, s = 430, 1010, 620          # QR
+    x0, y0, x1, y1 = nx - 70, ny - 70, nx + s + 70, ny + s + 70   # niche
+    porte = (f'<g id="PORTE"><rect x="{x0 - 22}" y="{y0 - 22}" width="{x1 - x0 + 44}" height="{y1 - y0 + 44}" fill="{GOLD2}"/>'
+             f'<rect x="{x0 - 12}" y="{y0 - 12}" width="{x1 - x0 + 24}" height="{y1 - y0 + 24}" fill="{GREEN2}"/>'
+             f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="url(#Niche)"/>'
+             f'<path d="M{x0} {y0} L{x1} {y0} L{x1} {y0 + 60} L{x0 + 60} {y0 + 60} L{x0 + 60} {y1} L{x0} {y1}Z" '
+             f'fill="{NOEL4}" opacity=".55"/>'
+             # battant ouvert vers la gauche, en perspective
+             f'<path d="M{x0 - 12} {y0 - 12} L70 {y0 - 150} L70 {y1 + 150} L{x0 - 12} {y1 + 12}Z" fill="url(#Sapin)" '
+             f'stroke="{GOLD2}" stroke-width="10" stroke-linejoin="round"/>'
+             f'<path d="M{x0 - 52} {y0 + 40} L112 {y0 - 80} L112 {y1 + 80} L{x0 - 52} {y1 - 40}Z" fill="none" '
+             f'stroke="{GOLD2}" stroke-width="5" opacity=".7"/>'
+             f'<circle cx="118" cy="{(y0 + y1) / 2:.0f}" r="20" fill="url(#Or)" stroke="{BROWN2}" stroke-width="5"/>'
+             + t(212, (y0 + y1) / 2 + 95, "1", 300, "url(#Or)") + '</g>')
+    body = [fond(1320), neige(5, [(x0 - 30, y0 - 30, x1 + 30, y1 + 30)]), guirlande(), sapins(8, 200, (560, 920)), porte,
+            '<g id="CARTE_QR">', carte(nx - 28, ny - 28, s + 56, s + 56, 26), qr(nx, ny, s), '</g>',
+            '<g id="TEXTES">',
+            manuscrit(740, 330, "Le calendrier", 150),
+            titre(740, 640, "DE L'AVENT", 370, "url(#Or)", spacing=4),
+            t(740, 745, "Scannez et tournez la roue :", 66, CREAM, CRIMSON, italic=True, weight=600),
+            t(740, 825, f"une remise à gagner chaque jour{NB}!", 66, CREAM, CRIMSON, italic=True, weight=600),
+            '</g>',
+            '<g id="PASTILLES">', pill(1190, 935, 480, 120, f"100{NB}% GAGNANT", 84, "vert", rot=6),
+            pill(1165, 1800, 560, 130, f"JUSQU'À -30{NB}%", 92, "or", rot=-6), '</g>',
+            '<g id="LOGO_MENTIONS">', logo(645, 1785, 190),
+            f'<rect x="0" y="1990" width="{W}" height="110" fill="{NOEL4}" opacity=".78"/>',
+            mentions(2035, MENTIONS, 33), '</g>']
+    return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 2 (porte de l'Avent)")
+
+
+# --- Proposition 3 : 1 · 2 · 3, le mode d'emploi en trois mots --------------------------------
+def prop3():
+    def badge(cx, cy, n):
+        return (f'<circle cx="{cx}" cy="{cy + 10}" r="82" fill="{NOEL4}"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="82" fill="url(#Or)" stroke="{NOEL3}" stroke-width="12"/>'
+                + t(cx, cy + 50, n, 140, NOEL2))
+    s = 560
+    kx, ky, kw, kh = 770, 1165, 640, 780    # ticket
+    ticket = (carte(kx, ky, kw, kh)
+              + t(kx + kw / 2, ky + 95, "SCANNEZ-MOI", 104, NOEL2, spacing=3)
+              + f'<line x1="{kx + 40}" y1="{ky + 128}" x2="{kx + kw - 40}" y2="{ky + 128}" stroke="{NOEL}" '
+                f'stroke-width="5" stroke-dasharray="16 12"/>'
+              + f'<circle cx="{kx}" cy="{ky + 128}" r="20" fill="{NOEL2}"/><circle cx="{kx + kw}" cy="{ky + 128}" r="20" fill="{NOEL2}"/>'
+              + qr(kx + (kw - s) / 2, ky + 180, s))
+    body = [fond(900), neige(21, [(kx - 30, ky - 30, kx + kw + 30, ky + kh + 30)]), guirlande(), sapins(14, 230),
+            '<g id="TEXTES">',
+            manuscrit(640, 310, "La Roue de Noël Galzin", 104),
+            badge(150, 478, "1"), titre(260, 560, "SCANNEZ", 250, anchor="start", spacing=3),
+            badge(150, 718, "2"), titre(260, 800, "TOURNEZ", 250, anchor="start", spacing=3),
+            badge(150, 958, "3"), titre(260, 1040, "GAGNEZ !", 250, "url(#Or)", anchor="start", spacing=3),
+            '</g>',
+            '<g id="PASTILLES">', pill(390, 1400, 620, 150, f"100{NB}% GAGNANT", 112, "vert", rot=-5),
+            t(390, 1610, "Jusqu'à", 80, CREAM, CRIMSON, italic=True, weight=600),
+            titre(390, 1830, f"-30{NB}%", 270, "url(#Or)"),
+            '</g>',
+            '<g id="TICKET_QR">', ticket, '</g>',
+            '<g id="LOGO_MENTIONS">', logo(1250, 175, 185),
+            f'<rect x="0" y="1990" width="{W}" height="110" fill="{NOEL4}" opacity=".78"/>',
+            mentions(2035, MENTIONS, 33), '</g>']
+    return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 3 (scannez, tournez, gagnez)")
+
+
+if __name__ == "__main__":
+    for i, f in enumerate((prop1, prop2, prop3), 1):
+        p = HERE / f"galzin-roue-noel-A5-prop{i}.svg"
+        p.write_text(f(), encoding="utf-8")
+        print(p.name, f"{p.stat().st_size / 1024:.0f} Ko")
