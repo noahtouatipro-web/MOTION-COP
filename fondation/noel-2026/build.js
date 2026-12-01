@@ -1,5 +1,6 @@
-// Post de fêtes Fondation Galzin — codes de la DA Galzin (vagues, Impact XXL, Eroika Slab + tirets,
-// photos détourées qui débordent) dans la palette Fondation.
+// Post de fêtes Fondation Galzin — palette Fondation, vagues, Impact XXL, Eroika Slab + tirets.
+// Aucun produit de boulangerie : la Fondation n'a rien à voir avec les boutiques.
+// Illustration tirée du logo : sapin de feuilles vertes, tronc brun, étoile or.
 // usage : node build.js [--x2]
 const fs = require('fs');
 const path = require('path');
@@ -8,11 +9,6 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const F = path.join(ROOT, '.claude/skills/galzin-da/assets/fonts-apercu');
 const LOGO = path.join(ROOT, '.claude/skills/fondation-galzin-da/logo/logo-fondation-galzin.png');
-const IMG = {
-  brioche: 'videos/galzin-affiches/assets/img/brioche.png',
-  chocolat: 'affichettes/boissons-folliet/images/chocolat-chaud.png',
-  baba: 'videos/galzin-affiches/assets/img/baba.png',
-};
 const C = { brun: '#4A2716', brunFonce: '#341A0D', creme: '#FBF6EC', or: '#F6B331', vert: '#8DB43A', vertFonce: '#5E7F25', vertTendre: '#C9DB9E' };
 const W = 1080, H = 1350;
 const u = (p) => 'file://' + encodeURI(path.isAbsolute(p) ? p : path.join(ROOT, p));
@@ -20,22 +16,33 @@ const u = (p) => 'file://' + encodeURI(path.isAbsolute(p) ? p : path.join(ROOT, 
 // pseudo-aléatoire déterministe
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// branche de sapin : tige courbe + aiguilles
-function branche(x, y, len, angle, flip = 1) {
-  let s = '';
-  const n = Math.round(len / 9);
-  for (let i = 2; i < n; i++) {
-    const t = i / n, px = t * len, py = flip * 46 * t * t;
-    const L = 78 * (1 - t * 0.55);
-    for (const sg of [-1, 1]) {
-      const a = (sg * (52 + rnd() * 10)) * Math.PI / 180;
-      const col = rnd() > 0.5 ? C.vertFonce : C.vert;
-      s += `<path d="M${px.toFixed(1)} ${py.toFixed(1)}l${(Math.cos(a) * L).toFixed(1)} ${(Math.sin(a) * L).toFixed(1)}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`;
+// feuille du logo : amande pointue + nervure claire
+function feuille(x, y, L, angle, col, fond = '#FFFDF8') {
+  const w = L * 0.34;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})"><path fill="${col}" d="M0 0C${L * 0.25} ${-w} ${L * 0.7} ${-w * 0.8} ${L} 0C${L * 0.7} ${w * 0.8} ${L * 0.25} ${w} 0 0Z"/><path fill="${fond}" d="M${L * 0.1} 0L${L * 0.72} ${-L * 0.035}L${L * 0.72} ${L * 0.035}Z"/></g>`;
+}
+// sapin : rangées de feuilles en éventail, tronc brun
+function sapin(cx, top, rows, dx, dy, L) {
+  let s = `<path fill="${C.brun}" d="M${cx - 26} ${top + rows * dy + L * 0.2}h52l10 ${L * 1.05}h-72z"/>`;
+  for (let r = rows - 1; r >= 0; r--) {
+    for (let i = 0; i <= r; i++) {
+      const x = cx + (i - r / 2) * dx, k = r ? (i - r / 2) / (rows / 2) : 0;
+      s += feuille(x, top + r * dy, L * (0.9 + rnd() * 0.25), 90 - k * 40 + (rnd() - 0.5) * 8, (i + r) % 2 ? C.vert : C.vertFonce);
     }
   }
-  s += `<path d="M0 0Q${len / 2} 0 ${len} ${flip * 46}" fill="none" stroke="${C.vertFonce}" stroke-width="9" stroke-linecap="round"/>`;
+  return s;
+}
+// rameau : tige courbe garnie de feuilles (comme les arcs du logo)
+function rameau(x, y, len, angle, flip) {
+  let s = `<path d="M0 0Q${len / 2} ${flip * -40} ${len} ${flip * -10}" fill="none" stroke="${C.brun}" stroke-width="5" stroke-linecap="round"/>`;
+  const n = 6;
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, px = t * len, py = flip * (-80 * t * (1 - t) - 10 * t * t);
+    s += feuille(px, py, 74 - t * 18, -48, i % 2 ? C.vert : C.vertFonce) + feuille(px - 18, py, 70 - t * 18, 52, i % 2 ? C.vertFonce : C.vert);
+  }
   return `<g transform="translate(${x} ${y}) rotate(${angle})">${s}</g>`;
 }
+const cadeau = (x, y, w, h, col, ruban) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${col}"/><rect x="${x - 8}" y="${y - 6}" width="${w + 16}" height="${h * 0.26}" rx="8" fill="${col}"/><rect x="${x - 8}" y="${y - 6 + h * 0.26}" width="${w + 16}" height="5" fill="${C.brunFonce}" opacity=".18"/><rect x="${x + w / 2 - 11}" y="${y - 6}" width="22" height="${h + 6}" fill="${ruban}"/><path fill="none" stroke="${ruban}" stroke-width="9" stroke-linecap="round" d="M${x + w / 2} ${y - 8}c-34 -44 -66 -8 0 0c34 -44 66 -8 0 0"/>`;
 const etoile = (x, y, r, fill, o = 1) => { const k = r * 0.2; return `<path transform="translate(${x} ${y})" fill="${fill}" opacity="${o}" d="M0 ${-r}Q${k} ${-k} ${r} 0Q${k} ${k} 0 ${r}Q${-k} ${k} ${-r} 0Q${-k} ${-k} 0 ${-r}Z"/>`; };
 const boule = (x, y, r, fil) => `<path d="M${x} ${y - r - fil}V${y - r}" stroke="${C.or}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r}" fill="${C.or}"/><ellipse cx="${x - r * 0.35}" cy="${y - r * 0.35}" rx="${r * 0.28}" ry="${r * 0.18}" fill="${C.creme}" opacity=".75" transform="rotate(-35 ${x - r * 0.35} ${y - r * 0.35})"/>`;
 const tirets = (cx, cy, sg, k) => `<g fill="none" stroke="${C.or}" stroke-width="${10 * k}" stroke-linecap="round"><path d="M${cx} ${cy - 26 * k}l${sg * 58 * k} ${-26 * k}"/><path d="M${cx} ${cy}l${sg * 78 * k} 0"/><path d="M${cx} ${cy + 26 * k}l${sg * 58 * k} ${26 * k}"/></g>`;
@@ -61,15 +68,15 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <path fill="${C.brun}" d="${bas}V${H}H0Z" transform="translate(0 38)"/>
 </g>
 <g id="DECOR">
-  ${branche(-30, 655, 400, 14, 1)}${branche(-40, 715, 330, 38, -1)}
-  ${branche(1110, 640, 400, 166, -1)}${branche(1120, 700, 320, 142, 1)}
-  ${boule(58, 850, 24, 60)}${boule(952, 760, 22, 60)}${boule(1010, 850, 15, 40)}
+  ${rameau(-20, 800, 300, -22, 1)}${rameau(1100, 800, 300, 202, -1)}
   ${etoile(990, 130, 30, C.or)}${etoile(905, 70, 15, C.or, .9)}${etoile(820, 170, 12, C.or, .8)}${etoile(1000, 1190, 22, C.or)}${etoile(70, 1215, 16, C.or, .9)}
+  ${etoile(330, 640, 15, C.or)}${etoile(745, 655, 17, C.or)}${etoile(300, 760, 10, C.or, .9)}${etoile(790, 770, 11, C.or, .9)}
 </g>
-<g id="PHOTOS" filter="url(#ombre)">
-  <image href="${u(IMG.chocolat)}" x="72" y="668" width="330" height="409"/>
-  <image href="${u(IMG.baba)}" x="716" y="800" width="340" height="280"/>
-  <image href="${u(IMG.brioche)}" x="262" y="560" width="590" height="533"/>
+<g id="SAPIN" filter="url(#ombre)">
+  ${sapin(540, 640, 8, 60, 43, 104)}
+  ${[[548, 745, 13], [470, 850, 12], [612, 860, 13], [392, 960, 12], [530, 950, 13], [690, 968, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.or}"/><circle cx="${x - 4}" cy="${y - 4}" r="${r * 0.3}" fill="${C.creme}" opacity=".8"/>`).join('')}
+  ${etoile(540, 622, 46, C.or)}
+  ${cadeau(205, 985, 120, 100, C.brun, C.or)}${cadeau(135, 1030, 84, 62, C.or, C.brun)}${cadeau(765, 1000, 104, 86, C.vertFonce, C.creme)}${cadeau(857, 1034, 80, 58, C.brun, C.or)}
 </g>
 <g id="TEXTES">
   <text x="282" y="124" font-family="FG Slab" font-style="italic" font-weight="700" font-size="56" fill="${C.creme}">La Fondation Galzin</text>
@@ -96,7 +103,7 @@ body{margin:0}svg{display:block}</style>${svg}`;
 
 (async () => {
   const x2 = process.argv.includes('--x2');
-  const out = path.join(__dirname, 'fondation_noel-2026_voeux_v02.png');
+  const out = path.join(__dirname, 'fondation_noel-2026_voeux_v03.png');
   const tmp = path.join(__dirname, '.tmp.html');
   fs.writeFileSync(tmp, html);
   const b = await chromium.launch();
