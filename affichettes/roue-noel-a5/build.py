@@ -2,11 +2,9 @@
 """PLV vitrine A5 « La Roue de Noël » — 3 propositions (DA Noël 2026, skill galzin-noel).
 
 usage : python3 build.py   → galzin-roue-noel-A5-prop{1,2,3}.svg
-Le QR code officiel se place dans `qr/qr-roue-noel.png` (ou .svg) : s'il est présent il est
-incrusté tel quel, sinon un emplacement « QR À PLACER » est dessiné.
+Le QR code officiel (linktr.ee/Galzincom) est dessiné en carrés vectoriels depuis `qr/qr-matrice.txt`.
 1 unité = 0,1 mm (A5 = 1480 × 2100).
 """
-import base64
 import math
 import random
 import sys
@@ -142,18 +140,24 @@ def pill(cx, cy, w, h, txt, size, style="vert", rot=0):
 
 
 def qr(x, y, s):
-    """QR officiel si le fichier existe, sinon emplacement réservé (à remplacer, calque QR)."""
-    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml")):
-        f = HERE / "qr" / f"qr-roue-noel.{ext}"
-        if f.exists():
-            data = base64.b64encode(f.read_bytes()).decode()
-            return (f'<g id="QR"><image x="{x}" y="{y}" width="{s}" height="{s}" '
-                    f'xlink:href="data:{mime};base64,{data}"/></g>')
-    c = x + s / 2
-    return (f'<g id="QR"><rect x="{x}" y="{y}" width="{s}" height="{s}" fill="#ffffff" stroke="{NOEL2}" '
-            f'stroke-width="5" stroke-dasharray="22 14"/>'
-            + t(c, y + s / 2 - 10, "VOTRE QR CODE", s * .11, NOEL2)
-            + t(c, y + s / 2 + s * .1, "(à placer ici, inchangé)", s * .062, INK, CRIMSON, italic=True, weight=600) + "</g>")
+    """QR officiel (https://linktr.ee/Galzincom) redessiné module par module en carrés vectoriels
+    à partir de qr/qr-matrice.txt (matrice relevée sur qr/qr-original.png, donc le même QR)."""
+    M = (HERE / "qr" / "qr-matrice.txt").read_text().split()
+    n, marge = len(M), 2
+    m = s / (n + 2 * marge)
+    o = [f'<g id="QR"><rect x="{x}" y="{y}" width="{s}" height="{s}" fill="#ffffff"/><g id="QR_MODULES" fill="#000000">']
+    for r, row in enumerate(M):
+        c = 0
+        while c < n:
+            if row[c] == "1":
+                c0 = c
+                while c < n and row[c] == "1":
+                    c += 1
+                o.append(f'<rect x="{x + (marge + c0) * m:.2f}" y="{y + (marge + r) * m:.2f}" '
+                         f'width="{(c - c0) * m + .3:.2f}" height="{m + .3:.2f}"/>')
+            else:
+                c += 1
+    return "".join(o) + "</g></g>"
 
 
 def carte(x, y, w, h, rx=30):
