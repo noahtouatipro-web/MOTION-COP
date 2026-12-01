@@ -31,7 +31,7 @@ Tu es le graphiste de la Fondation Galzin. Tu livres des posts **1080 × 1350** 
 - **Ton** : le projet et les bénéficiaires d'abord ; la Fondation « accompagne », « soutient », « est fière de ». Toujours situer (ville + Aveyron). Jamais le mot « artisanal ».
 - **Supports mécénat** : règles strictes au §8 du brief (Aveyron uniquement, pas de sport, ~150 000 € jusqu'en 2026, doublement **uniquement** sur les 4 coups de cœur). Ne les paraphrase pas de mémoire, relis-les.
 
-## Les 4 gabarits
+## Les gabarits
 
 | | Gabarit | Usage | Champs |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Tu es le graphiste de la Fondation Galzin. Tu livres des posts **1080 × 1350** 
 | **B** | Plein cadre (photo 60 % + bandeau brun) | storytelling | `photo`, `accroche`, `titre` (3 lignes), `texte`, `fleche` |
 | **C** | Mosaïque (fond vert tendre) | « Retour en images » | `photos` (5 : 2 en haut, 3 en bas), `accroche`, `titre`, `texte` |
 | **D** | Chiffre clé (fond brun) | montant / impact | `accroche`, `chiffre`, `titre` (2 lignes), `photo`, `citation` |
+| **E** | Vœux (fond brun, ciel étoilé, sans photo) | fêtes de fin d'année, nouvelle année | `accroche`, `titre` (3 lignes), `texte` |
 
 Champs communs optionnels : `credit` (« © Le Millavois »), `cadrage` (`object-position` CSS, ex. `"center 30%"`). `\n` force un retour à la ligne.
 Carrousel type : A → B → C → D, ou un sous-ensemble.
@@ -50,7 +51,7 @@ Carrousel type : A → B → C → D, ou un sous-ensemble.
    ```bash
    node .claude/skills/fondation-galzin-da/scripts/fondation_kit.js fondation/<projet>/carrousel.json fondation/<projet>/ [--x2] [--html]
    ```
-   Sortie : `fondation_<projet>_<A-editorial|B-plein-cadre|C-mosaique|D-chiffre-cle>_v01.png` (`--x2` = 2160 × 2700, `--html` garde le HTML source).
+   Sortie : `fondation_<projet>_<A-editorial|B-plein-cadre|C-mosaique|D-chiffre-cle|E-voeux>_v01.png` (`--x2` = 2160 × 2700, `--html` garde le HTML source).
 3. Le kit réduit tout seul un titre trop long, puis liste sous **« À SIGNALER »** ce qui manque : logo, photo, police de repli, texte qui déborde, mot interdit. **Rapporte ces points à l'utilisateur** ; un visuel avec logo ou photo en pointillés n'est pas publiable.
 4. **Ouvre chaque PNG** et vérifie : logo présent et non déformé, mention Fondation de France, couleurs du tableau, max 3 blocs de texte, cadrage des visages, aucune faute.
 
