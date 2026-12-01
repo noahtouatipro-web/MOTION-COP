@@ -18,6 +18,9 @@ Langue : l'utilisateur parle **français** — réponds en français, textes à 
 - **`galzin-da`** (`.claude/skills/galzin-da/`, copie zippée `galzin-da-skill.zip`) : la direction
   artistique officielle Galzin. **À charger pour tout visuel Galzin** (affiche, PLV, menu, vidéo…).
   C'est la référence pour la charte — elle prime sur la section « Charte visuelle » ci-dessous.
+- **`fondation-galzin-da`** (`.claude/skills/fondation-galzin-da/`) : direction artistique de la **Fondation
+  Galzin** (posts réseaux 1080×1350, gabarits A/B/C/D rendus par `scripts/fondation_kit.js`). Charte
+  distincte de la marque commerciale — à charger pour tout visuel Fondation.
 - `illustrator` : Illustrator via MCP (nécessite Illustrator ouvert sur l'ordinateur de l'utilisateur).
 - `replica-*` : pack de skills pour cloner / reconstruire une app (sans rapport avec Galzin).
 - Voix off : connecteur **ElevenLabs** (à reconnecter sur le compte, avec le même compte ElevenLabs).

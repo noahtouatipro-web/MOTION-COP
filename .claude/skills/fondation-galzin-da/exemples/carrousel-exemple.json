@@ -1,0 +1,37 @@
+{
+  "projet": "exemple",
+  "version": 1,
+  "visuels": [
+    {
+      "gabarit": "A",
+      "pastille": "Projet soutenu",
+      "lieu": "Millau · Aveyron",
+      "photo": "../photos/exemple-1.jpg",
+      "theme": "Ateliers cuisine",
+      "titre": "Nom du projet",
+      "accroche": "Une à deux lignes d'accroche qui parlent d'abord des bénéficiaires."
+    },
+    {
+      "gabarit": "B",
+      "photo": "../photos/exemple-2.jpg",
+      "accroche": "Ils font vivre notre territoire",
+      "titre": "Un titre\nsur trois\nlignes",
+      "texte": "Une phrase courte, un verbe d'action, la ville et l'Aveyron."
+    },
+    {
+      "gabarit": "C",
+      "photos": ["../photos/exemple-1.jpg", "../photos/exemple-2.jpg", "../photos/exemple-3.jpg", "../photos/exemple-4.jpg", "../photos/exemple-5.jpg"],
+      "accroche": "Retour en images",
+      "titre": "Nom de l'événement",
+      "texte": "Une ligne pour situer : quand, où, avec qui."
+    },
+    {
+      "gabarit": "D",
+      "accroche": "Notre soutien en un chiffre",
+      "chiffre": "0 000 €",
+      "titre": "Phrase d'impact\nsur deux lignes",
+      "photo": "../photos/exemple-3.jpg",
+      "citation": "« Une citation réelle d'un bénéficiaire ou d'un porteur de projet. »"
+    }
+  ]
+}
