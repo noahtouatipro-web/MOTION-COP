@@ -168,8 +168,9 @@ def mentions(y, lignes, size=34, x=740, anchor="middle"):
                    for i, l in enumerate(lignes))
 
 
-MENTIONS = [f"1 partie par jour avec votre carte de fidélité Galzin, jusqu'au 24 décembre.",
-            "Dans la limite des stocks, selon l'assortiment de la boutique."]
+MENTIONS = ["La Roue : 1 partie par jour avec votre carte de fidélité Galzin, jusqu'au 24 décembre,",
+            "dans la limite des stocks, selon l'assortiment de la boutique. Bûches : tirages au sort",
+            "les jeudis 3, 10 et 17 décembre. Règlements des jeux via le QR code."]
 
 
 def svg(body, title):
@@ -180,7 +181,7 @@ def svg(body, title):
 
 # --- Proposition 1 : le QR au cœur de la roue --------------------------------------------
 def prop1():
-    cx, cy, R = 740, 1400, 545
+    cx, cy, R = 740, 1475, 465
     cols = [NOEL, CREAM, GREEN, GOLD2]
     roue = [f'<g id="ROUE"><circle cx="{cx}" cy="{cy + 22}" r="{R + 34}" fill="{NOEL4}" opacity=".6"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{R + 34}" fill="url(#OrPlat)" stroke="{BROWN2}" stroke-width="8"/>']
@@ -196,19 +197,19 @@ def prop1():
     roue.append(f'<path d="M{cx - 62} {cy - R - 78} L{cx + 62} {cy - R - 78} L{cx} {cy - R + 48}Z" fill="url(#Or)" '
                 f'stroke="{BROWN2}" stroke-width="8" stroke-linejoin="round"/>'
                 f'<circle cx="{cx}" cy="{cy - R - 62}" r="20" fill="{NOEL}" stroke="{BROWN2}" stroke-width="6"/></g>')
-    s = 600
+    s = 540
     body = [fond(cy), neige(11, [(cx - R - 40, cy - R - 40, cx + R + 40, cy + R + 40)]), guirlande(),
             sapins(3, 210), "".join(roue),
             '<g id="CARTE_QR">', carte(cx - s / 2 - 30, cy - s / 2 - 30, s + 60, s + 60), qr(cx - s / 2, cy - s / 2, s), '</g>',
             '<g id="TEXTES">',
             manuscrit(740, 300, "Maison Galzin vous offre", 96),
-            titre(740, 560, "LA ROUE DE NOËL", 236, "url(#Or)", spacing=4),
-            pill(740, 700, 1240, 130, f"SCANNEZ, TOURNEZ{NB}: 100{NB}% GAGNANT{NB}!", 86, "vert"),
+            titre(740, 560, "2 JEUX DE NOËL", 250, "url(#Or)", spacing=4),
+            pill(740, 690, 1300, 118, f"LA ROUE{NB}: 100{NB}% GAGNANT, JUSQU'À -30{NB}%", 80, "vert"),
+            pill(740, 835, 1300, 118, f"+ 3 BÛCHES À GAGNER CHAQUE SEMAINE", 80, "or"),
             '</g>',
-            '<g id="PASTILLE_REMISE">', pill(1125, 885, 610, 140, f"JUSQU'À -30{NB}%", 100, "or", rot=8), '</g>',
             '<g id="LOGO_MENTIONS">', logo(40, 1850, 210),
-            f'<rect x="270" y="1985" width="1210" height="115" fill="{NOEL4}" opacity=".78"/>',
-            mentions(2030, MENTIONS, 33, 290, "start"), '</g>']
+            f'<rect x="270" y="1968" width="1210" height="132" fill="{NOEL4}" opacity=".8"/>',
+            mentions(2006, MENTIONS, 30, 290, "start"), '</g>']
     return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 1 (la roue)")
 
 
@@ -233,14 +234,14 @@ def prop2():
             '<g id="TEXTES">',
             manuscrit(740, 330, "Le calendrier", 150),
             titre(740, 640, "DE L'AVENT", 370, "url(#Or)", spacing=4),
-            t(740, 745, "Scannez et tournez la roue :", 66, CREAM, CRIMSON, italic=True, weight=600),
-            t(740, 825, f"une remise à gagner chaque jour{NB}!", 66, CREAM, CRIMSON, italic=True, weight=600),
+            t(740, 745, "Scannez et jouez à nos 2 jeux de Noël :", 66, CREAM, CRIMSON, italic=True, weight=600),
+            t(740, 825, f"des cadeaux à gagner chaque jour{NB}!", 66, CREAM, CRIMSON, italic=True, weight=600),
             '</g>',
-            '<g id="PASTILLES">', pill(1190, 935, 480, 120, f"100{NB}% GAGNANT", 84, "vert", rot=6),
-            pill(1165, 1800, 560, 130, f"JUSQU'À -30{NB}%", 92, "or", rot=-6), '</g>',
-            '<g id="LOGO_MENTIONS">', logo(645, 1785, 190),
-            f'<rect x="0" y="1990" width="{W}" height="110" fill="{NOEL4}" opacity=".78"/>',
-            mentions(2035, MENTIONS, 33), '</g>']
+            '<g id="PASTILLES">', pill(1085, 940, 660, 118, f"LA ROUE{NB}: JUSQU'À -30{NB}%", 78, "vert", rot=4),
+            pill(1150, 1800, 600, 125, "3 BÛCHES À GAGNER", 88, "or", rot=-5), '</g>',
+            '<g id="LOGO_MENTIONS">', logo(650, 1770, 180),
+            f'<rect x="0" y="1968" width="{W}" height="132" fill="{NOEL4}" opacity=".8"/>',
+            mentions(2006, MENTIONS, 30), '</g>']
     return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 2 (porte de l'Avent)")
 
 
@@ -260,19 +261,22 @@ def prop3():
               + qr(kx + (kw - s) / 2, ky + 180, s))
     body = [fond(900), neige(21, [(kx - 30, ky - 30, kx + kw + 30, ky + kh + 30)]), guirlande(), sapins(14, 230),
             '<g id="TEXTES">',
-            manuscrit(640, 310, "La Roue de Noël Galzin", 104),
+            manuscrit(640, 310, "Les jeux de Noël Galzin", 104),
             badge(150, 478, "1"), titre(260, 560, "SCANNEZ", 250, anchor="start", spacing=3),
-            badge(150, 718, "2"), titre(260, 800, "TOURNEZ", 250, anchor="start", spacing=3),
+            badge(150, 718, "2"), titre(260, 800, "JOUEZ", 250, anchor="start", spacing=3),
             badge(150, 958, "3"), titre(260, 1040, "GAGNEZ !", 250, "url(#Or)", anchor="start", spacing=3),
             '</g>',
-            '<g id="PASTILLES">', pill(390, 1400, 620, 150, f"100{NB}% GAGNANT", 112, "vert", rot=-5),
-            t(390, 1610, "Jusqu'à", 80, CREAM, CRIMSON, italic=True, weight=600),
-            titre(390, 1830, f"-30{NB}%", 270, "url(#Or)"),
+            '<g id="PASTILLES">', pill(385, 1265, 650, 128, "LA ROUE DE NOËL", 96, "vert", rot=-3),
+            t(385, 1400, f"100{NB}% gagnant,", 66, CREAM, CRIMSON, italic=True, weight=600),
+            t(385, 1472, f"jusqu'à -30{NB}%{NB}!", 66, CREAM, CRIMSON, italic=True, weight=600),
+            pill(385, 1640, 650, 128, "3 BÛCHES À GAGNER", 96, "or", rot=3),
+            t(385, 1775, "par tirage au sort,", 66, CREAM, CRIMSON, italic=True, weight=600),
+            t(385, 1847, "chaque semaine", 66, CREAM, CRIMSON, italic=True, weight=600),
             '</g>',
             '<g id="TICKET_QR">', ticket, '</g>',
             '<g id="LOGO_MENTIONS">', logo(1250, 175, 185),
-            f'<rect x="0" y="1990" width="{W}" height="110" fill="{NOEL4}" opacity=".78"/>',
-            mentions(2035, MENTIONS, 33), '</g>']
+            f'<rect x="0" y="1968" width="{W}" height="132" fill="{NOEL4}" opacity=".8"/>',
+            mentions(2006, MENTIONS, 30), '</g>']
     return svg("\n".join(body), "Galzin — Roue de Noël A5 — proposition 3 (scannez, tournez, gagnez)")
 
 
