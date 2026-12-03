@@ -22,53 +22,41 @@
 <g id="FOND"><rect width="2100" height="2970" fill="#FFFFFF"/></g>
 <g id="NOTICE"><text x="1050" y="110" text-anchor="middle" font-family="Eroika Slab" font-size="44" fill="#5C2E15" font-weight="bold">Stickers « SCANNEZ-MOI ! » pour affiche A4  ·  Ø 50 mm  ·  imprimer à 100 %</text></g>
 <g id="STICKERS">
-<g transform="translate(480.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(480.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1050.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1050.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1620.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1620.0 705.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(480.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(480.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1050.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1050.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1620.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1620.0 1275.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(480.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(480.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1050.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1050.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1620.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1620.0 1845.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(480.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(480.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1050.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1050.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
-<g transform="translate(1620.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#FDF0E2"/><circle r="316.0" fill="none" stroke="url(#Cuivre)" stroke-width="20"/><circle r="294.0" fill="none" stroke="#E30F20" stroke-width="5"/></g>
-<g id="TEXTES" transform="rotate(-7)"><text x="8" y="-92" text-anchor="middle" font-family="Impact" font-size="128" fill="#E30F20">SCANNEZ-</text><text x="0" y="72" text-anchor="middle" font-family="Impact" font-size="190" fill="#E30F20">MOI !</text></g>
-<g id="FLECHE"><path id="fleche" d="M-86 -19H36V-45L86 0L36 45V19H-86Z" fill="#E30F20" stroke="#3B1F0E" stroke-width="7" stroke-linejoin="round" transform="translate(30 182) rotate(30)"/></g>
+<g transform="translate(1620.0 2415.0) scale(0.7143)"><g id="FOND"><circle r="370.0" fill="#3B1F0E"/><circle r="332.0" fill="url(#Cuivre)"/><circle r="300.0" fill="none" stroke="#FDF0E2" stroke-width="8"/><circle r="282.0" fill="#FDF0E2"/></g>
+<g id="TEXTES"><text x="0" y="-28" text-anchor="middle" font-family="Impact" font-size="140" fill="#E30F20">SCANNEZ</text><text x="0" y="156" text-anchor="middle" font-family="Impact" font-size="208" fill="#5C2E15">MOI !</text></g>
 <g id="DECOUPE"><circle r="350.0" fill="none" stroke="#00A0E0" stroke-width="2"/></g></g>
 </g>
 </svg>

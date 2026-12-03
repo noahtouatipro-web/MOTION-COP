@@ -1,4 +1,4 @@
-"""Sticker rond « SCANNEZ-MOI ! » à coller sur la PLV Calendrier de l'Avent (Noël), près du QR code.
+"""Sticker rond « SCANNEZ MOI ! » (bord cuivre, facile à découper) à coller sur la PLV Calendrier de l'Avent (Noël), près du QR code.
 
 Usage : python3 build.py
   -> galzin-sticker-scannez-moi.svg            le sticker seul (Ø 70 mm, vectoriel : se redimensionne)
@@ -15,28 +15,20 @@ from galzin_kit import C, HEROICA, svg, text  # noqa: E402
 
 D, FP = 700, 20                     # diamètre fini, fond perdu
 R = D / 2
-CR, CF, ROUGE = C["creme"], C["chocolat_fonce"], C["rouge"]
+CR, CF, CH, ROUGE = C["creme"], C["chocolat_fonce"], C["chocolat"], C["rouge"]
 TAILLES = {"A3": (700, 2, 3), "A4": (500, 3, 4), "A5": (350, 4, 6)}   # diamètre, colonnes, rangées
 
 
-def fleche(cx, cy, rot, k=1.0):
-    """Grosse flèche pleine, pointe à droite avant rotation."""
-    l, h, t, th = 120 * k, 26 * k, 70 * k, 62 * k   # demi-longueur, demi-hauteur du fût, longueur et demi-hauteur de la pointe
-    d = (f"M{-l:.0f} {-h:.0f}H{l - t:.0f}V{-th:.0f}L{l:.0f} 0L{l - t:.0f} {th:.0f}V{h:.0f}H{-l:.0f}Z")
-    return (f'<path id="fleche" d="{d}" fill="{ROUGE}" stroke="{CF}" stroke-width="7" stroke-linejoin="round" '
-            f'transform="translate({cx} {cy}) rotate({rot})"/>')
-
-
 def sticker(decoupe=True):
-    """Le sticker, centré en (0,0)."""
-    L = [f'<g id="FOND"><circle r="{R + FP}" fill="{CR}"/>'
-         f'<circle r="{R - 34}" fill="none" stroke="url(#Cuivre)" stroke-width="20"/>'
-         f'<circle r="{R - 56}" fill="none" stroke="{ROUGE}" stroke-width="5"/></g>',
-         '<g id="TEXTES" transform="rotate(-7)">'
-         + text(8, -92, "SCANNEZ-", 128, ROUGE)
-         + text(0, 72, "MOI !", 190, ROUGE)
-         + '</g>',
-         '<g id="FLECHE">' + fleche(30, 182, 30, 0.72) + '</g>']
+    """Le sticker (rond cuivre, cœur crème), centré en (0,0)."""
+    L = [f'<g id="FOND"><circle r="{R + FP}" fill="{CF}"/>'
+         f'<circle r="{R - 18}" fill="url(#Cuivre)"/>'
+         f'<circle r="{R - 50}" fill="none" stroke="{CR}" stroke-width="8"/>'
+         f'<circle r="{R - 68}" fill="{CR}"/></g>',
+         '<g id="TEXTES">'
+         + text(0, -28, "SCANNEZ", 140, ROUGE)
+         + text(0, 156, "MOI !", 208, CH)
+         + '</g>']
     if decoupe:
         L.append(f'<g id="DECOUPE"><circle r="{R}" fill="none" stroke="#00A0E0" stroke-width="2"/></g>')
     return "\n".join(L)
