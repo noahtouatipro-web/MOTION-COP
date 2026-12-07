@@ -1,6 +1,6 @@
 """Carte Galzin « sur place » recto verso, univers brasserie / bouillon, en 2 colonnes pour un texte plus gros.
 
-Usage : python3 build.py  ->  galzin-carte-<style>.svg  (3 styles : brasserie, bouillon, bistrot)
+Usage : python3 build.py  ->  galzin-carte-<style>.svg  (5 styles autour de la brasserie chocolat)
   Un seul SVG par style : RECTO (à manger) et VERSO (boissons) côte à côte, A3 (1 unité = 0,1 mm).
   Calque PLANS_DE_TRAVAIL : 2 rectangles A3 à convertir en plans de travail dans Illustrator.
 Le corps du texte est calculé automatiquement : le plus gros possible qui tient sur les deux faces.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / ".claude/skills/galzin-da/scripts"))
-from galzin_kit import C, IMPACT, HEROICA, svg, logo  # noqa: E402
+from galzin_kit import C, IMPACT, HEROICA, svg, logo, tirets  # noqa: E402
 
 W, H, ECART = 2970, 4200, 300
 MONO = "Courier New"
@@ -143,15 +143,26 @@ SURTITRE = {"RECTO": "LA CARTE", "VERSO": "LES BOISSONS"}
 
 # ------------------------------------------------------------------ styles -------------------
 STYLES = {
-    # 2 colonnes alignées à gauche, prix à droite, cadre double filet, logo rond : la brasserie dans la charte Galzin
+    # la base validée : cadre double filet, logo rond, 2 colonnes, prix à droite
     "brasserie": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix=ROUGE, deco=C["caramel"],
-                      nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=2.0, marge=250, y0=640),
-    # l'esprit bouillon du modèle (hachures, machine à écrire, tout centré), mais en 2 colonnes
-    "bouillon": dict(fond="#FFFDF9", encre="#2A2422", doux="#4A423E", titre=ROUGE, prix=ROUGE, deco=ROUGE,
-                     nom=(MONO, True, True), desc=(MONO, False, True), centre=True, rd=0.72, rt=2.6, marge=170, y0=690),
-    # affiche de bistrot : nappe vichy, bandeaux pleins, noms en Impact
-    "bistrot": dict(fond="#FFFDF9", encre="#2A2422", doux="#4A423E", titre=ROUGE, prix=ROUGE, deco=ROUGE,
-                    nom=(IMPACT, False, True), desc=(HEROICA, False, False), centre=False, rd=0.72, rt=1.75, marge=200, y0=640),
+                      nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=2.0, marge=250, y0=640,
+                      tete="cadre", titres="filets"),
+    # la signature Galzin : bandeau chocolat ondulé, liseré caramel, tirets autour des titres
+    "vagues": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix=ROUGE, deco=C["caramel"],
+                   nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=2.0, marge=220, y0=700,
+                   tete="vagues", titres="tirets"),
+    # le bistrot dans nos couleurs : nappe vichy chocolat, bandeaux pleins, noms en Impact
+    "bistrot-chocolat": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix=ROUGE, deco=C["chocolat"],
+                             nom=(IMPACT, False, True), desc=(HEROICA, False, False), centre=False, rd=0.72, rt=1.75, marge=200, y0=640,
+                             tete="vichy", titres="bandeau"),
+    # mélange des deux : vichy caramel + bandeaux chocolat, mais noms en Eroika Slab comme la brasserie
+    "brasserie-vichy": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix=ROUGE, deco=C["caramel"],
+                            nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=1.75, marge=210, y0=640,
+                            tete="vichy", titres="bandeau"),
+    # version ardoise : fond chocolat foncé, textes crème, titres et prix cuivrés
+    "ardoise": dict(fond=C["chocolat_fonce"], encre=C["creme"], doux="#E3CDB3", titre=C["cuivre_clair"], prix=C["cuivre_clair"], deco=C["caramel"],
+                    nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=2.0, marge=250, y0=640,
+                    tete="cadre", titres="filets"),
 }
 GOUTTIERE = 140
 
@@ -197,14 +208,17 @@ def section(st, x, y, cw, titre, articles, s, k):
     pd, gd, capd = st["desc"]
     ts, ds = s * st["rt"], s * st["rd"]
     y += s * 1.5 * k
-    if st is STYLES["bistrot"]:
+    if st["titres"] == "bandeau":
         L.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="{ts * 1.28:.0f}" fill="{st["titre"]}"/>')
         L.append(t(cx, y + ts * 1.02, titre, ts, st["fond"], IMPACT, anchor="middle", spacing=3))
         y += ts * 1.28
     else:
         y += ts * 0.8
         L.append(t(cx, y, titre, ts, st["titre"], IMPACT, anchor="middle", spacing=3))
-        if st is STYLES["brasserie"]:
+        if st["titres"] == "tirets":
+            d = largeur(titre, IMPACT, ts) / 2 + ts * 0.5
+            L.append(tirets(cx - d, y - ts * 0.36, "g", st["deco"], ts / 150) + tirets(cx + d, y - ts * 0.36, "d", st["deco"], ts / 150))
+        if st["titres"] == "filets":
             d = largeur(titre, IMPACT, ts) / 2 + ts * 0.45
             for sg in (-1, 1):
                 L.append(f'<path d="M{cx + sg * d:.0f} {y - ts * 0.33:.0f}H{(x if sg < 0 else x + cw):.0f}" stroke="{st["deco"]}" stroke-width="5"/>')
@@ -290,19 +304,25 @@ def vichy(y, color, q=45, rangs=3):
 
 
 def entete(nom_style, st, face):
-    cx, sur = W / 2, SURTITRE[face]
-    if nom_style == "bouillon":
-        return (hachures(70, 100, st["deco"]) + hachures(H - 170, 100, st["deco"])
-                + t(cx, 268, sur, 84, st["titre"], IMPACT, anchor="middle", spacing=7)
-                + f'<g transform="rotate(-4 {cx} 450)">' + t(cx + 10, 530, "GALZIN", 250, "#F4A9AE", IMPACT, anchor="middle", spacing=10)
-                + t(cx, 520, "GALZIN", 250, st["titre"], IMPACT, anchor="middle", spacing=10) + '</g>'
-                + t(cx, 650, "MAISON FONDÉE EN 1938", 58, st["titre"], IMPACT, anchor="middle", spacing=5))
-    deco = (f'<rect x="80" y="80" width="{W - 160}" height="{H - 160}" fill="none" stroke="{st["titre"]}" stroke-width="10"/>'
-            f'<rect x="112" y="112" width="{W - 224}" height="{H - 224}" fill="none" stroke="{st["deco"]}" stroke-width="4"/>'
-            if nom_style == "brasserie" else vichy(0, st["deco"]) + vichy(H - 135, st["deco"]))
+    cx, sur, clair = W / 2, SURTITRE[face], st["titre"]
+    sous = st["encre"]
+    if st["tete"] == "cadre":
+        deco = (f'<rect x="80" y="80" width="{W - 160}" height="{H - 160}" fill="none" stroke="{st["titre"]}" stroke-width="10"/>'
+                f'<rect x="112" y="112" width="{W - 224}" height="{H - 224}" fill="none" stroke="{st["deco"]}" stroke-width="4"/>')
+    elif st["tete"] == "vichy":
+        deco = vichy(0, st["deco"]) + vichy(H - 135, st["deco"])
+    else:   # vagues : bandeau chocolat ondulé en haut, vague en bas, liseré caramel
+        deco = (f'<path d="M0 0H{W}V560C2450 700 2000 470 1485 560C970 650 480 480 0 600Z" fill="{C["chocolat"]}"/>'
+                f'<path d="M{W} 600C2450 740 2000 510 1485 600C970 690 480 520 0 640" fill="none" stroke="{C["caramel"]}" stroke-width="14"/>'
+                f'<path d="M0 {H}H{W}V{H - 150}C2400 {H - 60} 1900 {H - 230} 1485 {H - 150}C1000 {H - 70} 500 {H - 220} 0 {H - 120}Z" fill="{C["chocolat"]}"/>'
+                f'<path d="M{W} {H - 190}C2400 {H - 100} 1900 {H - 270} 1485 {H - 190}C1000 {H - 110} 500 {H - 260} 0 {H - 160}" fill="none" '
+                f'stroke="{C["caramel"]}" stroke-width="12"/>')
+        clair = sous = C["creme"]
+        return (deco + logo(st["marge"], 110, 370) + t(cx + 190, 345, sur, 250, clair, IMPACT, anchor="middle", spacing=8)
+                + t(cx + 190, 450, "Maison fondée en 1938 · Sur place", 66, sous, HEROICA, gras=True, italic=True, anchor="middle"))
     return (deco + logo(st["marge"], 205, 370)
-            + t(cx + 190, 440, sur, 250, st["titre"], IMPACT, anchor="middle", spacing=8)
-            + t(cx + 190, 545, "Maison fondée en 1938 · Sur place", 66, st["encre"], HEROICA, gras=True, italic=True, anchor="middle"))
+            + t(cx + 190, 440, sur, 250, clair, IMPACT, anchor="middle", spacing=8)
+            + t(cx + 190, 545, "Maison fondée en 1938 · Sur place", 66, sous, HEROICA, gras=True, italic=True, anchor="middle"))
 
 
 YBAS = H - 400
