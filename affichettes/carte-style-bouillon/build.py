@@ -5,6 +5,7 @@ Usage : python3 build.py  ->  galzin-carte-<style>.svg  (5 styles autour de la b
   Calque PLANS_DE_TRAVAIL : 2 rectangles A3 à convertir en plans de travail dans Illustrator.
 Le corps du texte est calculé automatiquement : le plus gros possible qui tient sur les deux faces.
 """
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -359,8 +360,20 @@ def carte(nom_style):
     return svg(2 * W + ECART, H, "\n".join(faces), f"Galzin - Carte sur place recto verso ({nom_style})"), s
 
 
+def en_a4(svg_a3):
+    """Même carte réduite au format A4 (70,7 %) : 2 faces de 210 x 297 mm côte à côte."""
+    k = 2100 / W
+    tete, reste = svg_a3.split("</defs>", 1)
+    corps = reste.rsplit("</svg>", 1)[0]
+    tete = re.sub(r'width="[\d.]+mm" height="[\d.]+mm" viewBox="[^"]+"',
+                  f'width="{(2 * W + ECART) * k / 10:.1f}mm" height="297mm" viewBox="0 0 {(2 * W + ECART) * k:.1f} 2970"', tete)
+    return f'{tete}</defs>\n<g id="CARTE_A4" transform="scale({k:.5f})">{corps}</g>\n</svg>\n'
+
+
 if __name__ == "__main__":
     for n in STYLES:
         out, s = carte(n)
         (HERE / f"galzin-carte-{n}.svg").write_text(out, encoding="utf-8")
+        if n == "bistrot-chocolat":
+            (HERE / f"galzin-carte-{n}-A4.svg").write_text(en_a4(out), encoding="utf-8")
         print(f"{n} : noms {s * 0.2835:.1f} pt, descriptions {s * STYLES[n]['rd'] * 0.2835:.1f} pt")
