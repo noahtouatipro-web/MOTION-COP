@@ -1,10 +1,9 @@
-"""Carte Galzin « sur place » recto verso dans le style bouillon : bandes hachurées, titres condensés,
-lignes centrées façon machine à écrire, prix en couleur, petits articles enchaînés sur une même ligne.
+"""Carte Galzin « sur place » recto verso, univers brasserie / bouillon, en 2 colonnes pour un texte plus gros.
 
-Usage : python3 build.py  ->  galzin-carte-bouillon-<theme>.svg
-  Un seul SVG par thème : RECTO (à manger) et VERSO (boissons) côte à côte, format A3 (1 unité = 0,1 mm).
+Usage : python3 build.py  ->  galzin-carte-<style>.svg  (3 styles : brasserie, bouillon, bistrot)
+  Un seul SVG par style : RECTO (à manger) et VERSO (boissons) côte à côte, A3 (1 unité = 0,1 mm).
   Calque PLANS_DE_TRAVAIL : 2 rectangles A3 à convertir en plans de travail dans Illustrator.
-Polices : Impact (titres) + Courier New (lignes) ; l'aperçu remplace par Anton + Courier Prime.
+Le corps du texte est calculé automatiquement : le plus gros possible qui tient sur les deux faces.
 """
 import sys
 from html import escape
@@ -12,317 +11,336 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / ".claude/skills/galzin-da/scripts"))
-from galzin_kit import C, svg, text  # noqa: E402
+from galzin_kit import C, IMPACT, HEROICA, svg, logo  # noqa: E402
 
-W, H, ECART = 2970, 4200, 300          # A3, écart entre les deux faces
-MARGE = 190
+W, H, ECART = 2970, 4200, 300
 MONO = "Courier New"
-NB = " "
-THEMES = {
-    "chocolat": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix="#E30F20", hachure=C["caramel"], ombre="#D9B48F"),
-    "rouge":    dict(fond="#FFFDF9", encre="#2A2422", doux="#4A423E", titre="#E30F20", prix="#E30F20", hachure="#E30F20", ombre="#F4A9AE"),
-}
+ROUGE = "#E30F20"
 
-
-# ---------------------------------------------------------------- contenu --------------------
-def it(nom, desc=None, prix=None, *suite):
-    """Article : nom (gras), description (maigre), prix (couleur), puis paires (libellé, prix) en plus."""
-    seg = [("b", nom)]
-    if desc:
-        seg.append(("r", desc))
-    if prix:
-        seg.append(("p", prix))
-    for lib, px in suite:
-        seg += [("r", lib), ("p", px)]
-    return seg
-
-
-def note(t):
-    return [("n", t)]
-
-
-def sous(t):
-    return [("s", t)]
-
-
+# ------------------------------------------------------------------ contenu ------------------
+E, N, S = "e", "n", "s"     # article (nom, description, prix) · note · sous-titre
 RECTO = [
-    ("ENTRÉES", False, [
-        it("Tielle maison Galzin,", "recette sétoise, salade verte", "5,00"),
-        it("Assiette de charcuterie,", "coppa, jambon blanc, jambon cru de l'Aveyron, tomates, cornichons, salade verte", "5,50"),
-        it("Assiette de crudités,", "salade verte, tomates, carottes râpées, concombre, champignons frais, oignons rouges, croûtons maison", "5,00"),
-        it("Farçou aveyronnais et sa salade verte,", "farçou maison (galette de légumes, viande de porc, ail, sel, poivre), petits lardons, salade verte", "5,00"),
-        it("Entrée du moment,", "sélection d'un de nos produits traiteur, proposition du jour et son accompagnement (salade verte, légumes frais, vinaigrette maison)", "5,00"),
-        it("Assiette de frites", None, "3,50"),
+    ("ENTRÉES", [
+        (E, "Tielle maison Galzin", "Recette sétoise, salade verte", "5,00"),
+        (E, "Assiette de charcuterie", "Coppa, jambon blanc, jambon cru de l'Aveyron, tomates, cornichons, salade verte", "5,50"),
+        (E, "Assiette de crudités", "Salade verte, tomates, carottes râpées, concombre, champignons frais, oignons rouges, croûtons maison", "5,00"),
+        (E, "Farçou aveyronnais et sa salade verte", "Farçou maison (galette de légumes, viande de porc, ail, sel, poivre), petits lardons, salade verte", "5,00"),
+        (E, "Entrée du moment", "Sélection d'un de nos produits traiteur, proposition du jour et son accompagnement (salade verte, légumes frais, vinaigrette maison)", "5,00"),
+        (E, "Assiette de frites", None, "3,50"),
     ]),
-    ("SALADES REPAS", False, [
-        it("Salade aveyronnaise,", "salade verte, tomates, jambon cru de l'Aveyron, roquefort des Fleurines, cerneaux de noix, croûtons maison", "12,90"),
-        it("Salade César,", "salade verte, poulet crispy, sauce césar, croûtons maison, tomates cerises, grana padano, œuf dur", "12,90"),
-        it("Salade landaise,", "salade verte, champignons frais, gésiers, magret fumé, tomates cerises, oignons croustillants", "13,90"),
+    ("SALADES REPAS", [
+        (E, "Salade aveyronnaise", "Salade verte, tomates, jambon cru de l'Aveyron, roquefort des Fleurines, cerneaux de noix, croûtons maison", "12,90"),
+        (E, "Salade César", "Salade verte, poulet crispy, sauce césar, croûtons maison, tomates cerises, grana padano, œuf dur", "12,90"),
+        (E, "Salade landaise", "Salade verte, champignons frais, gésiers, magret fumé, tomates cerises, oignons croustillants", "13,90"),
     ]),
-    ("PLATS", False, [
-        it("Pomme de terre savoyarde,", "pomme de terre au four, fromage à raclette, coppa, jambon blanc, jambon cru, cornichon, salade verte", "13,70"),
-        it("Pièce du boucher, frites,", "pièce de bœuf (voir suggestion du jour), frites du chef", "15,90"),
-        note("Entrecôte : supplément 6,00, selon arrivage. Sauce roquefort, échalotes ou poivre : supplément 1,00"),
-        it("Camembert braisé,", "camembert entier, coppa, jambon blanc, jambon cru de l'Aveyron, salade verte et sa vinaigrette maison", "13,70"),
-        it("Burger maison Galzin,", "pain burger maison, steak haché de bœuf (120-150 g), fromage à raclette, bacon grillé, salade, tomate, oignons rouges et sa sauce burger, frites du chef et salade verte", "14,90"),
-        it("Burger Crousty et sa salade verte,", "pain burger maison, poulet crispy, fromage cheddar, salade, tomate, oignons rouges, sauce burger", "14,50"),
-        it("Tartare de bœuf,", "viande Aubrac hachée au couteau (180 g), câpres, oignons rouges, pesto, grana padano, sauce anglaise (Worcestershire), frites du chef et salade verte", "15,90"),
-        it("Risotto de légumes,", "risotto du chef, déglacé au vin blanc et ses petits légumes de saison", "13,70"),
-        note("Le saviez-vous ? Nous proposons également notre plat du jour et nos burgers à emporter"),
+    ("PLATS", [
+        (E, "Pomme de terre savoyarde", "Pomme de terre au four, fromage à raclette, coppa, jambon blanc, jambon cru, cornichon, salade verte", "13,70"),
+        (E, "Pièce du boucher, frites", "Pièce de bœuf (voir suggestion du jour), frites du chef. Entrecôte, selon arrivage : supplément 6,00. Sauce roquefort, échalotes ou poivre : supplément 1,00", "15,90"),
+        (E, "Camembert braisé", "Camembert entier, coppa, jambon blanc, jambon cru de l'Aveyron, salade verte et sa vinaigrette maison", "13,70"),
+        (E, "Burger maison Galzin", "Pain burger maison, steak haché de bœuf (120-150 g), fromage à raclette, bacon grillé, salade, tomate, oignons rouges et sa sauce burger, frites du chef et salade verte", "14,90"),
+        (E, "Burger Crousty et sa salade verte", "Pain burger maison, poulet crispy, fromage cheddar, salade, tomate, oignons rouges, sauce burger", "14,50"),
+        (E, "Tartare de bœuf", "Viande Aubrac hachée au couteau (180 g), câpres, oignons rouges, pesto, grana padano, sauce anglaise (Worcestershire), frites du chef et salade verte", "15,90"),
+        (E, "Risotto de légumes", "Risotto du chef, déglacé au vin blanc et ses petits légumes de saison", "13,70"),
+        (N, "Plat du jour et burgers aussi à emporter"),
     ]),
-    ("PIZZAS 32 CM", False, [
-        sous("Sauce tomate"),
-        it("Margherita,", "emmental, mozzarella, olives", "9,50"),
-        it("Romaine,", "emmental, mozzarella, jambon blanc, olives", "10,90"),
-        it("Reine,", "emmental, mozzarella, jambon, champignons, olives", "11,50"),
-        it("Végétarienne,", "emmental, mozzarella, champignons, tomates séchées, oignons, poivrons, olives", "11,50"),
-        it("4 fromages,", "emmental, mozzarella, roquefort, chèvre, olives", "12,50"),
-        it("Bolognaise,", "emmental, mozzarella, viande hachée, oignons, olives", "12,50"),
-        it("Poulet,", "emmental, mozzarella, poulet, pommes de terre, oignons, ketchup, olives", "13,00"),
-        it("Poulet basquaise,", "emmental, mozzarella, poulet, oignons, poivrons, olives", "13,00"),
-        sous("Sauce barbecue"),
-        it("Carnivore,", "emmental, mozzarella, poulet, viande hachée, olives", "13,50"),
-        sous("Sauce crème fraîche"),
-        it("Alsacienne,", "emmental, mozzarella, lardons, oignons, olives", "11,50"),
-        it("Crémière,", "emmental, mozzarella, jambon blanc, olives", "11,50"),
-        it("Chèvre miel,", "emmental, mozzarella, chèvre, miel", "12,00"),
-        it("Indienne,", "emmental, mozzarella, poulet, oignons, curry, olives", "12,50"),
-        it("Kebab,", "emmental, mozzarella, poulet kebab, olives", "12,50"),
-        it("Tartiflette,", "emmental, mozzarella, lardons, pommes de terre, oignons, reblochon, olives", "13,00"),
-        note("Ingrédient supplémentaire 1,00"),
+    ("PIZZAS 32 CM", [
+        (N, "Toutes nos pizzas sont garnies d'emmental et de mozzarella"),
+        (S, "Sauce tomate"),
+        (E, "Margherita", "Olives", "9,50"),
+        (E, "Romaine", "Jambon blanc, olives", "10,90"),
+        (E, "Reine", "Jambon, champignons, olives", "11,50"),
+        (E, "Végétarienne", "Champignons, tomates séchées, oignons, poivrons, olives", "11,50"),
+        (E, "4 fromages", "Roquefort, chèvre, olives", "12,50"),
+        (E, "Bolognaise", "Viande hachée, oignons, olives", "12,50"),
+        (E, "Poulet", "Poulet, pommes de terre, oignons, ketchup, olives", "13,00"),
+        (E, "Poulet basquaise", "Poulet, oignons, poivrons, olives", "13,00"),
+        (S, "Sauce barbecue"),
+        (E, "Carnivore", "Poulet, viande hachée, olives", "13,50"),
+        (S, "Sauce crème fraîche"),
+        (E, "Alsacienne", "Lardons, oignons, olives", "11,50"),
+        (E, "Crémière", "Jambon blanc, olives", "11,50"),
+        (E, "Chèvre miel", "Chèvre, miel", "12,00"),
+        (E, "Indienne", "Poulet, oignons, curry, olives", "12,50"),
+        (E, "Kebab", "Poulet kebab, olives", "12,50"),
+        (E, "Tartiflette", "Lardons, pommes de terre, oignons, reblochon, olives", "13,00"),
+        (E, "Ingrédient supplémentaire", None, "1,00"),
     ]),
-    ("MENUS PITCHOU", False, [
-        it("Menu Pitchou 1,", "jambon blanc + frites du chef ou salade verte + sirop à l'eau", "7,50"),
-        it("Menu Pitchou 2,", "tender de poulet + frites du chef ou salade verte + sirop à l'eau", "8,50"),
+    ("MENUS PITCHOU", [
+        (E, "Menu Pitchou 1", "Jambon blanc, frites du chef ou salade verte, sirop à l'eau", "7,50"),
+        (E, "Menu Pitchou 2", "Tender de poulet, frites du chef ou salade verte, sirop à l'eau", "8,50"),
     ]),
-    ("DESSERTS", True, [
-        it("Pâtisserie individuelle du moment", None, "4,50"),
-        it("Mousse au chocolat maison", None, "4,50"),
-        it("Crème brûlée", None, "4,50"),
-        it("Panna cotta fruits rouges", None, "4,50"),
+    ("DESSERTS", [
+        (E, "Pâtisserie individuelle du moment", None, "4,50"),
+        (E, "Mousse au chocolat maison", None, "4,50"),
+        (E, "Crème brûlée", None, "4,50"),
+        (E, "Panna cotta fruits rouges", None, "4,50"),
     ]),
 ]
 
 VERSO = [
-    ("BOISSONS CHAUDES", True, [
-        it("Café", None, "1,50"), it("Déca", None, "1,50"), it("Café noisette", None, "1,60"), it("Café double", None, "2,40"),
-        it("Déca double", None, "2,40"), it("Café crème", None, "2,70"), it("Petit chocolat", None, "2,20"),
-        it("Grand chocolat", None, "2,70"), it("Cappuccino", None, "2,70"), it("Thé ou infusion", None, "2,70"),
+    ("BOISSONS CHAUDES", [
+        (E, "Café ou déca", None, "1,50"), (E, "Café noisette", None, "1,60"), (E, "Café double ou déca double", None, "2,40"),
+        (E, "Café crème", None, "2,70"), (E, "Petit chocolat", None, "2,20"), (E, "Grand chocolat", None, "2,70"),
+        (E, "Cappuccino", None, "2,70"), (E, "Thé ou infusion", None, "2,70"),
     ]),
-    ("VIENNOISERIES ET PETIT DÉJEUNER", True, [
-        it("Croissant", None, "1,20"), it("Chocolatine", None, "1,30"), it("Pain aux raisins", None, "1,70"),
-        it("Petit déjeuner,", "café + croissant ou chocolatine", "2,20"),
-        it("Grand petit déjeuner,", "boisson chaude + croissant ou chocolatine + verre de jus d'orange", "5,50"),
+    ("VIENNOISERIES", [
+        (E, "Croissant", None, "1,20"), (E, "Chocolatine", None, "1,30"), (E, "Pain aux raisins", None, "1,70"),
+        (S, "Petit déjeuner"),
+        (E, "Café + croissant ou chocolatine", None, "2,20"),
+        (E, "Boisson chaude + croissant ou chocolatine + verre de jus d'orange", None, "5,50"),
     ]),
-    ("BOISSONS FRAÎCHES", True, [
-        it("Ice Tea, Coca-Cola, Coca Zéro, Fanta orange, Oasis tropical, Orangina", "33 cl", "2,00", ("50 cl", "2,70")),
-        it("Maid orange", "33 cl", "2,00"), it("Capri-Sun multivitaminé", "25 cl", "1,60"), it("Red Bull", "25 cl", "3,00"),
-        it("Jus d'orange frais", None, "3,50"),
+    ("BOISSONS FRAÎCHES", [
+        (E, "Sodas 33 cl", "Ice Tea, Coca-Cola, Coca Zéro, Fanta orange, Oasis tropical, Orangina, Maid orange", "2,00"),
+        (E, "Sodas 50 cl", "Ice Tea, Coca-Cola, Coca Zéro, Fanta orange, Oasis tropical, Orangina", "2,70"),
+        (E, "Capri-Sun multivitaminé 25 cl", None, "1,60"), (E, "Red Bull 25 cl", None, "3,00"),
+        (E, "Jus d'orange frais", None, "3,50"),
+        (S, "Fabrication artisanale"),
+        (E, "Limonade citron La Templière", None, "3,00"),
+        (E, "Jus de fruits « Pressoir de Provence » 25 cl", "Nectar poire, orange carotte, pomme ou ananas goyave", "3,80"),
+        (E, "Grenade bio « Pressoir de Provence » 25 cl", None, "3,90"),
     ]),
-    ("LIMONADES ET JUS DE FRUITS ARTISANAUX", False, [
-        it("Limonade citron La Templière", None, "3,00"),
-        it("Jus de fruits « Pressoir de Provence » 25 cl,", "nectar poire, orange carotte, pomme ou ananas goyave", "3,80"),
-        it("Grenade bio « Pressoir de Provence » 25 cl", None, "3,90"),
+    ("EAUX ET SIROPS", [
+        (E, "Vittel ou San Pellegrino 50 cl", None, "2,90"),
+        (E, "Vittel, Evian ou San Pellegrino 1 L", "Bouteille en verre", "4,50"),
+        (E, "Sirop à l'eau", "Fraise, menthe, grenadine ou citron", "2,30"),
     ]),
-    ("EAUX MINÉRALES ET SIROPS", True, [
-        it("Vittel, bouteille en verre", "1 L", "4,50", ("50 cl", "2,90")),
-        it("Evian, bouteille en verre", "1 L", "4,50"),
-        it("San Pellegrino, bouteille en verre", "1 L", "4,50", ("50 cl", "2,90")),
-        it("Sirop à l'eau,", "fraise, menthe, grenadine ou citron", "2,30"),
+    ("BIÈRES", [
+        (E, "Pression 25 cl", "Blanche, ambrée ou blonde", "4,00"), (E, "Panaché", None, "4,00"), (E, "Monaco", None, "4,50"),
+        (E, "La Templière, bière de légende", "Blanche, ambrée ou blonde", "4,50"),
     ]),
-    ("APÉRITIFS", True, [
-        it("Martini Rosso", "5 cl", "4,50"), it("Martini Bianco", "5 cl", "4,50"), it("Pastis 51", "2 cl", "3,50"), it("Ricard", "2 cl", "3,50"),
-        it("Gentiane de Cette 5 cl,", "servie fraîche, merveilleux prélude à un repas gourmand", "4,50"),
-        it("Anis Cristal 2 cl,", "anisette de la célèbre recette de Manuel Liminanas", "4,00"),
-        it("Anis Cristal N.A. 2 cl,", "anisette sans alcool", "4,50"),
+    ("APÉRITIFS", [
+        (E, "Martini Rosso ou Bianco 5 cl", None, "4,50"), (E, "Pastis 51 ou Ricard 2 cl", None, "3,50"),
+        (E, "Gentiane de Cette 5 cl", "Servie fraîche, merveilleux prélude à un repas gourmand", "4,50"),
+        (E, "Anis Cristal 2 cl", "Anisette de la célèbre recette de Manuel Liminanas", "4,00"),
+        (E, "Anis Cristal N.A. 2 cl", "Anisette sans alcool", "4,50"),
     ]),
-    ("BIÈRES", True, [
-        it("Pression 25 cl,", "blanche, ambrée ou blonde", "4,00"), it("Monaco", None, "4,50"), it("Panaché", None, "4,00"),
-        it("La Templière, bière de légende,", "blanche, ambrée ou blonde", "4,50"),
+    ("COCKTAILS", [
+        (E, "Lillet rosé tonic", "Cocktail du bassin d'Arcachon", "8,50"),
+        (E, "Spritz original", "Aperol, vin mousseux, tranche de citron", "8,50"),
+        (E, "Spritz sétois", "Gentiane de Cette, vin mousseux", "8,50"),
+        (S, "Sans alcool"),
+        (E, "Gin tonic Sober 0°", None, "8,50"), (E, "Rhum 0° coca", None, "8,50"),
+        (E, "Whisky 0° orange ou coca", None, "8,50"), (E, "Virgin mojito menthe fraîche", None, "8,50"),
     ]),
-    ("COCKTAILS", False, [
-        it("Lillet rosé tonic,", "cocktail du bassin d'Arcachon", "8,50"),
-        it("Spritz original,", "Aperol, vin mousseux, tranche de citron", "8,50"),
-        it("Spritz sétois,", "gentiane de Cette, vin mousseux", "8,50"),
+    ("DIGESTIFS", [
+        (E, "Diplomatico Réserve 4 cl", "Notes d'orange, caramel anglais, réglisse", "8,00"),
+        (E, "Rhum Don Papa Baroko 4 cl", "Notes de fruits confits", "8,00"),
+        (E, "Rhum Eminente Réserve 7 ans 4 cl", "Rhum de Cuba, notes de café, chocolat", "9,50"),
+        (E, "Ballantine's Finest 4 cl", None, "5,50"),
+        (E, "Gin Belle Rive méditerranéen 4 cl", "Gin français, palette aromatique délicieusement subtile", "7,50"),
+        (E, "Gin Tanqueray N° Ten 4 cl", "Le seul gin élaboré avec des fruits frais", "8,00"),
+        (E, "Loco Loco 5 cl", "Liqueurs made in Occitanie : menthe folle, pêche, pomme ou vert givré (citron givré)", "4,50"),
     ]),
-    ("COCKTAILS SANS ALCOOL", True, [
-        it("Gin tonic Sober 0°", None, "8,50"), it("Rhum 0° coca", None, "8,50"),
-        it("Whisky 0° orange ou coca", None, "8,50"), it("Virgin mojito menthe fraîche", None, "8,50"),
-    ]),
-    ("DIGESTIFS", False, [
-        it("Diplomatico Réserve 4 cl,", "notes d'orange, caramel anglais, réglisse", "8,00"),
-        it("Rhum Don Papa Baroko 4 cl,", "notes de fruits confits", "8,00"),
-        it("Rhum Eminente Réserve 7 ans 4 cl,", "rhum de Cuba, notes de café, chocolat", "9,50"),
-        it("Ballantine's Finest 4 cl", None, "5,50"),
-        it("Gin Belle Rive méditerranéen 4 cl,", "gin français, palette aromatique délicieusement subtile", "7,50"),
-        it("Gin Tanqueray N° Ten 4 cl,", "le seul gin élaboré avec des fruits frais", "8,00"),
-        it("Loco Loco 5 cl, liqueurs made in Occitanie,", "menthe folle, pêche, pomme ou vert givré (citron givré)", "4,50"),
-    ]),
-    ("CHAMPAGNE ET VINS", False, [
-        it("Champagne Piper-Heidsieck,", "la bouteille de 75 cl avec accompagnement", "95,00"),
-        it("Verre de vin de la région à l'honneur", None, "3,50"),
-        note("Demandez notre carte des vins"),
+    ("CHAMPAGNE ET VINS", [
+        (E, "Champagne Piper-Heidsieck 75 cl", "La bouteille, avec accompagnement", "95,00"),
+        (E, "Verre de vin de la région à l'honneur", None, "3,50"),
+        (N, "Demandez notre carte des vins"),
     ]),
 ]
+MENTIONS = {"RECTO": ["Prix nets en euros TTC, service compris. Liste des allergènes disponible sur demande."],
+            "VERSO": ["L'abus d'alcool est dangereux pour la santé, à consommer avec modération.", "Prix nets en euros TTC, service compris."]}
+SURTITRE = {"RECTO": "LA CARTE", "VERSO": "LES BOISSONS"}
 
-MENTIONS_RECTO = ["PRIX NETS EN EUROS TTC, SERVICE COMPRIS.", "LISTE DES ALLERGÈNES DISPONIBLE SUR DEMANDE.", "CARTE SERVIE SUR PLACE."]
-MENTIONS_VERSO = ["L'ABUS D'ALCOOL EST DANGEREUX POUR LA SANTÉ, À CONSOMMER AVEC MODÉRATION.", "PRIX NETS EN EUROS TTC, SERVICE COMPRIS."]
+# ------------------------------------------------------------------ styles -------------------
+STYLES = {
+    # 2 colonnes alignées à gauche, prix à droite, cadre double filet, logo rond : la brasserie dans la charte Galzin
+    "brasserie": dict(fond=C["creme"], encre=C["chocolat_fonce"], doux="#6B4A35", titre=C["chocolat"], prix=ROUGE, deco=C["caramel"],
+                      nom=(HEROICA, True, False), desc=(HEROICA, False, False), centre=False, rd=0.76, rt=2.0, marge=250, y0=640),
+    # l'esprit bouillon du modèle (hachures, machine à écrire, tout centré), mais en 2 colonnes
+    "bouillon": dict(fond="#FFFDF9", encre="#2A2422", doux="#4A423E", titre=ROUGE, prix=ROUGE, deco=ROUGE,
+                     nom=(MONO, True, True), desc=(MONO, False, True), centre=True, rd=0.72, rt=2.6, marge=170, y0=690),
+    # affiche de bistrot : nappe vichy, bandeaux pleins, noms en Impact
+    "bistrot": dict(fond="#FFFDF9", encre="#2A2422", doux="#4A423E", titre=ROUGE, prix=ROUGE, deco=ROUGE,
+                    nom=(IMPACT, False, True), desc=(HEROICA, False, False), centre=False, rd=0.72, rt=1.75, marge=200, y0=640),
+}
+GOUTTIERE = 140
 
 
-# ---------------------------------------------------------------- mise en page ---------------
-def mots(article):
-    """Article -> liste de (style, mot) ; le prix reste collé au mot qui le précède."""
-    out = []
-    for st, t in article:
-        for m in t.upper().split():
-            out.append([st, m])
-    res = []
-    for st, m in out:
-        if st == "p" and res:
-            res[-1].append((st, m))
+# ------------------------------------------------------------------ mesure -------------------
+def largeur(txt, police, taille, gras=False):
+    """Largeur estimée (prudente) : exacte en Courier, approchée pour Impact et Eroika Slab."""
+    if police == MONO:
+        return 0.6 * taille * len(txt)
+    w = 0.0
+    for ch in txt:
+        if police == IMPACT:
+            w += 0.22 if ch == " " else 0.29 if ch in "I1.,'’:;!-" else 0.66 if ch in "MW" else 0.5
         else:
-            res.append([(st, m)])
-    return res            # liste de « blocs insécables », chacun = [(style, mot), ...]
+            w += (0.27 if ch == " " else 0.31 if ch in "iljtfr.,'’:;!()-I1" else 0.86 if ch in "mwMW" else
+                  0.68 if ch.isupper() else 0.56)
+    return w * taille * (1.04 if gras else 1.0)
 
 
-def larg(bloc):
-    return sum(len(m) for _, m in bloc) + (len(bloc) - 1) * 2
+def coupe(txt, police, taille, maxw, gras=False):
+    L, cur = [], ""
+    for m in txt.split():
+        essai = (cur + " " + m).strip()
+        if cur and largeur(essai, police, taille, gras) > maxw:
+            L.append(cur); cur = m
+        else:
+            cur = essai
+    return L + [cur]
 
 
-def lignes_article(article, n):
-    """Coupe un article en lignes équilibrées d'au plus n caractères."""
-    blocs = mots(article)
-    total = sum(larg(b) for b in blocs) + len(blocs) - 1
-    nl = -(-total // n)
-    while True:
-        cible = min(n, -(-total // nl) + 6)
-        L, cur, w = [], [], 0
-        for b in blocs:
-            lw = larg(b)
-            if cur and w + 1 + lw > cible:
-                L.append(cur); cur, w = [], 0
-            w += lw + (1 if cur else 0)
-            cur.append(b)
-        L.append(cur)
-        if len(L) <= nl or cible >= n:
-            return L
-        nl += 1
+def t(x, y, txt, taille, fill, police, gras=False, anchor="start", italic=False, spacing=0):
+    a = (' font-weight="bold"' if gras else "") + (' font-style="italic"' if italic else "")
+    a += f' letter-spacing="{spacing}"' if spacing else ""
+    return (f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}" font-family="{police}" font-size="{taille:.1f}" '
+            f'fill="{fill}"{a} xml:space="preserve">{escape(txt, quote=False)}</text>')
 
 
-def lignes_section(articles, n, serre):
-    """Renvoie des lignes ; chaque ligne = liste d'articles partiels (liste de blocs)."""
-    out, cur, w = [], [], 0
+# ------------------------------------------------------------------ composition --------------
+def section(st, x, y, cw, titre, articles, s, k):
+    """Dessine une rubrique dans une colonne ; renvoie (svg, y bas). k = aération verticale."""
+    L, cx = [], x + cw / 2
+    pn, gn, capn = st["nom"]
+    pd, gd, capd = st["desc"]
+    ts, ds = s * st["rt"], s * st["rd"]
+    y += s * 1.5 * k
+    if st is STYLES["bistrot"]:
+        L.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="{ts * 1.28:.0f}" fill="{st["titre"]}"/>')
+        L.append(t(cx, y + ts * 1.02, titre, ts, st["fond"], IMPACT, anchor="middle", spacing=3))
+        y += ts * 1.28
+    else:
+        y += ts * 0.8
+        L.append(t(cx, y, titre, ts, st["titre"], IMPACT, anchor="middle", spacing=3))
+        if st is STYLES["brasserie"]:
+            d = largeur(titre, IMPACT, ts) / 2 + ts * 0.45
+            for sg in (-1, 1):
+                L.append(f'<path d="M{cx + sg * d:.0f} {y - ts * 0.33:.0f}H{(x if sg < 0 else x + cw):.0f}" stroke="{st["deco"]}" stroke-width="5"/>')
+        y += ts * 0.18
+    y += s * 0.25
     for a in articles:
-        special = a[0][0] in ("n", "s")
-        ls = lignes_article(a, n)
-        if serre and not special and len(ls) == 1:
-            lw = sum(larg(b) for b in ls[0]) + len(ls[0]) - 1
-            if cur and w + 4 + lw > n:
-                out.append(cur); cur, w = [], 0
-            w += lw + (4 if cur else 0)
-            cur.append(ls[0])
+        if a[0] == S:
+            y += s * 1.45
+            L.append(t(cx if st["centre"] else x, y, a[1].upper(), s * 0.86, st["titre"], IMPACT if pn != MONO else MONO, gras=pn == MONO,
+                       anchor="middle" if st["centre"] else "start", spacing=4))
+            y += s * 0.1
             continue
-        if cur:
-            out.append(cur); cur, w = [], 0
-        out += [[l] for l in ls]
-    if cur:
-        out.append(cur)
-    return out
-
-
-def rendu_ligne(x, y, ligne, s, t):
-    style = {"b": (t["encre"], True), "r": (t["doux"], False), "p": (t["prix"], True), "n": (t["titre"], True), "s": (t["titre"], True)}
-    runs = []
-    for i, art in enumerate(ligne):
-        if i:
-            runs.append(("r", NB * 4))
-        for j, bloc in enumerate(art):
-            if j:
-                runs.append((bloc[0][0], NB * (3 if art[j - 1][-1][0] == "p" else 1)))
-            for k, (st, m) in enumerate(bloc):
-                runs.append((st, (NB * 2 if k else "") + m))
-    sp = ""
-    for st, m in runs:
-        col, gras = style[st]
-        sp += f'<tspan fill="{col}"' + (' font-weight="bold"' if gras else "") + f'>{escape(m, quote=False)}</tspan>'
-    return (f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" font-family="{MONO}" font-size="{s:.1f}" '
-            f'xml:space="preserve">{sp}</text>')
-
-
-def corps(sections, s, k, t, y0, rendre=True):
-    """Pose les sections à partir de y0 ; renvoie (svg, y final)."""
-    n = int((W - 2 * MARGE) / (0.6 * s))
-    pas, L, y = s * 1.36, [], y0
-    for titre, serre, articles in sections:
-        y += s * 3.9 * k
-        L.append(text(W / 2, y, titre, s * 2.9, t["titre"], spacing=3))
-        y += s * 0.55 * k
-        for ligne in lignes_section(articles, n, serre):
-            st = ligne[0][0][0][0]
-            y += pas * (1 + (k - 1) * 0.5) + (s * 0.5 if st == "s" else 0)
-            L.append(rendu_ligne(W / 2, y, ligne, s, t))
+        if a[0] == N:
+            for l in coupe(a[1].upper() if capd else a[1], pd, ds, cw, True):
+                y += ds * 1.3
+                L.append(t(cx if st["centre"] else x, y, l, ds, st["titre"], pd, gras=True, italic=pd == HEROICA,
+                           anchor="middle" if st["centre"] else "start"))
+            y += s * 0.2
+            continue
+        _, nom, desc, prix = a
+        nom = nom.upper() if capn else nom
+        y += s * 0.42 * k
+        if st["centre"]:
+            ls = coupe(nom + "  " + prix, pn, s, cw, gn)
+            for i, l in enumerate(ls):
+                y += s * 1.16
+                if i == len(ls) - 1 and l.endswith(prix):
+                    L.append(f'<text x="{cx:.0f}" y="{y:.0f}" text-anchor="middle" font-family="{pn}" font-size="{s:.1f}" font-weight="bold" '
+                             f'fill="{st["encre"]}" xml:space="preserve">{escape(l[:-len(prix)], quote=False)}<tspan fill="{st["prix"]}">{prix}</tspan></text>')
+                else:
+                    L.append(t(cx, y, l, s, st["encre"], pn, gras=True, anchor="middle"))
+        else:
+            wp = largeur(prix, pn, s, True) + s * 0.9
+            ls = coupe(nom, pn, s, cw - wp, gn)
+            for i, l in enumerate(ls):
+                y += s * 1.16
+                L.append(t(x, y, l, s, st["encre"], pn, gras=gn, spacing=1 if pn == IMPACT else 0))
+            L.append(t(x + cw, y, prix, s, st["prix"], pn, gras=True, anchor="end"))
+        if desc:
+            for l in coupe(desc.upper() if capd else desc, pd, ds, cw - (0 if st["centre"] else s * 0.5), gd):
+                y += ds * 1.24
+                L.append(t(cx if st["centre"] else x, y, l, ds, st["doux"], pd, gras=gd, anchor="middle" if st["centre"] else "start"))
     return "\n".join(L), y
 
 
-def hachures(y, h, color, id):
+def colonnes(st, sections, s, k=(1.0, 1.0)):
+    """Répartit les rubriques sur 2 colonnes (coupure la plus équilibrée) ; renvoie (svg, hauteur max, bas de chaque colonne)."""
+    cw = (W - 2 * st["marge"] - GOUTTIERE) / 2
+    hs = [section(st, 0, 0, cw, ti, ar, s, 1.0)[1] for ti, ar in sections]
+    cut = min(range(1, len(sections)), key=lambda i: max(sum(hs[:i]), sum(hs[i:])))
+    out, bas = [], []
+    for c, part in enumerate((sections[:cut], sections[cut:])):
+        y = st["y0"]
+        for ti, ar in part:
+            g, y = section(st, st["marge"] + c * (cw + GOUTTIERE), y, cw, ti, ar, s, k[c])
+            out.append(g)
+        bas.append(y)
+    return "\n".join(out), max(bas), bas
+
+
+def hachures(y, h, color):
     pas, d, x = 17, [], -h
     while x < W:
-        x1, y1, x2, y2 = x, y + h, x + h, y            # segment à 45°, rogné aux bords de la page
+        x1, y1, x2, y2 = x, y + h, x + h, y
         if x1 < 0:
             y1 += x1; x1 = 0
         if x2 > W:
             y2 += x2 - W; x2 = W
         d.append(f"M{x1} {y1}L{x2} {y2}")
         x += pas
-    return f'<path id="{id}" d="{"".join(d)}" fill="none" stroke="{color}" stroke-width="6"/>'
+    return f'<path d="{"".join(d)}" fill="none" stroke="{color}" stroke-width="6"/>'
 
 
-def face(nom, sections, mentions, surtitre, t, s, k):
-    cx = W / 2
-    L = [f'<g id="{nom}_FOND"><rect width="{W}" height="{H}" fill="{t["fond"]}"/></g>',
-         f'<g id="{nom}_HACHURES">' + hachures(95, 130, t["hachure"], f"{nom}-bande-haut") + hachures(H - 225, 130, t["hachure"], f"{nom}-bande-bas") + '</g>',
-         f'<g id="{nom}_ENTETE">'
-         + text(cx, 392, surtitre, 92, t["titre"], spacing=7)
-         + f'<g transform="rotate(-4 {cx} 660)">' + text(cx + 12, 754, "GALZIN", 340, t["ombre"], spacing=12)
-         + text(cx, 740, "GALZIN", 340, t["titre"], spacing=12) + '</g>'
-         + text(cx, 895, "MAISON FONDÉE EN 1938", 72, t["titre"], spacing=6) + '</g>']
-    c, _ = corps(sections, s, k, t, Y0)
-    L.append(f'<g id="{nom}_CARTE">{c}</g>')
-    m = "".join(f'<text x="{cx:.0f}" y="{H - 290 - 40 * (len(mentions) - 1 - i):.0f}" text-anchor="middle" font-family="{MONO}" '
-                f'font-size="27" font-weight="bold" fill="{t["encre"]}">{escape(x, quote=False)}</text>' for i, x in enumerate(mentions))
-    L.append(f'<g id="{nom}_MENTIONS">{m}</g>')
-    return "\n".join(L)
+def vichy(y, color, q=45, rangs=3):
+    plein, demi = [], []
+    for r in range(rangs):
+        for c in range(W // q):
+            if r % 2 == 0 and c % 2 == 0:
+                plein.append(f"M{c * q} {y + r * q}h{q}v{q}h{-q}z")
+            elif r % 2 == 0 or c % 2 == 0:
+                demi.append(f"M{c * q} {y + r * q}h{q}v{q}h{-q}z")
+    return f'<path d="{"".join(plein)}" fill="{color}"/><path d="{"".join(demi)}" fill="{color}" fill-opacity="0.38"/>'
 
 
-Y0, YMAX = 915, H - 440
+def entete(nom_style, st, face):
+    cx, sur = W / 2, SURTITRE[face]
+    if nom_style == "bouillon":
+        return (hachures(70, 100, st["deco"]) + hachures(H - 170, 100, st["deco"])
+                + t(cx, 268, sur, 84, st["titre"], IMPACT, anchor="middle", spacing=7)
+                + f'<g transform="rotate(-4 {cx} 450)">' + t(cx + 10, 530, "GALZIN", 250, "#F4A9AE", IMPACT, anchor="middle", spacing=10)
+                + t(cx, 520, "GALZIN", 250, st["titre"], IMPACT, anchor="middle", spacing=10) + '</g>'
+                + t(cx, 650, "MAISON FONDÉE EN 1938", 58, st["titre"], IMPACT, anchor="middle", spacing=5))
+    deco = (f'<rect x="80" y="80" width="{W - 160}" height="{H - 160}" fill="none" stroke="{st["titre"]}" stroke-width="10"/>'
+            f'<rect x="112" y="112" width="{W - 224}" height="{H - 224}" fill="none" stroke="{st["deco"]}" stroke-width="4"/>'
+            if nom_style == "brasserie" else vichy(0, st["deco"]) + vichy(H - 135, st["deco"]))
+    return (deco + logo(st["marge"], 205, 370)
+            + t(cx + 190, 440, sur, 250, st["titre"], IMPACT, anchor="middle", spacing=8)
+            + t(cx + 190, 545, "Maison fondée en 1938 · Sur place", 66, st["encre"], HEROICA, gras=True, italic=True, anchor="middle"))
 
 
-def ajuste(sections):
-    """Plus grand corps de texte qui tient dans la hauteur."""
-    s = 46.0
-    while corps(sections, s, 1, THEMES["chocolat"], Y0)[1] > YMAX:
-        s -= 0.25
+YBAS = H - 400
+
+
+def corps_max(st):
+    s = 70.0
+    while max(colonnes(st, RECTO, s)[1], colonnes(st, VERSO, s)[1]) > YBAS:
+        s -= 0.5
     return s
 
 
-def carte(theme):
-    t = THEMES[theme]
-    s = min(ajuste(RECTO), ajuste(VERSO))
-    ks = []
-    for sec in (RECTO, VERSO):                      # même corps des deux côtés ; on aère la face la moins chargée
-        k = 1.0
-        while k < 1.8 and corps(sec, s, k + 0.02, t, Y0)[1] <= YMAX:
-            k += 0.02
-        ks.append(k)
-    body = (f'<g id="RECTO">{face("RECTO", RECTO, MENTIONS_RECTO, "LA CARTE", t, s, ks[0])}</g>\n'
-            f'<g id="VERSO" transform="translate({W + ECART} 0)">{face("VERSO", VERSO, MENTIONS_VERSO, "LES BOISSONS", t, s, ks[1])}</g>\n'
-            f'<g id="PLANS_DE_TRAVAIL"><rect id="plan-recto" width="{W}" height="{H}" fill="none"/>'
-            f'<rect id="plan-verso" x="{W + ECART}" width="{W}" height="{H}" fill="none"/></g>')
-    return svg(2 * W + ECART, H, body, f"Galzin - Carte sur place recto verso (style bouillon, {theme})"), s, ks
+def carte(nom_style):
+    st = STYLES[nom_style]
+    s = corps_max(st)
+    faces = []
+    for i, (face, sections) in enumerate((("RECTO", RECTO), ("VERSO", VERSO))):
+        k = [1.0, 1.0]
+        for c in (0, 1):                                   # on aère chaque colonne jusqu'à toucher le bas
+            while k[c] < 2.6:
+                k[c] += 0.02
+                if colonnes(st, sections, s, k)[2][c] > YBAS:
+                    k[c] -= 0.02
+                    break
+        g, _, _ = colonnes(st, sections, s, k)
+        m = "".join(t(W / 2, H - 250 - 44 * (len(MENTIONS[face]) - 1 - j), x.upper() if st["centre"] else x, 32, st["encre"],
+                      MONO if st["centre"] else HEROICA, gras=True, italic=not st["centre"], anchor="middle")
+                    for j, x in enumerate(MENTIONS[face]))
+        tr = f' transform="translate({W + ECART} 0)"' if i else ""
+        faces.append(f'<g id="{face}"{tr}><g id="{face}_FOND"><rect width="{W}" height="{H}" fill="{st["fond"]}"/></g>'
+                     f'<g id="{face}_ENTETE">{entete(nom_style, st, face)}</g><g id="{face}_CARTE">{g}</g><g id="{face}_MENTIONS">{m}</g></g>')
+    faces.append(f'<g id="PLANS_DE_TRAVAIL"><rect id="plan-recto" width="{W}" height="{H}" fill="none"/>'
+                 f'<rect id="plan-verso" x="{W + ECART}" width="{W}" height="{H}" fill="none"/></g>')
+    return svg(2 * W + ECART, H, "\n".join(faces), f"Galzin - Carte sur place recto verso ({nom_style})"), s
 
 
 if __name__ == "__main__":
-    for th in THEMES:
-        out, s, ks = carte(th)
-        (HERE / f"galzin-carte-bouillon-{th}.svg").write_text(out, encoding="utf-8")
-    print(f"corps {s} (= {s * 0.2835:.1f} pt), aération recto/verso {ks}")
+    for n in STYLES:
+        out, s = carte(n)
+        (HERE / f"galzin-carte-{n}.svg").write_text(out, encoding="utf-8")
+        print(f"{n} : noms {s * 0.2835:.1f} pt, descriptions {s * STYLES[n]['rd'] * 0.2835:.1f} pt")
