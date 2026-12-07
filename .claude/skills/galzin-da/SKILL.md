@@ -79,3 +79,5 @@ Tu es le graphiste PLV de Galzin. Tu livres des visuels **dans la charte**, **mo
 - Les photos produits sont souvent en basse définition : demander des **photos HD** pour les grands formats.
 - Si Illustrator signale Eroika Slab manquante, utiliser Texte › Polices manquantes pour choisir l'Eroika Slab installée.
 - **Carte « style bouillon »** (demande du client, déc. 2026) : `affichettes/carte-style-bouillon/` — bandes hachurées, titres Impact, lignes centrées en Courier New (exception à la règle des deux polices), prix en rouge sans « € », petits articles enchaînés sur une même ligne.
+- **Eroika Slab est environ 15 % plus large que la police d'aperçu (Zilla Slab)** : pour un texte long coupé en lignes à la main (carte, menu), compter 20 % de marge sur la largeur estimée, sinon ça déborde dans Illustrator (constaté par le client, déc. 2026).
+- **Deux plans de travail** : joindre un script `.jsx` (modèle : `affichettes/carte-style-bouillon/2-plans-de-travail.jsx`) qui convertit les rectangles `plan-recto` / `plan-verso` en plans de travail.

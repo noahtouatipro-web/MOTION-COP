@@ -180,7 +180,8 @@ def largeur(txt, police, taille, gras=False):
         else:
             w += (0.27 if ch == " " else 0.31 if ch in "iljtfr.,'’:;!()-I1" else 0.86 if ch in "mwMW" else
                   0.68 if ch.isupper() else 0.56)
-    return w * taille * (1.04 if gras else 1.0)
+    # Eroika Slab réelle (Illustrator) est ~15 % plus large que Zilla Slab (aperçu) : calibré sur capture, avec marge
+    return w * taille * (1.04 if gras else 1.0) * (1.0 if police == IMPACT else 1.22)
 
 
 def coupe(txt, police, taille, maxw, gras=False):
