@@ -11,7 +11,7 @@ Unités : 1 unité = 0,1 mm. Le contenu (accroche, e-mail, codes d'exemple) se r
 import sys
 from pathlib import Path
 
-from build import (ACCROCHE_2_LIGNES, ARGENT, BANDEAU, C, CADEAU, CODE_EXEMPLE, EMAIL, ETAPE_3, HEROICA, LIMITE,
+from build import (ACCROCHE_2_LIGNES, ARGENT, BANDEAU, C, CODE_EXEMPLE, CONTACT, EMAIL, ETAPE_3, HEROICA, LIMITE,
                    couronne, image, svg, text, tirets)
 from galzin_kit import ASSETS
 
@@ -24,8 +24,8 @@ TEXTE = (360, 130)          # texte caché : maximum
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
 MENTIONS = (
     "Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks.",
-    f"25 tickets gagnants. Photo et retrait du cadeau jusqu'au {LIMITE}.",
-    "Un QR code par ticket gagnant. Règlement sur demande. Votre e-mail sert uniquement à l'envoi du lot.",
+    "25 tickets gagnants, un QR code par ticket gagnant. Passé ces délais, le ticket est caduc.",
+    f"Règlement sur demande par e-mail à {EMAIL}. Votre e-mail sert uniquement à l'envoi du lot.",
 )
 
 
@@ -105,12 +105,12 @@ def recto(x, y, k, resultat, gratte=False, controle=False):
 def verso(x, y, k="verso", controle=False):
     K = k.upper()
     cx = x + TW / 2
-    lignes = [("1", y + 208, "Prenez en photo votre ticket gratté"),
-              ("2", y + 272, "Envoyez-la à"),
-              ("3", y + 336, " ".join(ETAPE_3))]
+    lignes = [("1", y + 198, "Prenez en photo votre ticket gratté"),
+              ("2", y + 254, f"Envoyez-la au plus tard le {CONTACT} à"),
+              ("3", y + 364, " ".join(ETAPE_3))]
     etapes = ""
     for n, cy, t in lignes:
-        etapes += (f'<circle cx="{x + 78}" cy="{cy}" r="25" fill="url(#OrangeRouge)"/>'
+        etapes += (f'<circle cx="{x + 78}" cy="{cy}" r="23" fill="url(#OrangeRouge)"/>'
                    + text(x + 78, cy + 14, n, 38, C["blanc"])
                    + text(x + 120, cy + 11, t, 30, CHOCO, HEROICA, "start", bold=True))
     return (
@@ -120,9 +120,9 @@ def verso(x, y, k="verso", controle=False):
         f'<g id="TEXTES_{K}">'
         + text(x + 350, y + 100, "VOUS AVEZ GAGNÉ ?", 66, CREME)
         + etapes
-        + f'<rect x="{x + 330}" y="{y + 242}" width="450" height="60" rx="30" fill="url(#OrangeRouge)"/>'
-        + text(x + 555, y + 289, EMAIL, 48, C["blanc"])
-        + text(cx, y + 402, CADEAU, 26, CHOCO, HEROICA, italic=True, bold=True)
+        + f'<rect x="{x + 120}" y="{y + 281}" width="420" height="54" rx="27" fill="url(#OrangeRouge)"/>'
+        + text(x + 330, y + 324, EMAIL, 44, C["blanc"])
+        + text(x + 120, y + 404, f"Cadeau à retirer en boutique jusqu'au {LIMITE}", 24, CHOCO, HEROICA, "start", italic=True, bold=True)
         + text(cx, y + 446, MENTIONS[0], 17, CHOCO, HEROICA)
         + text(cx, y + 470, MENTIONS[1], 17, CHOCO, HEROICA)
         + text(cx, y + 494, MENTIONS[2], 17, CHOCO, HEROICA)

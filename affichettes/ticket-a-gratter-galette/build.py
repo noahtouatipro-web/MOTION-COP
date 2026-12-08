@@ -30,15 +30,12 @@ ACCROCHE = "Un produit de l'Épiphanie au choix à gagner"
 ACCROCHE_2_LIGNES = ("Un produit de l'Épiphanie", "au choix à gagner")
 ETAPE_3 = ("Recevez votre QR code", "et choisissez votre cadeau")
 CADEAU = "Votre cadeau : 1 produit de l'Épiphanie au choix"
-LIMITE = "17 janvier 2027 inclus"                                    # dernier jour pour écrire et retirer le lot
+CONTACT = "12 janvier 2027"          # dernier jour pour envoyer la photo
+LIMITE = "17 janvier 2027 inclus"   # dernier jour pour retirer le cadeau                                    # dernier jour pour écrire et retirer le lot
 EMAIL = "noah@galzin.fr"
 CODE_EXEMPLE = {"gagnant": "GZ-7K4P-9QX2", "perdant": "GZ-3M8T-5HW6"}   # un code différent par ticket (codes.py)
-MENTIONS = (
-    "Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks. "
-    "25 tickets gagnants.",
-    "Un QR code par ticket gagnant. Règlement adressé gratuitement sur simple demande. "
-    "Votre adresse e-mail sert uniquement à l'envoi de votre lot.",
-)
+MENTIONS = ("Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks. 25 tickets gagnants, un QR code par ticket.",
+            f"Passé ces délais, le ticket est caduc. Règlement sur demande par e-mail à {EMAIL}. Votre e-mail sert uniquement à l'envoi du lot.")
 
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
 ARGENT = ('<defs><linearGradient id="Argent" x1="0" y1="0" x2="1" y2="1">'
@@ -127,7 +124,7 @@ def verso(x, y, k="verso"):
     K = k.upper()
     cx = x + TW / 2
     etapes = [("1", "Prenez en photo", "votre ticket gratté"),
-              ("2", "Envoyez la photo", "à l'adresse ci-dessous"),
+              ("2", "Envoyez-la au plus tard", f"le {CONTACT}"),
               ("3",) + ETAPE_3]
     cols = ""
     for (n, l1, l2), ex in zip(etapes, (x + 270, x + 750, x + 1230)):
