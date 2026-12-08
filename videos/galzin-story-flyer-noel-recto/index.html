@@ -44,7 +44,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="24.5" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-fps="30" data-width="1080" data-height="1920">
       <div id="rays"></div>
 
       <!-- ===== EN-TÊTE DORÉ ===== -->
@@ -133,7 +133,7 @@
         const tl = gsap.timeline({ paused: true });
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;
-        const DUR = 24.5;
+        const DUR = 28; // montage ~8 s puis 20 s d'image fixe
 
         // ---- boules de Noël suspendues ----
         const BAUBLES = [
@@ -176,38 +176,34 @@
         };
 
         // ---- en-tête ----
-        tl.fromTo("#head", { y: -360 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0.1);
+        tl.fromTo("#head", { y: -360 }, { y: 0, duration: 0.6, ease: "power3.out" }, 0.05);
         BAUBLES.forEach((b, i) => {
-          tl.fromTo("#bb" + i, { rotation: i % 2 ? 26 : -26 }, { rotation: 0, duration: 2.2, ease: "elastic.out(1, 0.35)" }, 0.45 + i * 0.05);
-          // balancement doux, fini (déterministe) jusqu'à la fin
-          const per = 1.6 + (i % 3) * 0.25;
-          const reps = Math.floor((DUR - 2.8) / per) - 1;
-          tl.to("#bb" + i, { rotation: i % 2 ? 3 : -3, duration: per, ease: "sine.inOut", yoyo: true, repeat: reps }, 2.7 + i * 0.07);
+          tl.fromTo("#bb" + i, { rotation: i % 2 ? 26 : -26 }, { rotation: 0, duration: 1.8, ease: "elastic.out(1, 0.4)" }, 0.35 + i * 0.04);
         });
-        slide("#h-dec", -1, 0.55, 0.9);
-        tl.fromTo("#h-gam", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.8)" }, 0.95);
-        slide("#h-rec", 1, 1.35, 0.9);
-        pop("#logo", 1.75);
+        slide("#h-dec", -1, 0.35, 0.7);
+        tl.fromTo("#h-gam", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.6);
+        slide("#h-rec", 1, 0.85, 0.7);
+        pop("#logo", 1.1);
 
         // ---- titres de gamme ----
-        slide("#t-pre", -1, 2.4);
-        slide("#t-btt", 1, 3.3);
+        slide("#t-pre", -1, 1.5, 0.8);
+        slide("#t-btt", 1, 1.9, 0.8);
 
-        // ---- bûches, une par une (≈ 3 s chacune pour laisser lire) ----
+        // ---- bûches, une par une (rapide) ----
         const ROWS = [
-          { img: "#i1", txt: "#x1", side: -1, t: 4.5 },
-          { img: "#i2", txt: "#x2", side: 1, t: 7.5 },
-          { img: "#i3", txt: "#x3", side: -1, t: 10.6 },
-          { img: "#i4", txt: "#x4", side: 1, t: 13.7 },
-          { img: "#i5", txt: "#x5", side: -1, t: 16.9 },
+          { img: "#i1", txt: "#x1", side: -1, t: 2.5 },
+          { img: "#i2", txt: "#x2", side: 1, t: 3.4 },
+          { img: "#i3", txt: "#x3", side: -1, t: 4.3 },
+          { img: "#i4", txt: "#x4", side: 1, t: 5.2 },
+          { img: "#i5", txt: "#x5", side: -1, t: 6.1 },
         ];
         ROWS.forEach((r) => {
-          slide(r.img, r.side, r.t, 1.05);
-          slide(r.txt, -r.side, r.t + 0.3, 1.0);
+          slide(r.img, r.side, r.t, 0.85);
+          slide(r.txt, -r.side, r.t + 0.2, 0.85);
         });
-        pop("#badge", 19.9);
-        tl.fromTo("#badge", { scale: 1 }, { scale: 1.08, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 5 }, 20.7);
-        tl.fromTo("#foot", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 20.4);
+        pop("#badge", 7.1);
+        tl.fromTo("#foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.3);
+        // à partir de 8 s : image fixe pendant 20 s
 
         tl.set({}, {}, DUR);
       })();
