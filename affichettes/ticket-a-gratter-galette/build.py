@@ -6,8 +6,8 @@ Usage : python3 build.py
 
 Unités : 1 unité = 0,1 mm. Chaque face a 3 mm de fonds perdus et ses traits de coupe.
 La zone à gratter est un calque à part (ZONE_A_GRATTER_…) : l'imprimeur la remplace par son encre à gratter.
-Le résultat (GAGNÉ / PERDU) et le code de vérification sont dans SOUS_GRATTAGE_… : le code change à chaque
-ticket (données variables fournies par codes.py).
+Le résultat est dans SOUS_GRATTAGE_… : « PERDU » (identique sur tous les perdants) ou « GAGNÉ ! » suivi
+d'un numéro de 01 à 25 (un numéro différent par ticket gagnant).
 
 SVG volontairement simple pour Illustrator : identifiants uniques, calques nommés, pas de dégradé sur le
 texte, pas d'interlettrage, de masque, de filtre ni de paint-order.
@@ -28,13 +28,13 @@ FP = 30                     # fonds perdus
 BANDEAU = ("L'ÉPIPHANIE CHEZ GALZIN", "Dimanche 10 janvier 2027")     # jour de distribution des tickets
 ACCROCHE = "Un produit de l'Épiphanie au choix à gagner"
 ACCROCHE_2_LIGNES = ("Un produit de l'Épiphanie", "au choix à gagner")
-ETAPE_3 = ("Recevez votre QR code", "et choisissez votre cadeau")
+ETAPE_3 = ("Recevez votre code cadeau", "et commandez sur galzin.fr")
 CADEAU = "Votre cadeau : 1 produit de l'Épiphanie au choix"
 CONTACT = "12 janvier 2027"          # dernier jour pour envoyer la photo
-LIMITE = "17 janvier 2027 inclus"   # dernier jour pour retirer le cadeau                                    # dernier jour pour écrire et retirer le lot
+LIMITE = "17 janvier 2027 inclus"   # dernier jour pour retirer le cadeau
 EMAIL = "noah@galzin.fr"
-CODE_EXEMPLE = {"gagnant": "GZ-7K4P-9QX2", "perdant": "GZ-3M8T-5HW6"}   # un code différent par ticket (codes.py)
-MENTIONS = ("Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks. 25 tickets gagnants, un QR code par ticket.",
+NUMERO_EXEMPLE = "N° 07"            # gagnants numérotés de 01 à 25 ; rien sous « PERDU »
+MENTIONS = ("Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks. 2 000 tickets dont 25 gagnants numérotés.",
             f"Passé ces délais, le ticket est caduc. Règlement sur demande par e-mail à {EMAIL}. Votre e-mail sert uniquement à l'envoi du lot.")
 
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
@@ -94,8 +94,8 @@ def recto(x, y, k, resultat, gratte=False):
     gagne = resultat == "gagnant"
     sous = (f'<g id="SOUS_GRATTAGE_{K}"><rect x="{zx:.0f}" y="{zy}" width="{zw}" height="{zh}" rx="20" fill="{C["blanc"]}" '
             f'stroke="{CHOCO}" stroke-width="4"/>'
-            + text(ct, zy + 100, "GAGNÉ !" if gagne else "PERDU", 84, C["rouge"] if gagne else CHOCO)
-            + text(ct, zy + 148, CODE_EXEMPLE[resultat], 40, FONCE) + '</g>')
+            + (text(ct, zy + 96, "GAGNÉ !", 84, C["rouge"]) + text(ct, zy + 150, NUMERO_EXEMPLE, 48, FONCE) if gagne
+               else text(ct, zy + 116, "PERDU", 84, CHOCO)) + '</g>')
     encre = (f'<g id="ZONE_A_GRATTER_{K}"><rect x="{zx:.0f}" y="{zy}" width="{zw}" height="{zh}" rx="20" fill="url(#Argent)" '
              f'stroke="#8C8C8C" stroke-width="4"/>'
              + couronne(ct - 140, zy + 84, 70, "#8C8C8C") + text(ct + 45, zy + 104, "GRATTEZ ICI", 52, "#7A7A7A") + '</g>')
@@ -142,7 +142,7 @@ def verso(x, y, k="verso"):
         + f'<g transform="rotate(-1.5 {cx:.0f} {y + 514})"><rect x="{cx - 390:.0f}" y="{y + 468}" width="780" height="92" rx="40" '
           f'fill="url(#OrangeRouge)"/></g>'
         + text(cx, y + 540, EMAIL, 72, C["blanc"], rot=-1.5)
-        + text(cx, y + 608, f"{CADEAU}, à retirer jusqu'au {LIMITE}", 30, CHOCO, HEROICA, italic=True, bold=True)
+        + text(cx, y + 608, f"{CADEAU}, à retirer en boutique jusqu'au {LIMITE}", 30, CHOCO, HEROICA, italic=True, bold=True)
         + text(cx, y + 642, MENTIONS[0], 21, CHOCO, HEROICA)
         + text(cx, y + 668, MENTIONS[1], 21, CHOCO, HEROICA)
         + '</g>'
