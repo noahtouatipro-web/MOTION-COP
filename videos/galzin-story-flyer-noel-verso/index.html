@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Story « Flyer Noël — VERSO » : le verso du dépliant Noël recréé en 1080×1920.
+         Chaque bloc arrive par la gauche ou la droite et se recale à sa place jusqu'à recomposer le flyer.
+         Polices charte Galzin : Anton (≈ Impact) + Zilla Slab (≈ Eroika Slab). */
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Zilla Slab"; src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Zilla Slab"; src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+      :root {
+        --choco: #5c2e15; --choco-2: #3b1d0c; --cream: #fdf0e2; --sable: #eeddc5; --caramel: #c58243;
+        --cu-1: #8a4a1c; --cu-2: #d79c57; --cu-3: #f1c680;
+        --red: #c3161d; --red-2: #9c1017; --red-3: #6e0b10; --red-4: #4a070a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--red-4); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--cream); font-family: "Zilla Slab", serif;
+        background: radial-gradient(ellipse 95% 70% at 50% 40%, var(--red) 0%, var(--red-2) 55%, var(--red-3) 88%, var(--red-4) 100%); }
+      #rays { position: absolute; left: 50%; top: 38%; width: 3600px; height: 3600px; margin: -1800px 0 0 -1800px;
+        background: repeating-conic-gradient(rgba(255, 255, 255, 0.075) 0deg 6deg, rgba(255, 255, 255, 0) 6deg 12deg);
+        -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 52%); mask-image: radial-gradient(circle, #000 8%, transparent 52%); }
+      .abs { position: absolute; }
+      .gold { font-family: "Anton", sans-serif; line-height: 1.05; white-space: nowrap; padding-top: 0.08em;
+        background: linear-gradient(180deg, #fff3cf 0%, #f6d28f 38%, #e0a35c 70%, #b9773a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 5px 0 var(--choco-2)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45)); }
+      .ttl { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 56px; line-height: 1; white-space: nowrap; color: var(--cream);
+        text-shadow: 0 4px 0 var(--red-4), 0 10px 20px rgba(0, 0, 0, 0.4); }
+      .dsc { font-family: "Zilla Slab", serif; font-weight: 700; font-style: italic; font-size: 27px; line-height: 1.18; color: var(--cream); margin-top: 10px;
+        text-shadow: 0 2px 0 var(--red-4), 0 6px 14px rgba(0, 0, 0, 0.4); }
+      .txt.r { text-align: right; }
+      .oval { position: absolute; border-radius: 50%; text-align: center; font-family: "Zilla Slab", serif; font-weight: 700; font-style: italic; color: var(--choco-2);
+        background: linear-gradient(135deg, var(--cu-1) 0%, var(--cu-2) 35%, var(--cu-3) 52%, var(--cu-2) 70%, var(--cu-1) 100%);
+        border: 5px solid var(--choco-2); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 3px 8px rgba(255, 255, 255, 0.4);
+        width: 190px; height: 92px; font-size: 48px; line-height: 80px; transform: rotate(-4deg); }
+      .oval.red { color: var(--cream); background: radial-gradient(ellipse at 40% 35%, #e8303a 0%, var(--red) 50%, var(--red-3) 100%);
+        border: 4px solid var(--cu-3); box-shadow: 0 0 0 3px var(--cu-1), 0 10px 20px rgba(0, 0, 0, 0.35); text-shadow: 0 2px 0 var(--red-4); }
+      .bimg { position: absolute; display: block; filter: drop-shadow(0 22px 20px rgba(0, 0, 0, 0.45)); }
+      .gsec .bimg { filter: drop-shadow(0 16px 14px rgba(92, 46, 21, 0.45)); }
+      .badge { position: absolute; border-radius: 50%; text-align: center;
+        background: radial-gradient(circle at 40% 35%, #ff3b45 0%, var(--red) 45%, var(--red-3) 100%);
+        border: 9px solid var(--cu-3); box-shadow: 0 0 0 5px var(--cu-1), 0 16px 30px rgba(0, 0, 0, 0.5); font-family: "Anton", sans-serif; color: var(--cream); }
+      .bn { font-family: "Anton", sans-serif; color: var(--choco); line-height: 1.05; white-space: nowrap; }
+      .lbl { font-family: "Zilla Slab", serif; font-weight: 700; font-style: italic; color: var(--choco); white-space: nowrap; }
+      #foot { position: absolute; left: 20px; bottom: 4px; font-family: "Zilla Slab", serif; font-weight: 700; font-style: italic; font-size: 17px; color: var(--choco); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-fps="30" data-width="1080" data-height="1920">
+      <div id="rays"></div>
+      <!-- ===== SECTION DORÉE : GÂTEAUX ===== -->
+      <div id="gwave" class="abs gsec" style="left:0;top:0;width:1080px;height:1920px">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">
+          <defs>
+            <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b9783c" /><stop offset=".35" stop-color="#e7b877" /><stop offset=".7" stop-color="#f3d29b" /><stop offset="1" stop-color="#d9a462" />
+            </linearGradient>
+          </defs>
+          <path d="M0 1590 C 420 1600 760 1440 1080 1300 V1920 H0 Z" fill="url(#wg)" />
+          <path d="M0 1590 C 420 1600 760 1440 1080 1300" fill="none" stroke="#8a4a1c" stroke-width="6" />
+        </svg>
+      </div>
+
+      <!-- ===== BÛCHES GLACÉES ===== -->
+      <div id="g-t" class="gold abs" style="left:28px;top:40px;font-size:80px">Bûches glacées</div>
+      <img id="logo" src="assets/img/galzin-logo.png" alt="Galzin" class="abs" style="left:548px;top:20px;width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))" />
+
+      <img id="om-i" class="bimg" src="assets/img/omelette-norvegienne.png" alt="Omelette Norvégienne" style="left:30px;top:166px;width:320px" />
+      <div id="om-x" class="abs txt" style="left:372px;top:190px;width:360px">
+        <div class="ttl" style="line-height:1.02">Omelette<br />Norvégienne</div>
+        <div class="dsc">Génoise vanille, glace vanille, sorbet framboise, meringue italienne, glaçage chocolat blanc rocher.</div>
+      </div>
+      <div id="om-o" class="oval" style="left:164px;top:398px">27,50€</div>
+
+      <img id="pa-i" class="bimg" src="assets/img/pavlova.png" alt="Pavlova" style="left:742px;top:40px;width:310px" />
+      <div id="pa-x" class="abs" style="left:200px;top:450px;width:860px;height:190px">
+        <div class="oval" style="left:360px;top:0">28,90€</div>
+        <div class="ttl abs" style="left:572px;top:14px">Pavlova</div>
+        <div class="dsc abs" style="left:0;right:0;top:92px;text-align:right">Meringue suisse, sorbet mangue, sorbet passion, sorbet framboise,<br />sorbet cassis, décors chantilly vanillé.</div>
+      </div>
+
+      <!-- ===== COMMANDE + FIDÉLITÉ ===== -->
+      <div id="cmd" class="abs" style="left:0;top:668px;width:440px;height:160px">
+        <svg width="440" height="160" viewBox="0 0 440 160" style="position:absolute;left:0;top:0;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))">
+          <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dcaa" /><stop offset=".55" stop-color="#e2b273" /><stop offset="1" stop-color="#c58243" /></linearGradient></defs>
+          <path d="M0 0 H440 L400 80 L440 160 H0 Z" fill="url(#cg)" />
+          <path d="M0 8 H426 L390 80 L426 152 H0" fill="none" stroke="#8a4a1c" stroke-width="2" opacity=".6" />
+        </svg>
+        <svg width="70" height="78" viewBox="0 0 70 78" style="position:absolute;left:22px;top:38px">
+          <path d="M22 26 V18 a13 13 0 0 1 26 0 V26" fill="none" stroke="#5c2e15" stroke-width="6" />
+          <path d="M6 24 H64 L60 74 H10 Z" fill="#5c2e15" />
+          <circle cx="22" cy="34" r="4" fill="#e2b273" /><circle cx="48" cy="34" r="4" fill="#e2b273" />
+        </svg>
+        <div class="lbl abs" style="left:104px;top:16px;font-size:36px;line-height:1.05">Passez commande<br />sur notre site</div>
+        <div class="bn abs" style="left:104px;top:96px;font-size:44px;color:var(--red-2)">WWW.GALZIN.FR</div>
+      </div>
+
+      <div id="fid" class="abs" style="left:496px;top:690px;width:556px;height:132px;border-radius:70px;background:linear-gradient(180deg,#4a2512 0%,#2e160a 100%);border:4px solid var(--cu-2);box-shadow:0 14px 26px rgba(0,0,0,.45)">
+        <div class="abs" style="left:24px;top:8px;font-family:'Anton';font-size:94px;line-height:1.15;color:var(--cream)">5%</div>
+        <div class="abs" style="left:204px;top:12px;font-family:'Anton';font-size:34px;line-height:1.05;color:var(--cream);white-space:nowrap">toujours crédités<br />en plus sur votre</div>
+        <div class="abs" style="left:198px;top:86px;padding:2px 20px 0;border-radius:30px;background:linear-gradient(180deg,var(--cu-3),var(--cu-2));font-family:'Anton';font-size:28px;line-height:1.25;color:var(--choco-2);white-space:nowrap">CARTE DE FIDÉLITÉ</div>
+      </div>
+
+      <!-- ===== BÛCHES TRADITION ===== -->
+      <div id="tr-t" class="gold abs" style="left:30px;top:850px;font-size:92px">Bûches Tradition</div>
+      <img id="tr-i" class="bimg" src="assets/img/tradition.png" alt="Bûches Tradition crème au beurre" style="left:372px;top:962px;width:700px" />
+      <div id="tr-x" class="abs" style="left:34px;top:968px;width:420px">
+        <div class="ttl" style="font-size:54px">Crème au Beurre</div>
+        <div class="dsc" style="margin-top:8px">Café, Vanille et Chocolat</div>
+      </div>
+      <div id="tr-p" class="abs" style="left:30px;top:1086px;width:360px;height:220px">
+        <div class="ttl abs" style="left:0;top:28px;font-size:40px;font-style:italic">20 cm</div>
+        <div class="oval" style="left:120px;top:0">24,50€</div>
+        <div class="ttl abs" style="left:0;top:136px;font-size:40px;font-style:italic">30 cm</div>
+        <div class="oval" style="left:120px;top:108px">32,50€</div>
+      </div>
+
+      <!-- ===== BÛCHETTES ===== -->
+      <div id="bt-b" class="badge" style="left:34px;top:1330px;width:190px;height:190px">
+        <div style="position:absolute;left:0;right:0;top:24px;font-size:30px;line-height:1">Bûchettes</div>
+        <div style="position:absolute;left:0;right:0;top:54px;font-size:74px;line-height:1">3+1</div>
+        <div style="position:absolute;left:0;right:0;top:130px;font-size:32px;line-height:1">offerte</div>
+      </div>
+      <div id="bt-x" class="abs" style="left:250px;top:1310px;width:340px;height:220px">
+        <div class="gold abs" style="left:0;top:0;font-size:84px">Bûchettes</div>
+        <div class="oval" style="left:20px;top:112px">3,90€</div>
+      </div>
+      <img id="bt-i" class="bimg" src="assets/img/buchettes.png" alt="Bûchettes" style="left:528px;top:1262px;width:466px" />
+
+      <div id="gw-t" class="abs" style="left:22px;top:1626px"><div class="lbl" style="font-size:27px;transform:rotate(-7.2deg);transform-origin:0 50%">Découvrez également notre gamme de gâteaux spécial Noël !</div></div>
+
+      <div id="ck" class="abs gsec" style="left:760px;top:1372px;width:320px;height:540px">
+        <div class="bn abs" style="left:160px;top:62px;font-size:46px">Cakes</div>
+        <img class="bimg" src="assets/img/cake-fruits.png" alt="Cake aux fruits" style="left:84px;top:118px;width:220px" />
+        <div class="oval red" style="left:10px;top:252px;width:170px;height:80px;font-size:42px;line-height:70px">10,90€</div>
+        <div class="lbl abs" style="left:204px;top:290px;font-size:28px">Fruits</div>
+        <img class="bimg" src="assets/img/cake-chocolat.png" alt="Cake au chocolat" style="left:84px;top:338px;width:220px" />
+        <div class="oval red" style="left:10px;top:428px;width:170px;height:80px;font-size:42px;line-height:70px">10,90€</div>
+        <div class="lbl abs" style="left:188px;top:480px;font-size:28px">Chocolat</div>
+      </div>
+
+      <div id="pe" class="abs gsec" style="left:20px;top:1660px;width:380px;height:250px">
+        <div class="bn abs" style="left:14px;top:0;font-size:46px">Pain d'épices</div>
+        <img class="bimg" src="assets/img/pain-epices.png" alt="Pain d'épices" style="left:0;top:64px;width:272px" />
+        <div class="oval red" style="left:186px;top:140px;width:170px;height:80px;font-size:42px;line-height:70px">10,90€</div>
+      </div>
+
+      <div id="pn" class="abs gsec" style="left:356px;top:1602px;width:390px;height:300px">
+        <div class="bn abs" style="right:0;top:0;font-size:42px;text-align:right">Panettone pur beurre<br />aux fruits</div>
+        <img class="bimg" src="assets/img/panettone.png" alt="Panettone" style="left:150px;top:104px;width:230px" />
+        <div class="oval red" style="left:0;top:112px;width:184px;height:86px;font-size:46px;line-height:76px">15,90€</div>
+      </div>
+
+      <div id="foot" data-layout-ignore>Photos non contractuelles - ne pas jeter sur la voie publique</div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        const DUR = 28;
+
+        // arrive d'un bord (side -1 = gauche, 1 = droite) et se recale avec un léger rebond
+        const slide = (sel, side, t, dur = 1.0) => {
+          tl.fromTo(sel, { x: side * 1150, rotation: side * 7 }, { x: 0, rotation: 0, duration: dur, ease: "back.out(1.25)" }, t);
+        };
+        const pop = (sel, t, rot = 0) => {
+          tl.fromTo(sel, { scale: 0, rotation: rot - 18, opacity: 0 }, { scale: 1, rotation: rot, opacity: 1, duration: 0.6, ease: "back.out(2.2)" }, t);
+        };
+
+        // Bûches glacées
+        slide("#g-t", -1, 0.2, 0.9);
+        pop("#logo", 0.8);
+        slide("#om-i", -1, 1.6);
+        slide("#om-x", 1, 1.9);
+        pop("#om-o", 2.6, -4);
+        slide("#pa-i", 1, 4.7);
+        slide("#pa-x", -1, 5.0);
+
+        // Commande + fidélité
+        slide("#cmd", -1, 7.8);
+        slide("#fid", 1, 8.8);
+
+        // Tradition
+        slide("#tr-t", -1, 10.8, 0.9);
+        slide("#tr-i", 1, 11.2, 1.1);
+        slide("#tr-x", -1, 11.5);
+        slide("#tr-p", -1, 12.1);
+
+        // Bûchettes
+        pop("#bt-b", 14.8);
+        slide("#bt-x", -1, 15.0);
+        slide("#bt-i", 1, 15.3, 1.1);
+        tl.fromTo("#bt-b", { scale: 1 }, { scale: 1.07, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 15.6);
+
+        // Section dorée gâteaux
+        tl.fromTo("#gwave", { y: 640 }, { y: 0, duration: 1.0, ease: "power3.out" }, 17.6);
+        slide("#gw-t", -1, 18.3, 1.0);
+        slide("#ck", 1, 19.0, 1.05);
+        slide("#pe", -1, 20.9, 1.05);
+        slide("#pn", 1, 22.6, 1.05);
+        tl.fromTo("#foot", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 23.8);
+
+        tl.set({}, {}, DUR);
+      })();
+    </script>
+  </body>
+</html>
