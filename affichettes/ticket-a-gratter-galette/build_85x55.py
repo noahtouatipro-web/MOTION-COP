@@ -11,7 +11,8 @@ Unités : 1 unité = 0,1 mm. Le contenu (accroche, e-mail, codes d'exemple) se r
 import sys
 from pathlib import Path
 
-from build import ANNEE, ARGENT, C, CODE_EXEMPLE, EMAIL, HEROICA, couronne, image, svg, text, tirets
+from build import (ACCROCHE_2_LIGNES, ARGENT, BANDEAU, C, CADEAU, CODE_EXEMPLE, EMAIL, ETAPE_3, HEROICA, LIMITE,
+                   couronne, image, svg, text, tirets)
 from galzin_kit import ASSETS
 
 HERE = Path(__file__).parent
@@ -22,9 +23,9 @@ ZONE = (400, 170)           # hologramme à gratter
 TEXTE = (360, 130)          # texte caché : maximum
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
 MENTIONS = (
-    f"Jeu valable du ..... au ..... {ANNEE} dans les boutiques Galzin, dans la limite des tickets disponibles.",
-    "Un QR code par ticket gagnant. Règlement adressé gratuitement sur simple demande.",
-    "Votre adresse e-mail sert uniquement à l'envoi de votre lot.",
+    "Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks.",
+    f"25 tickets gagnants. Photo et retrait du cadeau jusqu'au {LIMITE}.",
+    "Un QR code par ticket gagnant. Règlement sur demande. Votre e-mail sert uniquement à l'envoi du lot.",
 )
 
 
@@ -87,13 +88,13 @@ def recto(x, y, k, resultat, gratte=False, controle=False):
         f'<path d="{panneau}" fill="{CREME}"/></g>'
         f'<g id="VAGUE_{K}">{vague(x, y)}</g>'
         f'<g id="TEXTES_{K}">'
-        + text(x + 172, y + 76, "GALETTE DES ROIS", 44, CREME, anchor="start")
-        + text(x + 172, y + 109, f"Édition {ANNEE}", 30, CLAIR, HEROICA, "start", italic=True, bold=True)
+        + text(x + 172, y + 76, BANDEAU[0], 44, CREME, anchor="start")
+        + text(x + 172, y + 109, BANDEAU[1], 28, CLAIR, HEROICA, "start", italic=True, bold=True)
         + couronne(x + 742, y + 72, 84, CREME)
         + text(cx, y + 302, "TICKET D'OR", 160, FONCE)
-        + text(x + 215, y + 384, "Une galette des rois", 34, FONCE, HEROICA, italic=True, bold=True)
-        + text(x + 215, y + 426, "à gagner", 34, FONCE, HEROICA, italic=True, bold=True)
-        + tirets(x + 128, y + 415, "g", FONCE, 0.3) + tirets(x + 302, y + 415, "d", FONCE, 0.3)
+        + text(x + 215, y + 384, ACCROCHE_2_LIGNES[0], 28, FONCE, HEROICA, italic=True, bold=True)
+        + text(x + 215, y + 424, ACCROCHE_2_LIGNES[1], 28, FONCE, HEROICA, italic=True, bold=True)
+        + tirets(x + 78, y + 415, "g", FONCE, 0.28) + tirets(x + 352, y + 415, "d", FONCE, 0.28)
         + text(x + 215, y + 494, "Gagné ? Rendez-vous au dos", 24, CHOCO, HEROICA, bold=True)
         + '</g>'
         + sous + ("" if gratte else encre)
@@ -106,7 +107,7 @@ def verso(x, y, k="verso", controle=False):
     cx = x + TW / 2
     lignes = [("1", y + 208, "Prenez en photo votre ticket gratté"),
               ("2", y + 272, "Envoyez-la à"),
-              ("3", y + 336, "Recevez votre QR code pour 1 galette offerte")]
+              ("3", y + 336, " ".join(ETAPE_3))]
     etapes = ""
     for n, cy, t in lignes:
         etapes += (f'<circle cx="{x + 78}" cy="{cy}" r="25" fill="url(#OrangeRouge)"/>'
@@ -121,7 +122,7 @@ def verso(x, y, k="verso", controle=False):
         + etapes
         + f'<rect x="{x + 330}" y="{y + 242}" width="450" height="60" rx="30" fill="url(#OrangeRouge)"/>'
         + text(x + 555, y + 289, EMAIL, 48, C["blanc"])
-        + text(cx, y + 400, "Perdu ? Retentez votre chance à votre prochain passage !", 24, CHOCO, HEROICA, italic=True, bold=True)
+        + text(cx, y + 402, CADEAU, 26, CHOCO, HEROICA, italic=True, bold=True)
         + text(cx, y + 446, MENTIONS[0], 17, CHOCO, HEROICA)
         + text(cx, y + 470, MENTIONS[1], 17, CHOCO, HEROICA)
         + text(cx, y + 494, MENTIONS[2], 17, CHOCO, HEROICA)
