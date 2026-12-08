@@ -19,7 +19,8 @@ W, H = 2970, 4200
 
 # ── CONTENU — à modifier ici
 GALETTE = HERE / "images" / "galette.png"      # si le fichier existe, il remplace l'emplacement photo
-PRIX = [("4 PARTS", ""), ("6 PARTS", ""), ("8 PARTS", "")]   # prix au format « 12,90€ » ; vide = ovale vide
+# galette frangipane Ø 20 / 24 / 28 cm (articles 1255 / 1257 / 1259) ; vide = ovale vide
+PRIX = [("4 PARTS", "17,90€"), ("6 PARTS", "19,90€"), ("8 PARTS", "25,90€")]
 DATE = ("DÈS LE", "2 JANV.")
 RANG_ARRIERE = [1, 2, 3, 4, 5]
 RANG_AVANT = [6, 7, 10, 8, 9]

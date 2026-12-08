@@ -8,10 +8,22 @@ import math
 from pathlib import Path
 
 import build as A
-from build import C, IMPACT, HEROICA, OR, couronne, etoile, text
+from build import C, IMPACT, HEROICA, couronne, text
 from galzin_kit import ASSETS, image, ovale_prix, svg, tirets
 
 HERE = Path(__file__).parent
+
+OR = (f'<defs><linearGradient id="Or" x1="0" y1="0" x2="1" y2="1">'
+      f'<stop offset="0" stop-color="{C["cuivre"]}"/><stop offset="0.22" stop-color="#D89D58"/>'
+      f'<stop offset="0.45" stop-color="{C["cuivre_clair"]}"/><stop offset="0.6" stop-color="#FBE3B0"/>'
+      f'<stop offset="0.78" stop-color="#D89D58"/><stop offset="1" stop-color="{C["cuivre"]}"/>'
+      f'</linearGradient></defs>')
+
+
+def etoile(cx, cy, r, fill):
+    return (f'<path fill="{fill}" d="M{cx} {cy - r}Q{cx + r * .12:.0f} {cy - r * .12:.0f} {cx + r} {cy}'
+            f'Q{cx + r * .12:.0f} {cy + r * .12:.0f} {cx} {cy + r}Q{cx - r * .12:.0f} {cy + r * .12:.0f} {cx - r} {cy}'
+            f'Q{cx - r * .12:.0f} {cy - r * .12:.0f} {cx} {cy - r}Z"/>')
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
 NUM, SEM = "01", "SEMAINE 1"
 
