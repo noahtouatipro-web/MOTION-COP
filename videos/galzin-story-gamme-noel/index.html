@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Story « Gamme de Noël » — reprend le dépliant Noël 2026 (recto + verso) en story muette.
+         DA Noël Galzin (skill galzin-noel) : fond rouge sunburst, neige, guirlande, sapins,
+         Bebas Neue / Crimson Pro / Dancing Script, ovales de prix cuivrés. */
+      @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/crimson-pro-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+      @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/crimson-pro-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Dancing Script"; src: url("assets/fonts/dancing-script-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      :root {
+        --brown: #5c2e15; --brown-2: #3b1f0e; --cream: #fdf0e2; --gold: #c99a4a; --gold-2: #e3a35a; --yellow: #ffcc4d;
+        --cu-1: #8a4a1c; --cu-2: #d89d58; --cu-3: #f1c680; --green: #1f6b3a; --green-2: #124a27;
+        --noel: #c8162f; --noel-2: #8e0d1c; --noel-3: #5a0812; --noel-4: #3d050c;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--noel-4); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Bebas Neue", sans-serif; color: var(--cream);
+        background: radial-gradient(ellipse at 50% 42%, var(--noel) 0%, var(--noel-2) 50%, var(--noel-3) 85%, var(--noel-4) 100%); }
+      #rays { position: absolute; left: 50%; top: 42%; width: 3600px; height: 3600px; margin: -1800px 0 0 -1800px;
+        background: repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0deg 7.5deg, rgba(255, 255, 255, 0) 7.5deg 15deg);
+        -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 55%); mask-image: radial-gradient(circle, #000 12%, transparent 55%); }
+      #snow, #pines { position: absolute; inset: 0; pointer-events: none; }
+      #garland { position: absolute; left: 0; top: 0; width: 1080px; height: 120px; }
+      .flake { position: absolute; top: 0; border-radius: 50%; background: #fff; }
+      #pines svg { position: absolute; left: 0; bottom: -6px; }
+      .scene { position: absolute; inset: 0; visibility: hidden; }
+      .center { position: absolute; left: 0; right: 0; text-align: center; }
+      .h { font-family: "Bebas Neue", sans-serif; line-height: 0.9; text-shadow: 0 8px 0 var(--noel-4), 0 14px 30px rgba(0, 0, 0, 0.45); }
+      .gold { background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 40%, var(--gold-2) 75%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text;
+        color: transparent; filter: drop-shadow(0 8px 0 var(--noel-4)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45)); text-shadow: none; padding-top: 0.14em; margin-top: -0.14em; }
+      .script { font-family: "Dancing Script", cursive; font-weight: 700; color: var(--yellow); text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+      .it { font-family: "Crimson Pro", serif; font-style: italic; font-weight: 600; }
+      .name { font-family: "Crimson Pro", serif; font-weight: 700; color: var(--cream); text-shadow: 0 6px 0 var(--noel-4), 0 12px 26px rgba(0, 0, 0, 0.45); white-space: nowrap; line-height: 1; }
+      .desc { font-family: "Crimson Pro", serif; font-style: italic; font-weight: 600; color: var(--cream); font-size: 50px; line-height: 1.22;
+              left: 80px; right: 80px; text-shadow: 0 3px 0 var(--noel-4), 0 8px 18px rgba(0, 0, 0, 0.45); }
+      .pill { display: inline-block; padding: 16px 44px 10px; border-radius: 999px; background: linear-gradient(180deg, var(--green) 0%, var(--green-2) 100%);
+        border: 4px solid var(--gold); font-family: "Bebas Neue", sans-serif; letter-spacing: 4px; color: var(--cream); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+      .pill.red { background: linear-gradient(180deg, var(--noel) 0%, var(--noel-2) 100%); }
+      .pill.goldbg { background: linear-gradient(180deg, #fff3c4 0%, var(--yellow) 50%, var(--gold-2) 100%); color: var(--noel-2); border-color: var(--noel-4); }
+      .oval { position: absolute; width: 340px; height: 190px; border-radius: 50%; text-align: center; font-family: "Crimson Pro", serif; font-weight: 700;
+        background: linear-gradient(135deg, var(--cu-1) 0%, var(--cu-2) 38%, var(--cu-3) 55%, var(--cu-2) 72%, var(--cu-1) 100%);
+        border: 7px solid var(--brown-2); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45), inset 0 4px 10px rgba(255, 255, 255, 0.35);
+        color: var(--brown-2); font-size: 96px; line-height: 176px; letter-spacing: -1px; }
+      .oval small { font-size: 60px; }
+      .oval.sm { width: 250px; height: 140px; font-size: 70px; line-height: 128px; border-width: 6px; }
+      .oval.sm small { font-size: 44px; }
+      .bimg { position: absolute; object-fit: contain; filter: drop-shadow(0 34px 30px rgba(0, 0, 0, 0.5)); }
+      .badge { position: absolute; border-radius: 50%; text-align: center; background: radial-gradient(circle at 40% 35%, #ff4b5c 0%, var(--noel) 45%, var(--noel-2) 100%);
+        border: 10px solid var(--cu-3); color: var(--cream); box-shadow: 0 0 0 6px var(--cu-1), 0 16px 30px rgba(0, 0, 0, 0.45); }
+      .card { position: absolute; left: 70px; width: 940px; border-radius: 28px; background: var(--cream); color: var(--brown-2);
+        box-shadow: 0 0 0 4px var(--gold), 0 0 0 10px var(--green), 0 26px 46px rgba(0, 0, 0, 0.45); }
+      .row { position: absolute; left: 0; right: 0; height: 170px; }
+      .row .lbl { position: absolute; left: 60px; top: 0; height: 170px; display: flex; flex-direction: column; justify-content: center; }
+      #mention { position: absolute; left: 0; right: 0; top: 1690px; text-align: center; font-family: "Crimson Pro", serif; font-style: italic; font-weight: 600;
+        font-size: 30px; color: rgba(253, 240, 226, 0.8); }
+      #fade { position: absolute; inset: 0; background: var(--noel-4); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.7" data-fps="30" data-width="1080" data-height="1920">
+      <div id="rays"></div>
+      <div id="snow"></div>
+      <div id="pines"></div>
+
+      <!-- ===== INTRO ===== -->
+      <div class="scene" id="s-intro">
+        <img id="i-logo" src="assets/img/galzin-logo.png" alt="Galzin" style="position:absolute;left:400px;top:230px;width:280px;height:280px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))" />
+        <div class="center script" id="i-dec" style="top:560px;font-size:110px">Découvrez notre</div>
+        <div class="center h gold" id="i-t1" style="top:720px;font-size:270px">GAMME</div>
+        <div class="center h gold" id="i-t2" style="top:960px;font-size:250px">DE NOËL !</div>
+        <div class="center it" id="i-sub" style="top:1215px;font-size:52px;line-height:1.2">Recettes 100 % maison réalisées<br />par nos chefs pâtissiers</div>
+        <img class="bimg" id="i-b1" src="assets/img/coeur-hiver.png" alt="" style="left:-40px;top:1360px;width:470px;height:330px" />
+        <img class="bimg" id="i-b3" src="assets/img/casse-noisette.png" alt="" style="left:650px;top:1370px;width:470px;height:320px" />
+        <img class="bimg" id="i-b2" src="assets/img/citron-pistache.png" alt="" style="left:300px;top:1400px;width:480px;height:340px" />
+      </div>
+
+      <!-- scènes bûches générées en JS (#s-b0 … #s-b6) -->
+
+      <!-- ===== BÛCHETTES ===== -->
+      <div class="scene" id="s-btt">
+        <div class="center" id="t-k" style="top:300px"><span class="pill red" style="font-size:60px">EN VERSION INDIVIDUELLE</span></div>
+        <div class="center h gold" id="t-t" style="top:470px;font-size:250px">BÛCHETTES</div>
+        <div class="oval" id="t-ov" style="left:120px;top:830px;transform:rotate(-6deg)">3,90<small>&nbsp;€</small></div>
+        <div class="badge" id="t-bd" style="left:600px;top:760px;width:340px;height:340px">
+          <div class="h" style="position:absolute;left:0;right:0;top:56px;font-size:54px;letter-spacing:3px;text-shadow:none">BÛCHETTES</div>
+          <div class="h" style="position:absolute;left:0;right:0;top:108px;font-size:130px;text-shadow:0 6px 0 var(--noel-4)">3+1</div>
+          <div class="h" style="position:absolute;left:0;right:0;top:232px;font-size:64px;letter-spacing:2px;text-shadow:none">OFFERTE</div>
+        </div>
+        <div class="center it" id="t-d" style="top:1200px;font-size:56px;line-height:1.25">La <span style="color:var(--yellow)">3 Chocolats</span> et la <span style="color:var(--yellow)">Cœur d'Hiver</span><br />existent aussi en bûchette !</div>
+      </div>
+
+      <!-- ===== TRADITION ===== -->
+      <div class="scene" id="s-tra">
+        <div class="center" id="r-k" style="top:300px"><span class="pill" style="font-size:60px">BÛCHES TRADITION</span></div>
+        <div class="center name" id="r-n" style="top:466px;font-size:136px">Crème au Beurre</div>
+        <div class="center it" id="r-d" style="top:640px;font-size:64px;color:var(--yellow)">Café, Vanille et Chocolat</div>
+        <div class="card" id="r-c" style="top:800px;height:480px">
+          <div class="row" style="top:40px"><div class="lbl"><div class="h" style="font-size:130px;color:var(--noel-2);text-shadow:none">20 CM</div></div>
+            <div class="oval" style="left:540px;top:-10px;transform:rotate(-5deg)">24,50<small>&nbsp;€</small></div></div>
+          <div class="row" style="top:270px"><div class="lbl"><div class="h" style="font-size:130px;color:var(--noel-2);text-shadow:none">30 CM</div></div>
+            <div class="oval" style="left:540px;top:-10px;transform:rotate(-5deg)">32,50<small>&nbsp;€</small></div></div>
+        </div>
+      </div>
+
+      <!-- ===== GÂTEAUX ===== -->
+      <div class="scene" id="s-gat">
+        <div class="center script" id="g-s" style="top:270px;font-size:96px">Découvrez également</div>
+        <div class="center h gold" id="g-t" style="top:390px;font-size:190px">NOS GÂTEAUX</div>
+        <div class="center h" id="g-t2" style="top:575px;font-size:110px;color:var(--cream)">SPÉCIAL NOËL !</div>
+        <div class="card" id="g-c" style="top:780px;height:760px">
+          <div class="row g-row" style="top:40px"><div class="lbl"><div class="name" style="font-size:80px;color:var(--brown);text-shadow:none">Cakes</div>
+            <div class="it" style="font-size:44px;color:var(--cu-1)">Fruits ou Chocolat</div></div>
+            <div class="oval sm" style="left:640px;top:14px;transform:rotate(-5deg)">10,90<small>&nbsp;€</small></div></div>
+          <div class="row g-row" style="top:290px"><div class="lbl"><div class="name" style="font-size:80px;color:var(--brown);text-shadow:none">Pain d'épices</div></div>
+            <div class="oval sm" style="left:640px;top:14px;transform:rotate(-5deg)">10,90<small>&nbsp;€</small></div></div>
+          <div class="row g-row" style="top:540px"><div class="lbl"><div class="name" style="font-size:80px;color:var(--brown);text-shadow:none">Panettone</div>
+            <div class="it" style="font-size:44px;color:var(--cu-1)">pur beurre aux fruits</div></div>
+            <div class="oval sm" style="left:640px;top:14px;transform:rotate(-5deg)">15,90<small>&nbsp;€</small></div></div>
+          <div style="position:absolute;left:60px;right:60px;top:262px;border-top:4px dotted var(--gold)"></div>
+          <div style="position:absolute;left:60px;right:60px;top:512px;border-top:4px dotted var(--gold)"></div>
+        </div>
+      </div>
+
+      <!-- ===== OUTRO ===== -->
+      <div class="scene" id="s-out">
+        <img id="o-logo" src="assets/img/galzin-logo.png" alt="Galzin" style="position:absolute;left:410px;top:240px;width:260px;height:260px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))" />
+        <div class="center h gold" id="o-t" style="top:575px;font-size:150px">PASSEZ COMMANDE</div>
+        <div class="center script" id="o-s" style="top:730px;font-size:96px">sur notre site</div>
+        <div class="center" id="o-url" style="top:880px"><span class="pill goldbg" style="font-size:110px;padding:22px 64px 12px">WWW.GALZIN.FR</span></div>
+        <div class="card" id="o-c" style="top:1110px;height:250px">
+          <div class="h" style="position:absolute;left:40px;top:28px;width:250px;text-align:center;font-size:190px;color:var(--noel-2);text-shadow:none">5%</div>
+          <div class="h" style="position:absolute;left:300px;top:44px;font-size:66px;line-height:1;color:var(--brown)">TOUJOURS CRÉDITÉS<br />EN PLUS SUR VOTRE</div>
+          <div style="position:absolute;left:300px;top:168px"><span class="pill" style="font-size:44px;padding:10px 26px 4px">CARTE DE FIDÉLITÉ</span></div>
+        </div>
+        <div class="center script" id="o-j" style="top:1440px;font-size:120px">Joyeuses fêtes !</div>
+      </div>
+
+      <div id="mention">Photos non contractuelles</div>
+      <svg id="garland" viewBox="0 0 1080 120"></svg>
+      <div id="fade"></div>
+    </div>
+    <script>
+      const D = 59.7;
+      let seed = 2412;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+      const root = document.getElementById("root");
+
+      // ---------- décor : neige, sapins, guirlande ----------
+      const snowEl = document.getElementById("snow");
+      const flakes = [];
+      for (let i = 0; i < 90; i++) {
+        const f = document.createElement("div"); f.className = "flake";
+        const s = 5 + rand() * 10; f.style.width = f.style.height = s + "px";
+        f.style.left = Math.round(rand() * 1080) + "px"; f.style.opacity = (0.35 + rand() * 0.5).toFixed(2);
+        snowEl.appendChild(f); flakes.push({ el: f, dur: 9 + rand() * 9, off: rand(), drift: -60 + rand() * 120 });
+      }
+      const pinesSvg = el("svg", { width: 1080, height: 170, viewBox: "0 0 1080 170" }, document.getElementById("pines"));
+      for (let x = -20; x < 1100; x += 60 + Math.round(rand() * 30)) { const h = 80 + rand() * 80, w = h * 0.62;
+        el("path", { d: `M${x} 170 L${x + w / 2} ${170 - h} L${x + w} 170 Z`, fill: rand() > 0.5 ? "#1f6b3a" : "#124a27" }, pinesSvg); }
+      const G = document.getElementById("garland");
+      el("path", { d: "M-20 24 Q135 94 270 34 Q405 94 540 34 Q675 94 810 34 Q945 94 1100 24", fill: "none", stroke: "#2a1d14", "stroke-width": 3 }, G);
+      const gBulbs = []; const cols = ["#ffcc4d", "#e2132b", "#3fae5a", "#fdf0e2"];
+      for (let i = 0; i < 20; i++) { const x = (i + 0.5) * 54; const y = 34 + Math.sin(((x % 270) / 270) * Math.PI) * 30; gBulbs.push(el("circle", { cx: x, cy: y + 10, r: 9, fill: cols[i % 4] }, G)); }
+
+      // ---------- les bûches (textes repris du dépliant) ----------
+      const BUCHES = [
+        { k: "BÛCHES PRESTIGE", n: "Citron-Pistache", fs: 140, img: "citron-pistache", p: "27,50",
+          d: "Biscuit joconde pistache, crémeux pistache, mousse citron, chantilly pistache." },
+        { k: "BÛCHES PRESTIGE", n: "3 Chocolats", fs: 140, img: "trois-chocolats", p: "27,50", btt: true,
+          d: "Biscuit brownies, croustillant caramel beurre salé, mousse chocolat noir, mousse chocolat lait, mousse chocolat blanc, glaçage." },
+        { k: "BÛCHES PRESTIGE", n: "Cœur d'Hiver", fs: 140, img: "coeur-hiver", p: "27,50", btt: true,
+          d: "Biscuit chou, croustillant popcorn, mousse fruits rouges, roulé aux fruits rouges, ganache montée chocolat blanc vanille." },
+        { k: "BÛCHES PRESTIGE", n: "Crème des bois", fs: 140, img: "creme-des-bois", p: "27,50",
+          d: "Biscuit sans gluten à la pure pâte de marron, streusel, cœur de crème brûlée vanille, mousse légère au marron, compotée de myrtille. Décors chantilly vanillée." },
+        { k: "BÛCHES PRESTIGE", n: "Casse-Noisette", fs: 140, img: "casse-noisette", p: "27,50",
+          d: "Biscuit succès avec éclat de noisette, croustillant praliné, insert praliné, mousse vanille, glaçage chocolat lait, décors noisette." },
+        { k: "BÛCHES GLACÉES", n: "Omelette Norvégienne", fs: 108, img: "omelette-norvegienne", p: "27,50", cold: true,
+          d: "Génoise vanille, glace vanille, sorbet framboise, meringue italienne, glaçage chocolat blanc rocher." },
+        { k: "BÛCHES GLACÉES", n: "Pavlova", fs: 150, img: "pavlova", p: "28,90", cold: true, tall: true,
+          d: "Meringue suisse, sorbet mangue, sorbet passion, sorbet framboise, sorbet cassis, décors chantilly vanillé." },
+      ];
+      const anchor = document.getElementById("s-btt");
+      BUCHES.forEach((b, i) => {
+        const s = document.createElement("div");
+        s.className = "scene"; s.id = "s-b" + i;
+        const imgBox = b.tall ? "left:250px;top:500px;width:580px;height:640px" : "left:60px;top:540px;width:960px;height:600px";
+        s.innerHTML =
+          `<div class="center bk" style="top:250px"><span class="pill${b.cold ? "" : " red"}" style="font-size:58px">${b.k}</span></div>` +
+          `<div class="center name bn" style="top:${380 + (140 - b.fs) * 0.4}px;font-size:${b.fs}px">${b.n}</div>` +
+          `<img class="bimg bi" src="assets/img/${b.img}.png" alt="${b.n}" style="${imgBox}" />` +
+          `<div class="oval bo" style="left:${b.tall ? 700 : 690}px;top:${b.tall ? 960 : 1000}px">${b.p}<small>&nbsp;€</small></div>` +
+          `<div class="center desc bd" style="top:1215px">${b.d}</div>` +
+          (b.btt ? `<div class="center bb" style="top:1560px"><span class="pill goldbg" style="font-size:50px">EXISTE AUSSI EN BÛCHETTE !</span></div>` : "");
+        root.insertBefore(s, anchor);
+      });
+
+      // ---------- timeline ----------
+      const tl = gsap.timeline({ paused: true });
+      const show = (id, t0, t1) => { tl.set(id, { visibility: "visible" }, t0); tl.set(id, { visibility: "hidden" }, t1); };
+      const pop = (sel, t, from) => tl.fromTo(sel, Object.assign({ autoAlpha: 0, scale: 0.5 }, from || {}), { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, t);
+      const rise = (sel, t, d) => tl.fromTo(sel, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: d || 0.45, ease: "power3.out" }, t);
+      const write = (sel, t, d) => tl.fromTo(sel, { autoAlpha: 0, clipPath: "inset(0% 100% 0% 0%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: d || 0.6, ease: "power1.inOut" }, t);
+      const leave = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -40, duration: 0.3, ease: "power2.in" }, t);
+      const ovalIn = (sel, t, rot) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.2, rotation: -60 }, { autoAlpha: 1, scale: 1, rotation: rot == null ? -6 : rot, duration: 0.5, ease: "back.out(1.7)" }, t);
+
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 120, duration: D, ease: "none" }, 0);
+      flakes.forEach((f) => { const ft = gsap.timeline({ repeat: Math.ceil(D / f.dur) + 1 }); ft.fromTo(f.el, { y: -20, x: 0 }, { y: 1940, x: f.drift, duration: f.dur, ease: "none" });
+        const t0 = f.off * f.dur; tl.add(ft.tweenFromTo(t0, t0 + D, { ease: "none" }), 0); });
+      gBulbs.forEach((b, i) => tl.to(b, { opacity: 0.35, duration: 0.45, yoyo: true, repeat: Math.floor(D / 0.9) * 2 - 1, ease: "sine.inOut" }, (i % 3) * 0.3));
+      tl.fromTo("#fade", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4 }, 0);
+
+      // INTRO 0 → 3.6
+      show("#s-intro", 0, 3.8);
+      pop("#i-logo", 0.15, { rotation: -90 });
+      write("#i-dec", 0.45, 0.6);
+      tl.fromTo("#i-t1", { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 0.8);
+      tl.fromTo("#i-t2", { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, 1.05);
+      rise("#i-sub", 1.45);
+      tl.fromTo("#i-b1", { autoAlpha: 0, x: -500, rotation: -12 }, { autoAlpha: 1, x: 0, rotation: -6, duration: 0.55, ease: "power3.out" }, 1.7);
+      tl.fromTo("#i-b3", { autoAlpha: 0, x: 500, rotation: 12 }, { autoAlpha: 1, x: 0, rotation: 6, duration: 0.55, ease: "power3.out" }, 1.8);
+      tl.fromTo("#i-b2", { autoAlpha: 0, y: 500 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 1.95);
+      tl.to("#i-logo", { rotation: 6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.2);
+      leave(["#i-logo", "#i-dec", "#i-t1", "#i-t2", "#i-sub"], 3.45);
+      tl.to(["#i-b1", "#i-b2", "#i-b3"], { autoAlpha: 0, y: 300, duration: 0.3, ease: "power2.in" }, 3.45);
+
+      // BÛCHES : 5 Prestige puis 2 glacées
+      const DUR = [4.8, 6.0, 6.0, 7.3, 6.0, 5.2, 5.4];
+      let t = 3.8;
+      BUCHES.forEach((b, i) => {
+        const id = "#s-b" + i, d = DUR[i];
+        show(id, t, t + d);
+        pop(id + " .bk", t + 0.1, { y: -30 });
+        tl.fromTo(id + " .bi", { autoAlpha: 0, x: 900, rotation: 8 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.6, ease: "power3.out" }, t + 0.15);
+        tl.fromTo(id + " .bi", { scale: 1 }, { scale: 1.06, duration: d - 0.8, ease: "none" }, t + 0.75);
+        pop(id + " .bn", t + 0.4);
+        ovalIn(id + " .bo", t + 0.85);
+        rise(id + " .bd", t + 1.05, 0.55);
+        if (b.btt) { pop(id + " .bb", t + 1.7, { y: 30 }); tl.to(id + " .bb", { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1 }, t + 2.4); }
+        tl.to(id + " .bi", { autoAlpha: 0, x: -900, rotation: -8, duration: 0.38, ease: "power2.in" }, t + d - 0.38);
+        leave([id + " .bk", id + " .bn", id + " .bo", id + " .bd"].concat(b.btt ? [id + " .bb"] : []), t + d - 0.32);
+        t += d;
+      });
+      // t = 44.2
+
+      // BÛCHETTES 44.2 → 48.0
+      const T1 = t;
+      show("#s-btt", T1, T1 + 4.0);
+      pop("#t-k", T1 + 0.1, { y: -30 });
+      tl.fromTo("#t-t", { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, T1 + 0.3);
+      ovalIn("#t-ov", T1 + 0.7);
+      tl.fromTo("#t-bd", { autoAlpha: 0, scale: 0, rotation: -180 }, { autoAlpha: 1, scale: 1, rotation: 8, duration: 0.6, ease: "back.out(1.8)" }, T1 + 0.9);
+      tl.to("#t-bd", { scale: 1.08, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, T1 + 1.7);
+      rise("#t-d", T1 + 0.95);
+      leave(["#t-k", "#t-t", "#t-ov", "#t-bd", "#t-d"], T1 + 3.68);
+
+      // TRADITION 48.0 → 51.8
+      const T2 = T1 + 4.0;
+      show("#s-tra", T2, T2 + 3.8);
+      pop("#r-k", T2 + 0.1, { y: -30 });
+      pop("#r-n", T2 + 0.35);
+      write("#r-d", T2 + 0.7, 0.55);
+      tl.fromTo("#r-c", { autoAlpha: 0, y: 200, rotation: 3 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.55, ease: "back.out(1.4)" }, T2 + 0.9);
+      tl.fromTo("#r-c .oval", { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)", stagger: 0.2 }, T2 + 1.3);
+      leave(["#r-k", "#r-n", "#r-d", "#r-c"], T2 + 3.48);
+
+      // GÂTEAUX 51.8 → 55.2
+      const T3 = T2 + 3.8;
+      show("#s-gat", T3, T3 + 3.4);
+      write("#g-s", T3 + 0.1, 0.55);
+      tl.fromTo("#g-t", { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, T3 + 0.35);
+      pop("#g-t2", T3 + 0.6);
+      tl.fromTo("#g-c", { autoAlpha: 0, y: 200 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, T3 + 0.8);
+      tl.fromTo("#g-c .g-row", { autoAlpha: 0, x: 120 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.22 }, T3 + 1.05);
+      leave(["#g-s", "#g-t", "#g-t2", "#g-c"], T3 + 3.08);
+
+      // OUTRO 55.2 → 59.2 (story < 60 s)
+      const T4 = T3 + 3.4;
+      show("#s-out", T4, D + 0.1);
+      pop("#o-logo", T4 + 0.1, { rotation: -90 });
+      tl.fromTo("#o-t", { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, T4 + 0.3);
+      write("#o-s", T4 + 0.6, 0.5);
+      pop("#o-url", T4 + 0.9, { y: 40 });
+      tl.to("#o-url", { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1 }, T4 + 1.5);
+      rise("#o-c", T4 + 1.2);
+      write("#o-j", T4 + 1.6, 0.7);
+
+      tl.to("#fade", { autoAlpha: 1, duration: 0.4, ease: "power1.in" }, D - 0.4);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
