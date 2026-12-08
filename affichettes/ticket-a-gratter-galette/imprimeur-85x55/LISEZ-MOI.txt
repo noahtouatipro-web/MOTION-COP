@@ -1,0 +1,38 @@
+GALZIN – TICKETS À GRATTER « TICKET D'OR » – FICHIERS POUR L'IMPRIMEUR
+L'Épiphanie chez Galzin, dimanche 10 janvier 2027
+
+COMMANDE
+  2 000 tickets au total : 1 975 perdants + 25 gagnants (un exemplaire de chaque numéro, de 01 à 25).
+  Gagnants et perdants à conditionner séparément.
+
+FORMAT (gabarit Mikoko « carte à gratter hologramme rectangle »)
+  Format fini 85 x 55 mm, recto-verso quadri.
+  Chaque fichier mesure 89 x 59 mm : format fini + 2 mm de fonds perdus de chaque côté.
+  Le format fini n'est pas matérialisé et il n'y a pas de traits de coupe dans les fichiers.
+  Aucun texte ni logo à moins de 3 mm du bord du format fini.
+
+ZONE À GRATTER
+  Hologramme rectangle 40 x 17 mm, sur le recto.
+  Position dans le format fini 85 x 55 : à 41,5 mm du bord gauche et 23,8 mm du bord haut.
+  Position dans le fichier 89 x 59 : à 43,5 mm du bord gauche et 25,8 mm du bord haut.
+  Le texte caché (« PERDU », ou « GAGNÉ ! » + numéro) tient dans 36 x 13 mm, centré sous l'hologramme.
+  L'hologramme n'est pas dessiné dans les fichiers d'impression.
+
+FICHIERS
+  galzin-ticket-verso.svg                      dos, identique pour les 2 000 tickets
+  galzin-ticket-recto-perdant.svg              devant des 1 975 tickets perdants
+  galzin-ticket-recto-gagnant-01.svg … 25.svg  devant de chaque ticket gagnant (un par numéro)
+  controle-gabarit.png / .svg                  contrôle : rendu final, gabarit tracé, position de l'hologramme
+                                               (ne pas imprimer)
+  exporter-pdf.jsx                             script Illustrator : transforme les 27 SVG en PDF
+
+POLICES
+  Impact et Eroika Slab. Dans les SVG, les textes sont encore modifiables : ils doivent être vectorisés
+  avant l'envoi à l'imprimeur (le script le fait).
+
+POUR OBTENIR LES PDF
+  Avec le script : dans Illustrator, Fichier > Scripts > Autre script…, choisir exporter-pdf.jsx,
+  puis ce dossier. Les PDF arrivent dans un sous-dossier « pdf ».
+  À la main, pour chaque fichier : ouvrir le SVG, Fichier > Mode colorimétrique du document > CMJN,
+  tout sélectionner, Texte > Vectoriser, puis Fichier > Enregistrer sous > Adobe PDF, préréglage PDF/X-4,
+  sans traits de coupe.
