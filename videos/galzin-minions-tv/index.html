@@ -187,9 +187,9 @@
       #galette {
         position: absolute;
         left: 560px;
-        top: 620px;
+        top: 520px;
         width: 800px;
-        height: 330px;
+        height: 500px;
       }
       #galette .slot {
         position: absolute;
@@ -215,6 +215,13 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
+        filter: drop-shadow(22px 30px 0 rgba(0, 0, 0, 0.35));
+      }
+      #galette.photo .c {
+        display: none;
+      }
+      #galette.photo .slot {
+        background: none;
       }
       #q {
         position: absolute;
@@ -368,7 +375,7 @@
         { name: "LE SUPPORTER", img: "feve-09.png" },
         { name: "LE CHAMPION", img: "feve-10.png" },
       ];
-      const GALETTE_IMG = ""; // e.g. "galette.png" — replaces the [ PHOTO GALETTE ] frame
+      const GALETTE_IMG = "galette-1.png"; // e.g. "galette.png" — replaces the [ PHOTO GALETTE ] frame
       const PRICES = [
         ["4", "17,90 €"],
         ["6", "19,90 €"],
@@ -386,7 +393,10 @@
             '<div class="tm-n mono">N°' + pad(i + 1) + '</div><div class="tm-t">' + f.name + "</div></div>"
         );
       });
-      if (GALETTE_IMG) document.getElementById("gal-slot").innerHTML = '<img class="shot" src="assets/img/' + GALETTE_IMG + '" alt="" />';
+      if (GALETTE_IMG) {
+        document.getElementById("gal-slot").innerHTML = '<img class="shot" src="assets/img/' + GALETTE_IMG + '" alt="" />';
+        document.getElementById("galette").classList.add("photo");
+      }
       document.getElementById("rows").innerHTML = PRICES.map(
         (p, i) => '<div class="row" id="rw' + i + '"><div class="p">' + p[0] + ' <small>PARTS</small></div><div class="e">' + p[1] + "</div></div>"
       ).join("");
@@ -421,7 +431,7 @@
       FEVES.forEach((f, i) => {
         const p = TPOS(i);
         const t = 8.0 + i * 0.09;
-        tl.to("#tm" + i, { keyframes: [{ y: -40, duration: 0.14, ease: "power2.out" }, { x: 960 - p.x, y: 700 - p.y, scale: 0.35, duration: 0.32, ease: "power2.in" }] }, t);
+        tl.to("#tm" + i, { keyframes: [{ y: -40, duration: 0.14, ease: "power2.out" }, { x: 960 - p.x, y: 600 - p.y, scale: 0.35, duration: 0.32, ease: "power2.in" }] }, t);
         tl.set("#tm" + i, { autoAlpha: 0 }, t + 0.46);
       });
       tl.to("#galette", { keyframes: [{ y: 12, duration: 0.06 }, { y: 0, duration: 0.12 }] }, 9.3);
