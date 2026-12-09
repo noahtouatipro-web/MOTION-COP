@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Polices de la charte Galzin : Anton tient lieu d'Impact, Zilla Slab d'Eroika Slab (fichiers locaux). */
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Zilla Slab";
+        src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Zilla Slab";
+        src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2");
+        font-weight: 700;
+        font-style: italic;
+      }
+      :root {
+        --choco: #5c2e15;
+        --fonce: #3b1f0e;
+        --creme: #fdf0e2;
+        --caramel: #c58243;
+        --cuivre: #f1c680;
+        --promo: linear-gradient(90deg, #e8721d 0%, #e30f20 100%);
+        --ovale: linear-gradient(120deg, #c58243 0%, #f1c680 45%, #e6b467 100%);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--fonce);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Anton", sans-serif;
+        color: var(--creme);
+        text-transform: uppercase;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #7a3d1c 0%, var(--choco) 42%, var(--fonce) 100%);
+      }
+      #rayons {
+        position: absolute;
+        left: -460px;
+        top: 100px;
+        width: 2000px;
+        height: 2000px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(from 0deg, rgba(241, 198, 128, 0.13) 0deg 9deg, rgba(241, 198, 128, 0) 9deg 18deg);
+        -webkit-mask-image: radial-gradient(circle, #000 0%, #000 30%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0%, #000 30%, transparent 68%);
+      }
+      #vague-bas {
+        position: absolute;
+        left: 0;
+        top: 1370px;
+        width: 1080px;
+        height: 120px;
+      }
+      .slab {
+        font-family: "Zilla Slab", serif;
+        font-weight: 700;
+        text-transform: none;
+      }
+      .it {
+        font-style: italic;
+      }
+      .ligne {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        text-align: center;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .pill {
+        display: inline-block;
+        background: var(--promo);
+        color: #fff;
+        border-radius: 999px;
+        white-space: nowrap;
+        line-height: 1;
+      }
+      .gal {
+        position: absolute;
+        filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.45));
+      }
+
+      /* Le Minion (fève) — mascotte de l'intro et de la fin */
+      #mn {
+        position: absolute;
+        left: 250px;
+        top: 760px;
+        width: 580px;
+        height: 900px;
+        z-index: 5;
+      }
+      #mn img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 30px 26px rgba(0, 0, 0, 0.5));
+      }
+      #bulle {
+        position: absolute;
+        left: 150px;
+        top: 330px;
+        width: 780px;
+        height: 330px;
+        z-index: 6;
+      }
+      #bulle-fond {
+        position: absolute;
+        inset: 0;
+        background: var(--creme);
+        border-radius: 70px;
+        box-shadow: 0 22px 0 rgba(0, 0, 0, 0.28);
+      }
+      #bulle-queue {
+        position: absolute;
+        left: 430px;
+        top: 250px;
+        width: 120px;
+        height: 120px;
+        background: var(--creme);
+        transform: rotate(45deg) skew(12deg, 12deg);
+        border-radius: 0 0 22px 0;
+      }
+      #bulle-t {
+        position: absolute;
+        left: 0;
+        top: 44px;
+        width: 780px;
+        text-align: center;
+        font-size: 214px;
+        line-height: 1;
+        color: var(--fonce);
+        white-space: nowrap;
+      }
+
+      /* Scène 1 — la galette est de retour */
+      #s1-c {
+        position: absolute;
+        left: 465px;
+        top: 292px;
+        width: 150px;
+        height: 119px;
+        fill: var(--cuivre);
+      }
+      #s1-t1 {
+        top: 430px;
+        font-size: 190px;
+      }
+      #s1-t2 {
+        top: 626px;
+        font-size: 190px;
+        color: var(--cuivre);
+      }
+      #s1-d {
+        top: 850px;
+      }
+      #s1-d .pill {
+        font-size: 60px;
+        padding: 16px 46px 22px;
+        transform: rotate(-2deg);
+      }
+      #s1-g {
+        left: 40px;
+        top: 1090px;
+        width: 800px;
+      }
+
+      /* Scène 2 — gros plan */
+      #s2-a1 {
+        top: 330px;
+        font-size: 118px;
+      }
+      #s2-a2 {
+        top: 474px;
+        font-size: 82px;
+        color: var(--cuivre);
+      }
+      #s2-a3 {
+        top: 626px;
+        font-size: 96px;
+      }
+      #s2-g {
+        left: 40px;
+        top: 850px;
+        width: 1000px;
+      }
+
+      /* Scène 3 — les tailles et les prix */
+      #s3-h1 {
+        top: 318px;
+        font-size: 128px;
+      }
+      #s3-h2 {
+        top: 476px;
+        font-size: 62px;
+        color: var(--cuivre);
+      }
+      .rang {
+        position: absolute;
+        left: 120px;
+        width: 840px;
+        height: 270px;
+        border-radius: 40px;
+        background: var(--creme);
+        box-shadow: 0 16px 0 rgba(0, 0, 0, 0.25);
+        color: var(--fonce);
+      }
+      .rang img {
+        position: absolute;
+        filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.35));
+      }
+      .rang .parts {
+        position: absolute;
+        left: 306px;
+        top: 96px;
+        font-size: 84px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .rang .prix {
+        position: absolute;
+        left: 572px;
+        top: 92px;
+        width: 240px;
+        height: 128px;
+        border-radius: 50%;
+        background: var(--ovale);
+        box-shadow: inset 0 0 0 5px rgba(138, 74, 28, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Zilla Slab", serif;
+        font-weight: 700;
+        font-size: 54px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      #apd {
+        position: absolute;
+        left: 572px;
+        top: 34px;
+        width: 240px;
+        text-align: center;
+        font-size: 40px;
+        line-height: 1;
+        color: var(--choco);
+      }
+      #r0 {
+        top: 590px;
+      }
+      #r1 {
+        top: 890px;
+      }
+      #r2 {
+        top: 1190px;
+      }
+      #r0 img {
+        left: 34px;
+        top: 62px;
+        width: 220px;
+      }
+      #r1 img {
+        left: 20px;
+        top: 52px;
+        width: 250px;
+      }
+      #r2 img {
+        left: 6px;
+        top: 40px;
+        width: 284px;
+      }
+
+      /* Scène 4 — les fèves */
+      #s4-t1 {
+        top: 322px;
+        font-size: 104px;
+      }
+      #s4-t2 {
+        top: 440px;
+        font-size: 176px;
+        color: var(--cuivre);
+      }
+      #s4-t3 {
+        top: 640px;
+        font-size: 62px;
+      }
+      .fv {
+        position: absolute;
+        width: 168px;
+        height: 250px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.45));
+      }
+      #s4-p {
+        top: 1345px;
+      }
+      #s4-p .pill {
+        font-size: 84px;
+        padding: 14px 50px 24px;
+        transform: rotate(-2deg);
+      }
+
+      /* Scène 5 — rendez-vous */
+      #s5-logo {
+        position: absolute;
+        left: 440px;
+        top: 296px;
+        width: 200px;
+        height: 200px;
+      }
+      #s5-d {
+        top: 548px;
+      }
+      #s5-d .pill {
+        font-size: 90px;
+        padding: 16px 52px 26px;
+        transform: rotate(-2deg);
+      }
+      #s5-t1 {
+        top: 748px;
+        font-size: 132px;
+      }
+      #s5-t2 {
+        top: 902px;
+        font-size: 60px;
+        color: var(--cuivre);
+      }
+      #s5-t3 {
+        top: 980px;
+        font-size: 172px;
+        color: var(--cuivre);
+      }
+      #s5-g {
+        left: 170px;
+        top: 1180px;
+        width: 450px;
+      }
+      #s5-m {
+        top: 1584px;
+        font-size: 28px;
+        color: rgba(253, 240, 226, 0.8);
+      }
+      #voile {
+        position: absolute;
+        inset: 0;
+        background: var(--fonce);
+        z-index: 20;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="bg"></div>
+      <div id="rayons"></div>
+      <svg id="vague-bas" viewBox="0 0 1080 120" fill="none">
+        <path d="M0 62C150 24 300 96 500 66C700 36 860 92 1080 46" stroke="#c58243" stroke-width="7" />
+      </svg>
+
+      <!-- Intro : le Minion dit « HEYYY ! » -->
+      <div id="bulle">
+        <div id="bulle-queue"></div>
+        <div id="bulle-fond"></div>
+        <div id="bulle-t">Heyyy !</div>
+      </div>
+      <div id="mn"><img src="assets/img/feve-10.png" alt="Fève Les Minions" /></div>
+
+      <!-- Scène 1 -->
+      <svg id="s1-c" viewBox="-58 -50 116 92">
+        <path d="M-50 22L-50 -18L-27 4L0 -34L27 4L50 -18L50 22Z" />
+        <circle cx="-50" cy="-24" r="6" />
+        <circle cx="0" cy="-41" r="6" />
+        <circle cx="50" cy="-24" r="6" />
+        <rect x="-50" y="28" width="100" height="11" rx="4" />
+      </svg>
+      <div class="ligne" id="s1-t1">La galette</div>
+      <div class="ligne" id="s1-t2">des rois</div>
+      <div class="ligne" id="s1-d"><span class="pill">est de retour chez Galzin</span></div>
+      <img class="gal" id="s1-g" src="assets/img/galette-1.png" alt="" />
+
+      <!-- Scène 2 -->
+      <div class="ligne" id="s2-a1">Feuilletage doré</div>
+      <div class="ligne slab it" id="s2-a2">bien croustillant</div>
+      <div class="ligne" id="s2-a3">Frangipane généreuse</div>
+      <img class="gal" id="s2-g" src="assets/img/galette-2.png" alt="" />
+
+      <!-- Scène 3 -->
+      <div class="ligne" id="s3-h1">4, 6 ou 8 parts</div>
+      <div class="ligne slab it" id="s3-h2">il y en a pour toutes les tablées</div>
+      <div class="rang" id="r0">
+        <img src="assets/img/galette-3.png" alt="" />
+        <div class="parts">4 parts</div>
+        <div class="slab it" id="apd">à partir de</div>
+        <div class="prix">17,90 €</div>
+      </div>
+      <div class="rang" id="r1">
+        <img src="assets/img/galette-3.png" alt="" />
+        <div class="parts">6 parts</div>
+        <div class="prix">19,90 €</div>
+      </div>
+      <div class="rang" id="r2">
+        <img src="assets/img/galette-3.png" alt="" />
+        <div class="parts">8 parts</div>
+        <div class="prix">25,90 €</div>
+      </div>
+
+      <!-- Scène 4 -->
+      <div class="ligne" id="s4-t1">Dans chaque galette</div>
+      <div class="ligne" id="s4-t2">une fève</div>
+      <div class="ligne slab it" id="s4-t3">de la collection Les Minions</div>
+      <div id="feves"></div>
+      <div class="ligne" id="s4-p"><span class="pill">10 à collectionner</span></div>
+
+      <!-- Scène 5 -->
+      <img id="s5-logo" src="assets/img/galzin-logo.png" alt="Galzin" />
+      <div class="ligne" id="s5-d"><span class="pill">Dès le 1er janvier</span></div>
+      <div class="ligne" id="s5-t1">en boutique</div>
+      <div class="ligne slab it" id="s5-t2">ou en commande sur</div>
+      <div class="ligne" id="s5-t3">galzin.fr</div>
+      <img class="gal" id="s5-g" src="assets/img/galette-1.png" alt="" />
+      <div class="ligne slab" id="s5-m">Photos non contractuelles.</div>
+
+      <div id="voile"></div>
+
+      <!-- Bande-son : voix off + « HEYYY » + musique + effets (pistes séparées dans audio/) -->
+      <audio id="son" src="audio/mix.wav" data-start="0" data-duration="23" data-track-index="1" data-volume="1"></audio>
+    </div>
+
+    <script>
+      // ── Les 10 fèves, sur deux rangs de cinq
+      const feves = document.getElementById("feves");
+      for (let i = 0; i < 10; i++) {
+        const im = document.createElement("img");
+        im.className = "fv";
+        im.id = "fv" + i;
+        im.alt = "";
+        im.src = "assets/img/feve-" + String(i + 1).padStart(2, "0") + ".png";
+        im.style.left = 120 + (i % 5) * 168 + "px";
+        im.style.top = (i < 5 ? 770 : 1050) + "px";
+        feves.appendChild(im);
+      }
+      const FV = Array.from({ length: 10 }, (_, i) => "#fv" + i);
+
+      const S1 = ["#s1-c", "#s1-t1", "#s1-t2", "#s1-d", "#s1-g"];
+      const S2 = ["#s2-a1", "#s2-a2", "#s2-a3", "#s2-g"];
+      const S3 = ["#s3-h1", "#s3-h2", "#r0", "#r1", "#r2", "#apd"];
+      const S4 = ["#s4-t1", "#s4-t2", "#s4-t3", "#s4-p", ...FV];
+      const S5 = ["#s5-logo", "#s5-d", "#s5-t1", "#s5-t2", "#s5-t3", "#s5-g", "#s5-m"];
+      gsap.set([...S1, ...S2, ...S3, ...S4, ...S5, "#bulle", "#mn", "#voile"], { autoAlpha: 0 });
+      gsap.set("#mn", { transformOrigin: "50% 100%" });
+      gsap.set("#bulle", { transformOrigin: "62% 100%" });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Fond : les rayons tournent doucement pendant tout le film
+      tl.fromTo("#rayons", { rotation: 0 }, { rotation: 50, duration: 23, ease: "none" }, 0);
+      tl.to("#rayons", { autoAlpha: 0, duration: 0.4 }, 4.3);
+      tl.to("#rayons", { autoAlpha: 1, duration: 0.5 }, 17.7);
+
+      // ── 0 → 1.8 Le Minion surgit et lance « HEYYY ! » (voix calée à 0.10)
+      tl.fromTo("#mn", { autoAlpha: 0, y: 1000 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 0.03);
+      tl.fromTo("#mn", { scaleX: 1, scaleY: 1 }, { scaleX: 0.95, scaleY: 1.07, duration: 0.13, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.45);
+      tl.fromTo("#mn", { rotation: -4 }, { rotation: 4, duration: 0.26, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.45);
+      tl.fromTo("#bulle", { autoAlpha: 0, scale: 0.2, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2.2)" }, 0.4);
+      tl.to("#bulle", { scale: 1.06, duration: 0.16, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.75);
+      tl.to("#bulle", { autoAlpha: 0, scale: 0.6, y: -60, duration: 0.25, ease: "power2.in" }, 1.6);
+      // il file se poster à côté de la galette
+      tl.to("#mn", { x: 340, y: -20, scaleX: 0.42, scaleY: 0.42, rotation: 0, duration: 0.5, ease: "power3.inOut" }, 1.6);
+
+      // ── 1.85 → 4.3 « La galette des rois est de retour chez Galzin ! »
+      tl.fromTo("#s1-c", { autoAlpha: 0, y: -120, rotation: -14 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 1.8);
+      tl.fromTo("#s1-t1", { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.85);
+      tl.fromTo("#s1-t2", { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.1);
+      tl.fromTo("#s1-g", { autoAlpha: 0, y: 500 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "back.out(1.2)" }, 1.95);
+      tl.fromTo("#s1-d", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 2.75);
+      tl.to("#mn", { y: -70, duration: 0.2, yoyo: true, repeat: 1, ease: "power1.out" }, 3.1);
+      tl.to(["#s1-c", "#s1-t1", "#s1-t2", "#s1-d"], { autoAlpha: 0, y: -90, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 4.15);
+      tl.to("#s1-g", { autoAlpha: 0, y: 500, duration: 0.35, ease: "power2.in" }, 4.15);
+      tl.to("#mn", { autoAlpha: 0, y: 480, duration: 0.35, ease: "power2.in" }, 4.15);
+
+      // ── 4.5 → 8.55 « Un feuilletage doré, bien croustillant, et une frangipane généreuse. »
+      tl.fromTo("#s2-g", { autoAlpha: 0, y: 520, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 4.45);
+      tl.to("#s2-g", { scale: 1.08, rotation: 2, duration: 3.4, ease: "none" }, 5.05);
+      tl.fromTo("#s2-a1", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.6);
+      tl.fromTo("#s2-a2", { autoAlpha: 0, x: -80 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power3.out" }, 5.9);
+      tl.fromTo("#s2-a3", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.15);
+      tl.to(["#s2-a1", "#s2-a2", "#s2-a3"], { autoAlpha: 0, y: -80, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 8.45);
+      tl.to("#s2-g", { autoAlpha: 0, y: 520, duration: 0.35, ease: "power2.in" }, 8.45);
+
+      // ── 8.85 → 13.8 « Quatre, six ou huit parts… à partir de 17,90 € »
+      tl.fromTo("#s3-h1", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 8.8);
+      tl.fromTo("#r0", { autoAlpha: 0, x: -900 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "back.out(1.1)" }, 8.85);
+      tl.fromTo("#r1", { autoAlpha: 0, x: 900 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "back.out(1.1)" }, 9.4);
+      tl.fromTo("#r2", { autoAlpha: 0, x: -900 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "back.out(1.1)" }, 9.75);
+      tl.fromTo("#s3-h2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 10.5);
+      tl.fromTo("#apd", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power3.out" }, 12.2);
+      tl.to("#r0 .prix", { scale: 1.22, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out" }, 12.6);
+      tl.to(["#s3-h1", "#s3-h2"], { autoAlpha: 0, y: -80, duration: 0.3, ease: "power2.in" }, 13.75);
+      tl.to(["#r0", "#r1", "#r2"], { autoAlpha: 0, y: 120, duration: 0.3, ease: "power2.in", stagger: 0.04 }, 13.75);
+
+      // ── 14.05 → 17.5 « Et dans chaque galette se cache une fève Les Minions : dix à collectionner ! »
+      tl.fromTo("#s4-t1", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 14.15);
+      tl.fromTo("#s4-t2", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 15.1);
+      tl.fromTo("#s4-t3", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 15.45);
+      tl.fromTo(FV, { autoAlpha: 0, y: 160, scale: 0.4 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.9)", stagger: 0.08 }, 15.2);
+      tl.fromTo("#s4-p", { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 16.45);
+      tl.to(["#s4-t1", "#s4-t2", "#s4-t3", "#s4-p"], { autoAlpha: 0, y: -80, duration: 0.3, ease: "power2.in" }, 17.4);
+      tl.to(FV, { autoAlpha: 0, scale: 0.4, duration: 0.25, ease: "power2.in", stagger: 0.015 }, 17.35);
+
+      // ── 17.75 → 23 « Rendez-vous dès le premier janvier en boutique, ou sur galzin.fr »
+      tl.fromTo("#s5-logo", { autoAlpha: 0, scale: 0.4, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 17.75);
+      tl.fromTo("#s5-d", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 18.25);
+      tl.fromTo("#s5-t1", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 19.15);
+      tl.fromTo("#s5-t2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 19.85);
+      tl.fromTo("#s5-t3", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 20.1);
+      tl.fromTo("#s5-g", { autoAlpha: 0, y: 420, rotation: -8 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: "back.out(1.1)" }, 18.0);
+      tl.fromTo("#s5-m", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 18.6);
+      // le Minion revient saluer à côté de la galette
+      tl.set("#mn", { x: 215, scaleX: 0.36, scaleY: 0.36, rotation: 0 }, 17.9);
+      tl.fromTo("#mn", { autoAlpha: 0, y: 300 }, { autoAlpha: 1, y: -122, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 18.35);
+      tl.to("#mn", { rotation: 7, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, 19.4);
+
+      // ── Sortie propre
+      tl.to("#voile", { autoAlpha: 1, duration: 0.5, ease: "power1.inOut" }, 22.45);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
