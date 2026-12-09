@@ -15,7 +15,8 @@ DUREE = 23.0
 N = int(SR * DUREE)
 ICI = os.path.dirname(os.path.abspath(__file__))
 PRISE_VOIX = os.path.join(ICI, "elevenlabs", "voix-chloe-A.mp3")
-PRISE_HEYYY = os.path.join(ICI, "heyyy-minion-A.wav")
+# v2 : voix d'homme adulte (ElevenLabs « Julien ») montée de 6 demi-tons, comme la vraie recette des Minions
+PRISE_HEYYY = os.path.join(ICI, "heyyy-minion-v2-A.wav")
 MUSIQUE = os.path.join(ICI, "..", "..", "galzin-commande", "audio", "musique.wav")
 
 # (début de la coupe dans la prise, fin, instant où la phrase démarre dans la vidéo, retard de la parole dans la coupe)
@@ -26,7 +27,7 @@ PHRASES = [
     (12.27, 15.93, 14.05, 0.150),  # Et dans chaque galette se cache une fève Les Minions : dix à collectionner !
     (15.97, 19.72, 17.75, 0.134),  # Rendez-vous dès le premier janvier en boutique, ou sur galzin.fr.
 ]
-HEYYY_A = 0.10
+HEYYY_A = 0.20
 
 
 def lire(chemin):
@@ -92,7 +93,7 @@ voix = np.tanh(voix * 1.2) / np.tanh(1.2) * 0.9  # léger limiteur
 h = fondus(lire(PRISE_HEYYY), 6)
 h = h * 10 ** ((-16.0 - rms_db(h[np.abs(h) > 0.01])) / 20)
 heyyy = np.zeros(N)
-poser(heyyy, np.clip(h, -0.95, 0.95), HEYYY_A)
+poser(heyyy, np.tanh(h * 1.1) / 1.1 * 0.97, HEYYY_A)
 
 # ── Musique : même fond que les autres TikTok, baissée en douceur sous la voix
 mus = lire_stereo(MUSIQUE)[:N]
