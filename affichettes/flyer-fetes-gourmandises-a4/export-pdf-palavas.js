@@ -9,7 +9,7 @@ const F = path.resolve(__dirname, '../../.claude/skills/galzin-da/assets/fonts-a
     ff('italic', 400, 'zilla-slab-latin-700-italic.woff2') + ff('italic', 700, 'zilla-slab-latin-700-italic.woff2') +
     '@page{size:210mm 297mm;margin:0}html,body{margin:0}svg{display:block;width:210mm;height:297mm}';
   const b = await chromium.launch(); const p = await b.newPage();
-  for (const n of ['A4']) {
+  for (const n of ['A4', 'A4-piste-2-chocolat', 'A4-piste-3-vedette']) {
     const base = path.resolve(__dirname, `galzin-flyer-buches-noel-palavas-${n}`);
     const svg = fs.readFileSync(base + '.svg', 'utf8').replace(/<\?xml[^>]*>/, '');
     const tmp = base + '.tmp.html';

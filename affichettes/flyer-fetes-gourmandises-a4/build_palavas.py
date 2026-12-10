@@ -30,11 +30,11 @@ def coeur(cx, cy, s, fill):
             f'{cy - .1 * s:.0f} {cx} {cy + .45 * s:.0f}Z"/>')
 
 
-def coupon():
+def coupon(encoche=CR):
     """Ticket orange-rouge à encoches : « GALZIN ♥ PALAVAS » + le code promo."""
     return (f'<g id="COUPON" transform="rotate(-2 {W / 2} 2080)">'
             f'<rect x="130" y="1880" width="1840" height="400" rx="40" fill="url(#OrangeRouge)"/>'
-            f'<circle cx="130" cy="2080" r="52" fill="{CR}"/><circle cx="1970" cy="2080" r="52" fill="{CR}"/>'
+            f'<circle cx="130" cy="2080" r="52" fill="{encoche}"/><circle cx="1970" cy="2080" r="52" fill="{encoche}"/>'
             f'<path d="M760 1905V2255" fill="none" stroke="{CR}" stroke-width="8" stroke-dasharray="24 20"/>'
             + text(445, 2010, "GALZIN", 110, CR) + coeur(445, 2085, 110, CR) + text(445, 2245, "PALAVAS", 110, CR)
             + slab(1365, 1975, "Parce qu'on aime Palavas…", 62, CR, True)
@@ -42,6 +42,26 @@ def coupon():
             + text(1365, 2112, CODE, 82, CF)
             + slab(1365, 2225, "Votre code bûches, à saisir sur galzin.fr", 46, CR)
             + '</g>')
+
+
+ADRESSES = "12 quai Paul Cunq  ·  15 boulevard Guilhems"
+
+
+def bas(vague=True):
+    """Bas de page commun : teaser janvier, les 2 boulangeries de Palavas, QR code vers galzin.fr."""
+    code, pas = qr(1570, 2500, 340)
+    assert pas >= 4, "QR trop fin (< 0,4 mm par module)"
+    v = (f'<path fill="none" stroke="{CA}" stroke-width="12" d="M0 2390C600 2290 1400 2470 {W} 2340"/>'
+         + (f'<path fill="{CH}" d="M0 2450C600 2350 1400 2530 {W} 2400V{H}H0Z"/>' if vague else ""))
+    return (f'<g id="BAS_VAGUE">{v}</g><g id="BAS_TEXTES">'
+            + text(740, 2620, "JANVIER ARRIVE…", 130, CU)
+            + slab(740, 2700, "et on vous réserve de belles surprises !", 54, CR, True)
+            + f'<rect x="130" y="2752" width="1220" height="150" rx="40" fill="none" stroke="{CA}" stroke-width="6"/>'
+            + text(740, 2812, "VOS 2 BOULANGERIES GALZIN À PALAVAS-LES-FLOTS", 46, CU)
+            + slab(740, 2872, ADRESSES, 42, CR)
+            + slab(1740, 2950, "galzin.fr", 48, CU)
+            + text(40, 2955, "Photos non contractuelles", 26, CA, HEROICA, anchor="start", italic=True, bold=True)
+            + f'</g><g id="QR_CODE">{code}</g>')
 
 
 def flyer():
@@ -55,15 +75,11 @@ def flyer():
             prix += (f'<g transform="rotate(-8 {cx - 200} {cy - 140})"><rect x="{cx - 330}" y="{cy - 185}" width="260" '
                      f'height="90" rx="45" fill="url(#OrangeRouge)"/>' + text(cx - 200, cy - 117, "NOUVEAU", 62, CR) + '</g>')
         noms += text(cx, cy + 300, nom, 62, CH) + slab(cx, cy + 350, parts, 40, CA, True)
-    code, pas = qr(1570, 2500, 340)
-    assert pas >= 4, "QR trop fin (< 0,4 mm par module)"
     return "\n".join([
         f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/></g>',
         '<g id="VAGUES">'
         f'<path fill="{CH}" d="M0 0H{W}V400C1600 490 1000 340 520 440C300 485 120 490 0 470Z"/>'
         f'<path fill="none" stroke="{CA}" stroke-width="12" d="M0 525C120 545 300 540 520 495C1000 395 1600 545 {W} 455"/>'
-        f'<path fill="none" stroke="{CA}" stroke-width="12" d="M0 2390C600 2290 1400 2470 {W} 2340"/>'
-        f'<path fill="{CH}" d="M0 2450C600 2350 1400 2530 {W} 2400V{H}H0Z"/>'
         '</g>',
         '<g id="DECOR">' + etoile(1960, 110, 50, CU) + etoile(470, 110, 36, CU) + ronds
         + etoile(720, 1090, 34, CA) + etoile(1380, 1090, 34, CA) + '</g>',
@@ -75,15 +91,9 @@ def flyer():
         + noms
         + slab(W / 2, 1815, "Et aussi : bûches tradition et bûchettes individuelles", 54, CH)
         + coupon()
-        + text(740, 2640, "JANVIER ARRIVE…", 140, CU)
-        + slab(740, 2735, "et on vous réserve", 70, CR, True)
-        + slab(740, 2820, "de belles surprises !", 70, CR, True)
-        + slab(740, 2915, "À commander en boutique ou sur galzin.fr", 42, CR)
-        + slab(1740, 2950, "galzin.fr", 48, CU)
         + '</g>',
-        '<g id="QR_CODE">' + code + '</g>',
-        '<g id="LOGO_MENTIONS">' + logo(70, 30, 360)
-        + text(40, 2955, "Photos non contractuelles", 28, CA, HEROICA, anchor="start", italic=True, bold=True) + '</g>'])
+        bas(),
+        '<g id="LOGO_MENTIONS">' + logo(70, 30, 360) + '</g>'])
 
 
 if __name__ == "__main__":
