@@ -84,7 +84,10 @@ function runAI(prompt, out, btn) {
 /* ───────── navigation ───────── */
 var A = {}, C = {}, cur = 'tout', tick = null;
 function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
-function setTab(t) { cur = t; $$('.tabs a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === t); }); }
+function setTab(t) {
+  cur = t;
+  $$('.tabs a, .bbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === t || (' ' + (a.dataset.also || '') + ' ').indexOf(' ' + t + ' ') >= 0); });
+}
 view.addEventListener('click', function (e) { var b = e.target.closest('[data-act]'); if (b && A[b.dataset.act]) A[b.dataset.act](b, e); });
 view.addEventListener('change', function (e) { var b = e.target.closest('[data-chg]'); if (b && C[b.dataset.chg]) C[b.dataset.chg](b, e); });
 view.addEventListener('input', function (e) { var b = e.target.closest('[data-inp]'); if (b && C[b.dataset.inp]) C[b.dataset.inp](b, e); });
@@ -104,6 +107,7 @@ function route() {
   else if ((m = /^cas-(\d)$/.exec(h))) viewCase(+m[1]);
   else if (h === 'cas') viewCases();
   else if (h === 'evaluations') viewEval();
+  else if (h === 'plus') viewPlus();
   else viewHome();
   window.scrollTo(0, 0);
 }
@@ -671,6 +675,17 @@ function viewEval() {
     '</div>';
   C.date = function (el) { S.examDate = el.value; save(); viewEval(); };
   C.bloc = function (el) { S.blocs[+el.dataset.i] = el.checked; save(); $('#nbBlocs').textContent = D.blocs.filter(function (b, i) { return S.blocs[i]; }).length; };
+}
+
+/* ───────── menu « Plus » (barre du bas sur téléphone) ───────── */
+function viewPlus() {
+  setTab('plus');
+  var item = function (href, t, d) { return '<a class="mode" href="' + href + '" style="text-decoration:none;color:inherit"><h3>' + t + '</h3><p>' + d + '</p></a>'; };
+  view.innerHTML = '<h1 class="page-h">Plus</h1><div class="modes" style="margin-top:18px">' +
+    item('#entrainement', 'Entraînements', 'Classer des requêtes, calculer CPC, CPA, ROAS et ROI, trouver les erreurs dans un code.') +
+    item('#cas', 'Cas pratique', "Trois cas corrigés pour préparer l'écrit individuel, qui compte pour 50 % de la note.") +
+    item('#evaluations', 'Mes évaluations', "Les trois épreuves, ce qu'on attend de toi et le plan de révision.") +
+    '</div>';
 }
 
 /* ───────── clavier ───────── */

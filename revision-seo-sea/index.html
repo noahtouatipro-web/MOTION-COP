@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="SEO &amp; SEA">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Révisions SEO &amp; SEA</title>
 <meta name="claude:search" content="Application de révision en français pour un cours de SEO et SEA (référencement naturel et Google Ads). On y lit sept fiches de cours, on s'entraîne avec des cartes mémoire, des QCM, un examen blanc chronométré, des exercices de calcul et des cas pratiques corrigés. La page d'accueil ressemble à une page de résultats de moteur de recherche. Autres noms : quiz SEO SEA, flashcards référencement, fiches de révision marketing digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,6 +323,17 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
 .ld{font-size:17px;line-height:1.5;max-width:60ch}
 
 @media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible}}
+.bbar{display:none}
+@media (max-width:640px){
+  .tabs{display:none}
+  .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px;font:600 11px var(--font-body);color:var(--muted);text-decoration:none;border-radius:10px;-webkit-tap-highlight-color:transparent}
+  .bbar a.on{color:var(--ink)}
+  .bbar a.on svg{color:var(--accent)}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .rate small{display:none}
+  .rate button{padding:14px 6px}
+}
 @media (max-width:860px){
   .serp{grid-template-columns:minmax(0,1fr);gap:26px}
 }
@@ -371,6 +384,13 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
 </header>
 <main class="wrap" id="view" tabindex="-1"></main>
 <footer class="wrap foot">Contenu tiré du support « SEO &amp; SEA », module SYSA727, IDRAC PGE 4. Ta progression est enregistrée dans ce navigateur uniquement.</footer>
+<nav class="bbar" aria-label="Navigation">
+  <a href="#tout" data-tab="tout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6.5 4.3 9.3 4.5 12 6c2.7-1.5 5.5-1.7 8-.5V19c-2.5-1.2-5.3-1-8 .5-2.7-1.5-5.5-1.7-8-.5zM12 6v13.5"/></svg><span>Cours</span></a>
+  <a href="#lexique" data-tab="lexique"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 8.5 6 13 18M5.5 14h6M15.5 9.5h5l-5 8.5h5"/></svg><span>Lexique</span></a>
+  <a href="#cartes" data-tab="cartes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4H19a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-2.5"/></svg><span>Cartes</span></a>
+  <a href="#qcm" data-tab="qcm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2.9-1.2 1.8M12 16.6v.1"/></svg><span>QCM</span></a>
+  <a href="#plus" data-tab="plus" data-also="entrainement cas evaluations"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg><span>Plus</span></a>
+</nav>
 <script src="data.js"></script>
 <script src="lexique.js"></script>
 <script src="app.js"></script>
