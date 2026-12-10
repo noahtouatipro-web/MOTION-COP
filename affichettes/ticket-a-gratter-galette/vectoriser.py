@@ -7,7 +7,7 @@ tracé (<path>) : plus aucune police n'est nécessaire pour les ouvrir ou les im
 de 89 x 59 mm par fichier, couleurs RVB) et un PDF de 27 pages qui les réunit tous.
 
     python3 vectoriser.py
-    python3 vectoriser.py imprimeur-85x55-simple    (version sans numéro : SVG vectorisés seulement,
+    python3 vectoriser.py imprimeur-85x55-simple    (version sans numéro : SVG et PDF vectorisés
                                                      dans imprimeur-85x55-simple/vectorise/)
 
 Polices : par défaut ce sont les polices de l'aperçu (Anton pour Impact, Zilla Slab Bold pour
@@ -120,12 +120,13 @@ def vectoriser(svg):
 
 
 def simple(dossier):
-    """Vectorise les SVG d'un autre dossier, sans PDF : <dossier>/vectorise/*.svg"""
+    """Vectorise les SVG d'un autre dossier : <dossier>/vectorise/*.svg et *.pdf"""
     sortie = dossier / "vectorise"
     sortie.mkdir(exist_ok=True)
     for f in sorted(dossier.glob("galzin-ticket-*.svg")):
         svg, n = vectoriser(f.read_text(encoding="utf-8"))
         (sortie / f"{f.stem}-vectorise.svg").write_text(svg, encoding="utf-8")
+        cairosvg.svg2pdf(bytestring=svg.encode("utf-8"), write_to=str(sortie / f"{f.stem}-vectorise.pdf"))
         print(f"{f.name:40s} {n:2d} textes -> tracés")
 
 

@@ -1,0 +1,27 @@
+GALZIN – TICKETS À GRATTER « TICKET D'OR » – FICHIERS POUR L'IMPRESSION
+L'Épiphanie chez Galzin, dimanche 10 janvier 2027
+
+COMMANDE
+  2 000 tickets au total, recto-verso quadri, format fini 85 x 55 mm :
+    25 tickets gagnants    recto du dossier 1-recto-gagnant + verso
+    1 975 tickets perdants recto du dossier 2-recto-perdant + verso
+  Le verso (dossier 3-verso) est identique pour les 2 000 tickets.
+  Si possible, gagnants et perdants livrés en deux paquets séparés.
+
+FICHIERS
+  Chaque dossier contient le même visuel en SVG et en PDF vectoriel.
+  Tous les textes sont convertis en tracés : aucune police n'est nécessaire.
+  apercu.png : aperçu des trois faces (ne pas imprimer).
+
+FORMAT
+  Chaque fichier mesure 89 x 59 mm : format fini 85 x 55 mm + 2 mm de fonds perdus de chaque côté.
+  Pas de traits de coupe dans les fichiers. Aucun texte ni logo à moins de 3 mm du bord du format fini.
+
+ZONE À GRATTER
+  Hologramme rectangle 40 x 17 mm, sur le recto, non dessiné dans les fichiers.
+  Position dans le fichier 89 x 59 : à 43,5 mm du bord gauche et 25,8 mm du bord haut.
+  Le texte caché (« GAGNÉ ! » ou « PERDU ») est centré sous l'hologramme.
+
+À SAVOIR
+  Couleurs en RVB, à convertir en CMJN à l'impression.
+  Le logo Galzin est une image (environ 800 ppp à la taille imprimée), pas un tracé.
