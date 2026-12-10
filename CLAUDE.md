@@ -116,6 +116,12 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
 - **Immo Décodé** : `charte-graphique/`, `dossier-strategique/`, vidéos `videos/immo-decode-*`.
 - **BUT × ÉCHO** : `videos/but-echo-ia` (16:9, ~152 s, voix ElevenLabs féminine, prononciation « BUT » corrigée).
 - **Bannières LinkedIn** : `banniere-linkedin-noah/`.
+- **Appli de révision SEO & SEA** (cours IDRAC PGE 4) : `revision-seo-sea/` — page statique sans build
+  (`index.html`, `data.js` fiches/QCM/cartes/cas, `lexique.js` 179 mots, `app.js`). Publiée en artifact
+  claude.ai et sur Vercel (projet `revision-seo-sea`, dossier racine `revision-seo-sea`, déployé depuis la
+  branche git). L'autre appli de révision de l'utilisateur, « Polemos » (histoire antique), est le projet
+  Vercel `revision-antiquite` : s'en inspirer pour les prochaines (barre d'onglets en bas sur mobile,
+  glossaire, méthode).
 
 ## Façon de travailler
 
