@@ -77,28 +77,30 @@ def sieste():
 
 
 def voeux():
-    """Piste 4 : carte de vœux rouge de Noël (les vœux en grand), la fermeture dans le bas crème."""
+    """Piste 4 (retenue) : carte de vœux rouge de Noël ; le restaurant ferme, la boulangerie reste ouverte."""
     return "\n".join([
         f'<g id="FOND"><rect width="{W}" height="{H}" fill="url(#OrangeRouge)"/></g>',
         '<g id="VAGUES">'
-        f'<path fill="none" stroke="{CU}" stroke-width="12" d="M0 1790C600 1650 1400 1860 {W} 1700"/>'
-        f'<path fill="{CR}" d="M0 1860C600 1720 1400 1930 {W} 1770V{H}H0Z"/>'
+        f'<path fill="none" stroke="{CU}" stroke-width="12" d="M0 1560C600 1420 1400 1630 {W} 1470"/>'
+        f'<path fill="{CR}" d="M0 1630C600 1490 1400 1700 {W} 1540V{H}H0Z"/>'
         '</g>',
-        '<g id="ETOILES">' + etoile(200, 560, 80, CU) + etoile(1900, 520, 70, CU)
-        + etoile(260, 1380, 60, CU) + etoile(1850, 1400, 76, CU) + etoile(1700, 1560, 34, CU) + '</g>',
+        '<g id="ETOILES">' + etoile(200, 470, 80, CU) + etoile(1900, 440, 70, CU)
+        + etoile(260, 1180, 60, CU) + etoile(1850, 1200, 76, CU) + etoile(1700, 1350, 34, CU) + '</g>',
         '<g id="TEXTES">'
-        + slab(600, "Toute l'équipe vous souhaite", 100, CR, True)
-        + text(M, 830, "DE MERVEILLEUSES", 200, CR)
-        + text(M, 1400, "FÊTES", 480, CR)
-        + slab(1570, "de fin d'année !", 110, CU, True)
-        + slab(2010, "Votre restaurant Galzin Fabrègues", 84, CH)
-        + text(M, 2290, "SERA FERMÉ", 205, RG)
-        + text(M, 2445, DATES[0], 130, CH) + text(M, 2590, DATES[1], 130, CH)
-        + tirets(M - 850, 2790, "g", CA) + tirets(M + 850, 2790, "d", CA)
-        + slab(2770, "On se repose un peu… et on revient", 70, CH, True)
-        + slab(2860, "avec la galette des rois !", 70, CH, True)
+        + slab(505, "Toute l'équipe vous souhaite", 100, CR, True)
+        + text(M, 725, "DE MERVEILLEUSES", 200, CR)
+        + text(M, 1240, "FÊTES", 430, CR)
+        + slab(1390, "de fin d'année !", 110, CU, True)
+        + slab(1790, "Votre restaurant Galzin Fabrègues", 84, CH)
+        + text(M, 2050, "SERA FERMÉ", 205, RG)
+        + text(M, 2205, DATES[0], 130, CH) + text(M, 2350, DATES[1], 130, CH)
+        + tirets(M - 850, 2520, "g", CA) + tirets(M + 850, 2520, "d", CA)
+        + slab(2500, "En cuisine, on se repose un peu…", 66, CH, True)
+        + slab(2590, "pour mieux vous régaler à la rentrée !", 66, CH, True)
+        + f'<rect x="150" y="2690" width="1800" height="190" rx="95" fill="{CH}"/>'
+        + text(M, 2822, "LA BOULANGERIE RESTE OUVERTE !", 104, CR)
         + '</g>',
-        '<g id="LOGO_MENTIONS">' + logo(M - 200, 70, 400) + '</g>'])
+        '<g id="LOGO_MENTIONS">' + logo(M - 170, 50, 340) + '</g>'])
 
 
 PISTES = {"piste-2-pancarte": pancarte, "piste-3-sieste": sieste, "piste-4-voeux": voeux}
