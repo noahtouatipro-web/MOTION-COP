@@ -33,6 +33,7 @@ ZX, ZY = 415, 238           # coin haut-gauche de l'hologramme dans le format fi
 CUIVRE_L = 385              # largeur de la partie cuivrée (à gauche)
 GAGNANTS = 25
 FONCE, CHOCO, CREME, CLAIR = C["chocolat_fonce"], C["chocolat"], C["creme"], C["cuivre_clair"]
+MENTION_SANS_NUMERO = "2 000 tickets dont 25 gagnants. Passé ces délais, le ticket est caduc."
 MENTIONS = (
     "Tickets distribués le dimanche 10 janvier 2027 dans les boutiques Galzin, dans la limite des stocks.",
     "2 000 tickets dont 25 gagnants numérotés de 1 à 25. Passé ces délais, le ticket est caduc.",
@@ -81,7 +82,8 @@ def logo(x, y, s, k):
 
 
 def recto(x, y, k, numero=None, hologramme=False, traits=True, controle=False):
-    """numero : 1 à 25 pour un gagnant, None pour un perdant. hologramme=True dessine la zone argentée
+    """numero : 1 à 25 pour un gagnant numéroté, "sans" pour un gagnant sans numéro, None pour un perdant.
+    hologramme=True dessine la zone argentée
     (aperçu du ticket tel que distribué) ; les fichiers d'impression ne la contiennent pas."""
     K = k.upper()
     cm = x + CUIVRE_L / 2 + 5
@@ -90,7 +92,8 @@ def recto(x, y, k, numero=None, hologramme=False, traits=True, controle=False):
     zc = zx + zw / 2
     sous = (f'<g id="SOUS_GRATTAGE_{K}"><rect x="{zx + 10}" y="{zy + 10}" width="{zw - 20}" height="{zh - 20}" rx="10" '
             f'fill="{C["blanc"]}"/>'
-            + (text(zc, zy + 88, "GAGNÉ !", 66, C["rouge"]) + text(zc, zy + 140, f"N° {numero:02d}", 46, FONCE) if numero
+            + (text(zc, zy + 116, "GAGNÉ !", 84, C["rouge"]) if numero == "sans"
+               else text(zc, zy + 88, "GAGNÉ !", 66, C["rouge"]) + text(zc, zy + 140, f"N° {numero:02d}", 46, FONCE) if numero
                else text(zc, zy + 110, "PERDU", 70, CHOCO)) + '</g>')
     encre = (f'<g id="HOLOGRAMME_{K}"><rect x="{zx}" y="{zy}" width="{zw}" height="{zh}" rx="8" fill="url(#Argent)" '
              f'stroke="#8C8C8C" stroke-width="3"/>'
@@ -118,7 +121,7 @@ def recto(x, y, k, numero=None, hologramme=False, traits=True, controle=False):
         + (coupe(x, y, K) if traits else "") + (reperes(x, y, K, zone=True) if controle else "") + '</g>')
 
 
-def verso(x, y, k="verso", traits=True, controle=False):
+def verso(x, y, k="verso", traits=True, controle=False, mentions=MENTIONS):
     K = k.upper()
     cx = x + TW / 2
     etapes = [("1", "Prenez en photo", "votre ticket gratté"),
@@ -141,9 +144,9 @@ def verso(x, y, k="verso", traits=True, controle=False):
           f'fill="url(#OrangeRouge)"/></g>'
         + text(cx, y + 345, EMAIL, 45, C["blanc"], rot=-1.5)
         + text(cx, y + 402, f"Cadeau à retirer en boutique jusqu'au {LIMITE}", 22, CHOCO, HEROICA, italic=True, bold=True)
-        + text(cx, y + 442, MENTIONS[0], 17, CHOCO, HEROICA)
-        + text(cx, y + 466, MENTIONS[1], 17, CHOCO, HEROICA)
-        + text(cx, y + 490, MENTIONS[2], 17, CHOCO, HEROICA)
+        + text(cx, y + 442, mentions[0], 17, CHOCO, HEROICA)
+        + text(cx, y + 466, mentions[1], 17, CHOCO, HEROICA)
+        + text(cx, y + 490, mentions[2], 17, CHOCO, HEROICA)
         + '</g>'
         + f'<g id="LOGO_{K}">' + logo(x + TW - 142, y + 30, 100, k) + '</g>'
         + (coupe(x, y, K) if traits else "") + (reperes(x, y, K) if controle else "") + '</g>')
@@ -190,7 +193,17 @@ def gagnants():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:                       # python3 build_85x55.py <fichier.svg> : planche avec le gabarit tracé
+    if sys.argv[1:] == ["simple"]:              # python3 build_85x55.py simple : un gagnant sans numéro, un perdant, le verso
+        d = "imprimeur-85x55-simple"
+        (HERE / d).mkdir(exist_ok=True)
+        sans = (MENTIONS[0], MENTION_SANS_NUMERO, MENTIONS[2])
+        sorties = [(f"{d}/galzin-ticket-recto-gagnant.svg",
+                    impression(recto(FP, FP, "gagnant", "sans", traits=False), "Galzin - Ticket à gratter - recto gagnant")),
+                   (f"{d}/galzin-ticket-recto-perdant.svg",
+                    impression(recto(FP, FP, "perdant", traits=False), "Galzin - Ticket à gratter - recto perdant")),
+                   (f"{d}/galzin-ticket-verso.svg",
+                    impression(verso(FP, FP, traits=False, mentions=sans), "Galzin - Ticket à gratter - verso"))]
+    elif len(sys.argv) > 1:                     # python3 build_85x55.py <fichier.svg> : planche avec le gabarit tracé
         sorties = [(sys.argv[1], planche(controle=True))]
     else:
         d = "imprimeur-85x55"
