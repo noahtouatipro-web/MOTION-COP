@@ -129,11 +129,11 @@
         width: 160px;
         height: 302px;
       }
-      #donut {
-        left: 230px;
-        top: 745px;
+      #dessert {
+        left: 236px;
+        top: 712px;
         width: 330px;
-        height: 265px;
+        height: 294px;
       }
 
       /* Receipt */
@@ -288,7 +288,7 @@
 
       <img class="prod" id="sand" src="assets/img/sandwich-seul.png" alt="Sandwich" />
       <img class="prod" id="can" src="assets/img/canette.png" alt="Boisson 33 cl" />
-      <img class="prod" id="donut" src="assets/img/donut.png" alt="Dessert" />
+      <img class="prod" id="dessert" src="assets/img/tarte-fraises.png" alt="Tarte aux fraises" />
       <div class="cap" id="cap-can">+ Boisson 33cl</div>
       <div class="cap" id="cap-don">+ Dessert</div>
 
@@ -341,8 +341,8 @@
       tl.fromTo("#p1", { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 6.25);
       tl.to("#oval", { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1 }, 6.9);
 
-      // ── + Dessert: donut rolls in, ticket line, price → 9,90 € (8.2 → 11)
-      tl.fromTo("#donut", { autoAlpha: 0, x: -700, rotation: -360 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.8, ease: "power3.out" }, 8.2);
+      // ── + Dessert: strawberry tart pops in, ticket line, price → 9,90 € (8.2 → 11)
+      tl.fromTo("#dessert", { autoAlpha: 0, x: -700, rotation: -18 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.8, ease: "back.out(1.4)" }, 8.2);
       tl.fromTo("#cap-don", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "power2.out" }, 8.85);
       tl.fromTo("#r3", { autoAlpha: 0, clipPath: "inset(0% 100% 0% 0%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power1.inOut" }, 9.0);
       tl.to("#p1", { y: -90, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 9.6);
@@ -352,7 +352,7 @@
 
       // ── Hold: ticket gets "stamped", products breathe (11 → 15)
       tl.to("#ticket", { rotation: 2, duration: 0.3, ease: "back.out(2)" }, 11.2);
-      tl.to(["#sand", "#can", "#donut"], { y: -10, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2, stagger: 0.15 }, 11.2);
+      tl.to(["#sand", "#can", "#dessert"], { y: -10, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2, stagger: 0.15 }, 11.2);
       tl.to("#oval", { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1 }, 13.0);
       tl.to("#logo", { scale: 210 / 360, x: 770, y: -320, duration: 0.3, ease: "back.out(3)", yoyo: true, repeat: 1 }, 13.6);
 
