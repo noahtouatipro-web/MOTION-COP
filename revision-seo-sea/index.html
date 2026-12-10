@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Révisions SEO &amp; SEA</title>
 <meta name="claude:search" content="Application de révision en français pour un cours de SEO et SEA (référencement naturel et Google Ads). On y lit sept fiches de cours, on s'entraîne avec des cartes mémoire, des QCM, un examen blanc chronométré, des exercices de calcul et des cas pratiques corrigés. La page d'accueil ressemble à une page de résultats de moteur de recherche. Autres noms : quiz SEO SEA, flashcards référencement, fiches de révision marketing digital.">
@@ -290,6 +291,36 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
 :root[data-theme="dark"] .plan b{color:#ff8fa3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plan b{color:#ff8fa3}}
 
+/* Lexique */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:12px 0 4px}
+.chips::-webkit-scrollbar{display:none}
+.chips .chip{flex:none}
+.lexq{width:100%;max-width:420px}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:10px 0 0}
+.lx{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.lx dt{display:flex;flex-direction:column;gap:3px}
+.lt{font:700 19px/1.2 var(--font-display);overflow-wrap:anywhere}
+.lx.su .lt::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-left:8px;vertical-align:middle}
+.lf{font:500 12.5px/1.45 var(--font-mono);color:var(--url);overflow-wrap:anywhere}
+.lx dd{margin:8px 0 0;font-size:15px;line-height:1.5}
+.lseq{display:inline-block;margin-left:8px;font-size:13px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);max-width:100%}
+.seg button{font:600 13.5px var(--font-body);padding:7px 13px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.flip{perspective:1400px;cursor:pointer;margin-top:10px;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.flip:focus-visible .face{outline:2px solid var(--link);outline-offset:3px}
+.flip-in{display:grid;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;min-height:290px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.face.verso{transform:rotateY(180deg)}
+.face .eyebrow{margin-bottom:auto}
+.face .tap{margin-top:auto;font:500 12.5px var(--font-mono);color:var(--muted)}
+.lw{font:700 44px/1.08 var(--font-display);overflow-wrap:anywhere}
+.lw.long{font-size:31px}
+.face .lf{font-size:13.5px}
+.ld{font-size:17px;line-height:1.5;max-width:60ch}
+
+@media (min-width:861px){.chips{flex-wrap:wrap;overflow:visible}}
 @media (max-width:860px){
   .serp{grid-template-columns:minmax(0,1fr);gap:26px}
 }
@@ -303,9 +334,19 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
   .brief dl{grid-template-columns:minmax(0,1fr);gap:2px}
   .brief dd{margin-bottom:8px}
   .rate button{font-size:13.5px}
+  .lw{font-size:34px}
+  .lw.long{font-size:25px}
+  .face{padding:20px 18px;min-height:240px}
+  .ld{font-size:16px}
+  .seg button{padding:7px 10px;font-size:13px}
+  .lexcards .lead{display:none}
+  .lexcards .page-h{font-size:21px}
+  .lexcards .back{margin-bottom:6px}
+  .lexcards .chips{margin:8px 0 2px}
 }
 @media (prefers-reduced-motion:no-preference){
   .opt,.chip,.btn,.codebox button{transition:border-color .12s,background-color .12s}
+  .flip-in{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 }
 </style>
 </head>
@@ -321,6 +362,7 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
   <nav class="tabs wrap" aria-label="Sections">
     <a href="#tout" data-tab="tout">Tout</a>
     <a href="#cartes" data-tab="cartes">Cartes</a>
+    <a href="#lexique" data-tab="lexique">Lexique</a>
     <a href="#qcm" data-tab="qcm">QCM</a>
     <a href="#entrainement" data-tab="entrainement">Entraînements</a>
     <a href="#cas" data-tab="cas">Cas pratique</a>
@@ -330,6 +372,7 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
 <main class="wrap" id="view" tabindex="-1"></main>
 <footer class="wrap foot">Contenu tiré du support « SEO &amp; SEA », module SYSA727, IDRAC PGE 4. Ta progression est enregistrée dans ce navigateur uniquement.</footer>
 <script src="data.js"></script>
+<script src="lexique.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

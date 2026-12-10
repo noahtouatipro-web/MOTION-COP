@@ -16,7 +16,7 @@ var searchInput = $('#q');
 
 /* ───────── état enregistré dans le navigateur ───────── */
 var KEY = 'seosea-v1';
-function blank() { return { quiz: {}, cards: {}, read: {}, exams: [], cas: {}, grid: {}, blocs: {}, drills: {}, examDate: '' }; }
+function blank() { return { quiz: {}, cards: {}, read: {}, exams: [], cas: {}, grid: {}, blocs: {}, drills: {}, lex: {}, examDate: '' }; }
 var S = blank();
 try { var raw = localStorage.getItem(KEY); if (raw) { var parsed = JSON.parse(raw); for (var k in parsed) S[k] = parsed[k]; } } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -25,6 +25,12 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 var QCM = [], CARDS = [];
 Object.keys(D.qcm).forEach(function (s) { D.qcm[s].forEach(function (r, i) { QCM.push({ id: 'q' + s + '-' + i, s: +s, q: r[0], opts: r.slice(1, 5), e: r[5] }); }); });
 Object.keys(D.cards).forEach(function (s) { D.cards[s].forEach(function (r, i) { CARDS.push({ id: 'c' + s + '-' + i, s: +s, q: r[0], a: r[1] }); }); });
+var LEX = (window.LEX ? window.LEX.terms : []).map(function (r) {
+  return { id: 'l-' + norm(r[0]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), t: r[0], f: r[1], d: r[2], c: r[3], s: r[4], n: norm(r[0] + ' ' + strip(r[1]) + ' ' + strip(r[2])) + ' ' + norm(r[0]).replace(/[^a-z0-9]/g, '') };
+});
+var LCAT = window.LEX ? window.LEX.cats : [];
+var lbox = function (w) { return S.lex[w.id] || 0; };
+var lexKnown = function () { return LEX.filter(function (w) { return lbox(w) >= 2; }).length; };
 var seqOf = function (n) { return D.seq.filter(function (x) { return x.id === n; })[0]; };
 var box = function (c) { return S.cards[c.id] || 0; };
 var lastOk = function (q) { return !!(S.quiz[q.id] && S.quiz[q.id].last); };
@@ -85,11 +91,13 @@ view.addEventListener('input', function (e) { var b = e.target.closest('[data-in
 view.addEventListener('submit', function (e) { e.preventDefault(); var b = e.target.closest('[data-sub]'); if (b && A[b.dataset.sub]) A[b.dataset.sub](b, e); });
 
 function route() {
-  stopTick(); A = {}; C = {}; QS = null; CS = null;
+  stopTick(); A = {}; C = {}; QS = null; CS = null; LC = null;
   var h = (location.hash || '#tout').slice(1), m;
   if ((m = /^fiche-(\d)$/.exec(h))) viewFiche(+m[1]);
   else if ((m = /^cartes-(\d)$/.exec(h))) viewCards(+m[1]);
   else if (h === 'cartes') viewCards(0);
+  else if (h === 'lexique-cartes') viewLexCards();
+  else if (h === 'lexique') viewLex();
   else if ((m = /^qcm-(\d)$/.exec(h))) startQuiz('seq', +m[1]);
   else if (h === 'qcm') viewQuizMenu();
   else if (h === 'entrainement') viewDrills();
@@ -119,7 +127,8 @@ D.seq.forEach(function (s) {
   INDEX.push({ kind: 'Fiche ' + s.id, title: 'À retenir : ' + s.title, text: s.keep.join(' '), href: '#fiche-' + s.id });
 });
 CARDS.forEach(function (c) { INDEX.push({ kind: 'Carte', title: c.q, text: strip(c.a), href: '#cartes-' + c.s }); });
-INDEX.forEach(function (it) { it.nt = norm(it.title); it.nx = norm(it.text); });
+LEX.forEach(function (w) { INDEX.push({ kind: 'Lexique', title: w.t + (w.f ? ' · ' + strip(w.f) : ''), text: strip(w.d), href: '#lexique', word: norm(w.t) }); });
+INDEX.forEach(function (it) { it.nt = norm(it.title); it.nx = norm(it.text) + (it.word ? ' ' + it.word.replace(/[^a-z0-9]/g, '') : ''); });
 
 function urlLine(s) {
   return '<div class="res-url"><span class="fav">' + s.id + '</span><span>revision › ' + s.jour + ' › ' + s.slug + '</span>' +
@@ -149,7 +158,7 @@ function viewHome() {
   var last = S.exams[S.exams.length - 1];
   view.innerHTML =
     '<div class="serp"><div>' +
-      '<p class="count">Environ ' + D.seq.length + ' séquences, ' + CARDS.length + ' cartes et ' + QCM.length + ' questions de QCM</p>' +
+      '<p class="count">Environ ' + D.seq.length + ' séquences, ' + CARDS.length + ' cartes, ' + QCM.length + ' questions de QCM et ' + LEX.length + ' mots de lexique</p>' +
       D.seq.map(function (s) {
         var m = mastery(s.id), nq = QCM.filter(function (x) { return x.s === s.id; }).length, nc = CARDS.filter(function (x) { return x.s === s.id; }).length;
         return '<article class="res">' + urlLine(s) +
@@ -167,6 +176,7 @@ function viewHome() {
         '<ul class="wl"><li><span class="dot" style="background:var(--accent)"></span><b>50 %</b> Cas écrit individuel, environ 1 h</li><li><span class="dot" style="background:var(--ink)"></span><b>25 %</b> QCM individuel, environ 30 min</li><li><span class="dot" style="background:var(--muted)"></span><b>25 %</b> Oral de groupe, 15 + 5 min</li></ul>' +
         '<p class="small" style="margin-top:8px"><a href="#evaluations">Que faire pour chaque épreuve</a></p></div>' +
       '<div><h4>Ta progression</h4><div class="row" style="gap:12px"><span class="big">' + g + ' %</span><span class="muted small">du cours maîtrisé' + (last ? '<br>Dernier examen blanc : ' + fmt(last.good / last.n * 20, 1) + ' / 20' : '') + '</span></div><div class="meter wide" style="margin-top:10px"><i style="width:' + g + '%"></i></div></div>' +
+      '<div><h4>Lexique</h4><p><b>' + lexKnown() + ' / ' + LEX.length + '</b> mots sus</p><p class="small" style="margin-top:6px"><a href="#lexique-cartes">Réviser les mots en cartes</a> · <a href="#lexique">Tout le lexique</a></p></div>' +
       '<div><h4>Prochaine étape</h4><p><b>' + ns.t + '</b></p><p class="muted small">' + ns.d + '</p><p style="margin-top:10px"><a class="btn" href="' + ns.href + '">C\'est parti</a></p></div>' +
       '<div class="stack" style="gap:8px">' + examPanel() + '</div>' +
     '</aside></div>';
@@ -180,6 +190,7 @@ function renderSearch(q) {
       if (!inT && !inX) return null;
       sc += inT ? 3 : 1;
     }
+    if (it.word) sc += it.word === terms.join(' ') ? 20 : it.word.indexOf(terms[0]) === 0 ? 4 : 0;
     return { it: it, sc: sc };
   }).filter(Boolean).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 24);
   view.innerHTML = '<div class="fiche">' +
@@ -254,6 +265,91 @@ function drawCards() {
     else if (r === 1) S.cards[c.id] = 1;
     else S.cards[c.id] = Math.min(3, Math.max(x, 1) + 1);
     save(); CS.i++; CS.shown = false; drawCards();
+  };
+}
+
+/* ───────── lexique : tous les mots du cours ───────── */
+var LX = { c: -1, q: '', dir: 0 }, LC = null;
+function lexPool() { return LEX.filter(function (w) { return LX.c < 0 || w.c === LX.c; }); }
+function lexChips() {
+  return '<div class="chips" role="group" aria-label="Thèmes"><button class="chip' + (LX.c < 0 ? ' on' : '') + '" data-act="lcat" data-c="-1">Tous (' + LEX.length + ')</button>' +
+    LCAT.map(function (n, i) { return '<button class="chip' + (LX.c === i ? ' on' : '') + '" data-act="lcat" data-c="' + i + '">' + n + '</button>'; }).join('') + '</div>';
+}
+function viewLex() {
+  setTab('lexique');
+  view.innerHTML = '<h1 class="page-h">Lexique</h1><p class="lead">Les ' + LEX.length + ' mots du cours avec leur définition. Lis-les ici, puis teste-toi avec les cartes à retourner.</p>' +
+    '<div class="row" style="margin:16px 0 14px"><a class="btn" href="#lexique-cartes">Réviser en cartes</a><span class="muted small" id="lexsus"></span></div>' +
+    '<input type="text" inputmode="search" id="lexq" class="lexq" data-inp="lq" placeholder="Filtrer : canonical, CPA, hreflang…" aria-label="Filtrer le lexique" autocomplete="off" value="' + esc(LX.q) + '">' +
+    lexChips() + '<div id="lexlist"></div>';
+  drawLexList();
+  A.lcat = function (b) { LX.c = +b.dataset.c; $$('.chips .chip').forEach(function (x) { x.classList.toggle('on', x === b); }); drawLexList(); };
+  C.lq = function (el) { LX.q = el.value; drawLexList(); };
+}
+function drawLexList() {
+  var q = norm(LX.q.trim());
+  var list = lexPool().filter(function (w) { return !q || w.n.indexOf(q) >= 0; })
+    .sort(function (a, b) { return a.t.replace(/^\W+/, '').localeCompare(b.t.replace(/^\W+/, ''), 'fr', { sensitivity: 'base' }); });
+  $('#lexsus').textContent = lexKnown() + ' / ' + LEX.length + ' mots sus';
+  $('#lexlist').innerHTML = list.length
+    ? '<p class="count" style="margin-top:10px">' + list.length + ' mot' + (list.length > 1 ? 's' : '') + '</p><dl class="lex">' + list.map(function (w) {
+        return '<div class="lx' + (lbox(w) >= 2 ? ' su' : '') + '"><dt><span class="lt">' + esc(w.t) + '</span>' + (w.f ? '<span class="lf">' + w.f + '</span>' : '') + '</dt>' +
+          '<dd>' + w.d + '<a class="lseq" href="#fiche-' + w.s + '">Fiche ' + w.s + '</a></dd></div>';
+      }).join('') + '</dl>'
+    : '<p class="muted" style="margin-top:18px">Aucun mot ne correspond. Essaie un autre terme ou un autre thème.</p>';
+}
+function viewLexCards() { setTab('lexique'); lexDeal(); }
+function lexDeal() {
+  LC = { list: shuffle(lexPool()).sort(function (a, b) { return lbox(a) - lbox(b); }).slice(0, 12), i: 0, on: false };
+  drawLexCards();
+}
+function maskWord(w) {
+  if (w.t.length < 4) return w.d;
+  return w.d.replace(new RegExp(w.t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '•••');
+}
+function drawLexCards() {
+  var pool = lexPool(), b = [0, 0, 0];
+  pool.forEach(function (w) { var x = lbox(w); b[x >= 2 ? 2 : x]++; });
+  var head = '<a class="back" href="#lexique">← Tout le lexique</a><h1 class="page-h">Cartes du lexique</h1>' +
+    '<p class="lead">Touche la carte pour la retourner, puis dis si tu savais. Les mots à revoir reviennent en premier.</p>' + lexChips() +
+    '<div class="row" style="margin:6px 0 12px"><div class="seg" role="group" aria-label="Sens des cartes"><button class="' + (LX.dir ? '' : 'on') + '" data-act="ldir" data-d="0">Mot → définition</button><button class="' + (LX.dir ? 'on' : '') + '" data-act="ldir" data-d="1">Définition → mot</button></div></div>' +
+    '<div class="boxes"><span>À revoir : ' + b[0] + '</span><span>En cours : ' + b[1] + '</span><span>Sus : ' + b[2] + ' / ' + pool.length + '</span></div>';
+  var body;
+  if (LC.i >= LC.list.length) {
+    body = '<div class="card" style="align-items:flex-start;justify-content:center;margin-top:14px"><div class="cq">Série terminée</div><p class="muted">' + b[2] + ' mots sus sur ' + pool.length + (LX.c >= 0 ? ' dans ce thème' : '') + '.</p>' +
+      '<div class="row"><button class="btn" data-act="ldeal">Série suivante</button><a class="btn ghost" href="#lexique">Voir le lexique</a></div></div>';
+  } else {
+    var w = LC.list[LC.i];
+    var word = '<div class="lw' + (w.t.length > 20 ? ' long' : '') + '">' + esc(w.t) + '</div>';
+    var full = w.f ? '<div class="lf">' + w.f + '</div>' : '';
+    var recto = LX.dir
+      ? '<span class="eyebrow">Quel mot correspond ?</span><div class="ld">' + maskWord(w) + '</div>'
+      : '<span class="eyebrow">' + LCAT[w.c] + '</span>' + word;
+    var verso = LX.dir
+      ? '<span class="eyebrow">' + LCAT[w.c] + '</span>' + word + full
+      : '<span class="eyebrow">' + esc(w.t) + '</span>' + full + '<div class="ld">' + w.d + '</div>';
+    body = '<p class="eyebrow" style="margin:16px 0 0">Carte ' + (LC.i + 1) + ' / ' + LC.list.length + '</p>' +
+      '<div class="flip' + (LC.on ? ' on' : '') + '" role="button" tabindex="0" data-act="flip" aria-label="Retourner la carte"><div class="flip-in">' +
+        '<div class="face">' + recto + '<span class="tap">Touche pour retourner</span></div>' +
+        '<div class="face verso">' + verso + '<span class="tap">Touche pour revenir</span></div>' +
+      '</div></div>' +
+      '<div class="rate" id="lrate" style="margin-top:12px"' + (LC.on ? '' : ' hidden') + '><button class="r0" data-act="lrate" data-r="0">À revoir<small>touche 1</small></button><button class="r1" data-act="lrate" data-r="1">Presque<small>touche 2</small></button><button class="r2" data-act="lrate" data-r="2">Je savais<small>touche 3</small></button></div>' +
+      '<p class="muted small" id="lhint" style="margin-top:12px"' + (LC.on ? ' hidden' : '') + '>Réponds dans ta tête avant de retourner. Au clavier : barre d\'espace.</p>' +
+      '<p class="small" style="margin-top:12px"><a href="#fiche-' + w.s + '">Revoir la fiche ' + w.s + '</a></p>';
+  }
+  view.innerHTML = '<div class="narrow lexcards">' + head + body + '</div>';
+  A.flip = function () {
+    LC.on = !LC.on; var f = $('.flip'); if (!f) return;
+    f.classList.toggle('on', LC.on); $('#lrate').hidden = !LC.on; $('#lhint').hidden = LC.on;
+  };
+  A.lcat = function (b2) { LX.c = +b2.dataset.c; lexDeal(); };
+  A.ldir = function (b2) { LX.dir = +b2.dataset.d; LC.on = false; drawLexCards(); };
+  A.ldeal = lexDeal;
+  A.lrate = function (btn) {
+    var w2 = LC.list[LC.i], x = lbox(w2), r = +btn.dataset.r;
+    if (r === 0) { S.lex[w2.id] = 0; if (LC.list.length < 36) LC.list.push(w2); }
+    else if (r === 1) S.lex[w2.id] = 1;
+    else S.lex[w2.id] = Math.min(3, Math.max(x, 1) + 1);
+    save(); LC.i++; LC.on = false; drawLexCards();
   };
 }
 
@@ -585,6 +681,9 @@ document.addEventListener('keydown', function (e) {
   if (cur === 'cartes' && CS && CS.i < CS.list.length) {
     if (!CS.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); A.reveal && A.reveal(); }
     else if (CS.shown && (e.key === '1' || e.key === '2' || e.key === '3')) { A.rate && A.rate({ dataset: { r: String(+e.key - 1) } }); }
+  } else if (cur === 'lexique' && LC && LC.i < LC.list.length) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); A.flip && A.flip(); }
+    else if (LC.on && (e.key === '1' || e.key === '2' || e.key === '3')) { A.lrate && A.lrate({ dataset: { r: String(+e.key - 1) } }); }
   } else if (cur === 'qcm' && QS) {
     var k = 'abcd'.indexOf(e.key.toLowerCase()); if (k < 0) k = '1234'.indexOf(e.key);
     if (k >= 0 && A.pick) A.pick({ dataset: { k: String(k) } });
