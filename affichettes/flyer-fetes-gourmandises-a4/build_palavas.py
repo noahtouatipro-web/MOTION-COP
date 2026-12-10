@@ -40,7 +40,8 @@ def coupon(encoche=CR):
             + slab(1365, 1975, "Parce qu'on aime Palavas…", 62, CR, True)
             + f'<rect x="800" y="2010" width="1130" height="140" rx="30" fill="{CR}"/>'
             + text(1365, 2112, CODE, 82, CF)
-            + slab(1365, 2225, "Votre code bûches, à saisir sur galzin.fr", 46, CR)
+            + slab(1365, 2203, "Code valable uniquement sur les bûches,", 40, CR)
+            + slab(1365, 2252, "jusqu'au 18 décembre, sur galzin.fr", 40, CR)
             + '</g>')
 
 
