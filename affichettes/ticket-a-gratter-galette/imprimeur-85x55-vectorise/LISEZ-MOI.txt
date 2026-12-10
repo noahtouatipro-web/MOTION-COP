@@ -1,0 +1,35 @@
+GALZIN – TICKETS À GRATTER « TICKET D'OR » – FICHIERS VECTORISÉS POUR L'IMPRIMEUR
+L'Épiphanie chez Galzin, dimanche 10 janvier 2027
+
+Tous les textes sont convertis en tracés : aucune police n'est nécessaire pour ouvrir ou imprimer ces fichiers.
+
+COMMANDE
+  2 000 tickets au total : 1 975 perdants + 25 gagnants (un exemplaire de chaque numéro, de 01 à 25).
+  Gagnants et perdants à conditionner séparément.
+
+FICHIERS (les mêmes en SVG et en PDF)
+  svg/  27 fichiers SVG, à ouvrir dans Illustrator
+  pdf/  27 fichiers PDF vectoriels + galzin-tickets-85x55-vectorise-27-pages.pdf, qui les réunit tous
+        (page 1 : verso, page 2 : recto perdant, pages 3 à 27 : rectos gagnants 01 à 25)
+
+  galzin-ticket-verso-vectorise                      dos, identique pour les 2 000 tickets
+  galzin-ticket-recto-perdant-vectorise              devant des 1 975 tickets perdants
+  galzin-ticket-recto-gagnant-01-vectorise … 25      devant de chaque ticket gagnant (un par numéro)
+  apercu-vectorise.png                               aperçu (ne pas imprimer)
+
+FORMAT (gabarit « carte à gratter hologramme rectangle »)
+  Format fini 85 x 55 mm, recto-verso quadri.
+  Chaque fichier mesure 89 x 59 mm : format fini + 2 mm de fonds perdus de chaque côté.
+  Pas de traits de coupe dans les fichiers. Aucun texte ni logo à moins de 3 mm du bord du format fini.
+
+ZONE À GRATTER
+  Hologramme rectangle 40 x 17 mm, sur le recto, non dessiné dans les fichiers.
+  Position dans le fichier 89 x 59 : à 43,5 mm du bord gauche et 25,8 mm du bord haut.
+  Le texte caché (« PERDU », ou « GAGNÉ ! » + numéro) tient dans 36 x 13 mm, centré sous l'hologramme.
+
+À SAVOIR
+  Couleurs en RVB : la conversion en CMJN se fait dans Illustrator
+  (Fichier > Mode colorimétrique du document > CMJN) ou chez l'imprimeur.
+  Le logo Galzin est une image (PNG, environ 800 ppp à la taille imprimée), pas un tracé.
+  Textes tracés avec Anton et Zilla Slab Bold, les polices des aperçus validés.
+  Les fichiers aux textes encore modifiables restent dans le dossier imprimeur-85x55.
