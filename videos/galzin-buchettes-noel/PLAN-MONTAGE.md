@@ -46,6 +46,26 @@ Chaque clip a son entrée, sa tenue et sa sortie : on peut le raccourcir en coup
 Zones : le haut (0 → 620 px) est la boule dorée, le bas (1 330 → 1 560 px) est le blanc sous l'assiette.
 Rien d'important n'est placé sous 1 560 px (zone des légendes TikTok / Reels).
 
+## Tout en un : `tous-les-elements-fond-vert.mp4`
+
+Les 13 éléments à la suite dans une seule vidéo de 56,4 s (à découper dans CapCut) :
+
+| Temps | Élément |
+|---|---|
+| 0:00,0 → 0:05,5 | 01 Titre |
+| 0:05,5 → 0:09,0 | 02 Laquelle est pour toi ? |
+| 0:09,0 → 0:14,0 | 03 Compteur 3+1 |
+| 0:14,0 → 0:19,0 | 04 Badge 3+1 OFFERT |
+| 0:19,0 → 0:24,0 | 05 Final haut |
+| 0:24,0 → 0:29,0 | 06 Final bas |
+| 0:29,0 → 0:39,0 | 07 Neige |
+| 0:39,0 → 0:42,0 | 08 Étincelles |
+| 0:42,0 → 0:43,4 | 09 Transition vague |
+| 0:43,4 → 0:47,4 | 10 Étiquette Noël chez Galzin |
+| 0:47,4 → 0:49,9 | 11 Sticker Miam ! |
+| 0:49,9 → 0:52,4 | 12 Flèche |
+| 0:52,4 → 0:56,4 | 13 End card (opaque, sans fond vert) |
+
 ## Sous-titres (`buchettes-noel.srt`)
 
 | # | Temps | Texte |
