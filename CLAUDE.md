@@ -106,6 +106,9 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
   ordinateur portable), `galzin-commande` (comment commander, 23 s).
 - **Galette des rois** : `galzin-minions-tiktok` (22 s), `galzin-minions-tv` (15 s) — Galzin × Les Minions.
 - **Divers** : `galzin-outro` (end card), `galzin-beignet-pop` (overlay Halloween).
+- **Bûchettes de Noël** : `galzin-buchettes-noel` — kit d'éléments fond vert 1080×1920 (titre, badge « 3+1 OFFERT »,
+  finals, neige, étincelles, transition, stickers), habillage complet calé sur le montage CapCut, end card et
+  sous-titres `buchettes-noel.srt`. Mode d'emploi : `PLAN-MONTAGE.md`. Rendu : `./render-all.sh`.
 - **PLV / print** (`affichettes/`) : petit-déj A5, formule matin A3, pizza de la semaine A3, menus
   boissons chaudes/fraîches, stop-trottoir, stickers (Wi-Fi, allergènes, table), flyer recrutement,
   panneaux (paiement, WC, toilettes hors service, vidéosurveillance, poubelle Balaruc), étiquettes

@@ -1,0 +1,12 @@
+{
+  "name": "galzin-buchettes-noel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-elements.mjs",
+    "dev": "npx --yes hyperframes@0.10.33 preview",
+    "check": "npx --yes hyperframes@0.10.33 check",
+    "render": "npx --yes hyperframes@0.10.33 render",
+    "publish": "npx --yes hyperframes@0.10.33 publish"
+  }
+}
