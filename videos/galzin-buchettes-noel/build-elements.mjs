@@ -115,7 +115,7 @@ writeFileSync(
   page({ title: "Galzin bûchettes — End card", dur: 4, bg: "#5C2E15", base: "../", body: `E.neige(root, tl, 0, { dur: 4, loop: 10, n: 26, seed: 77 });\nE.endCard(root, tl, 0, { dur: 4 });` }),
 );
 
-// Montage complet, calé sur la timeline CapCut de la vidéo (20,97 s)
+// Montage complet, calé sur la timeline CapCut de la vidéo (22 s ; le final tient jusqu'au bout)
 // Coupes : 0 · 0,68 · 1,62 · 2,77 · 3,90 · 4,85 · 6,03 · 7,15 · 8,57 — cuillère ≈ 12,7 — part coupée ≈ 19,6
 const montage = `
 E.titre(root, tl, 0, { dur: 5.95 });
@@ -124,8 +124,8 @@ E.burst(root, tl, 6.03, { seed: 40, cy: 900, r0: 250, r1: 365, n: 10 });
 E.burst(root, tl, 7.15, { seed: 41, cy: 900, r0: 250, r1: 365, n: 10 });
 E.etiquette(root, tl, 8.6, { dur: 3.9 });
 E.miam(root, tl, 14.6, { dur: 2.3, cx: 215, cy: 790, R: 124 });
-E.finalHaut(root, tl, 17.0, { dur: 3.97 });
+E.finalHaut(root, tl, 17.0, { dur: 5 });
 `;
-writeFileSync("index.html", page({ title: "Galzin — Bûchettes de Noël : habillage complet fond vert (21 s)", dur: 20.97, body: montage }));
+writeFileSync("index.html", page({ title: "Galzin — Bûchettes de Noël : habillage complet fond vert (22 s)", dur: 22, body: montage }));
 
 console.log("OK :", elements.length + 1, "éléments + index.html");

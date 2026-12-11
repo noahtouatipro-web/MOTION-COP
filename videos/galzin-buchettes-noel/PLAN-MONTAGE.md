@@ -1,13 +1,13 @@
 # Bûchettes de Noël Galzin — éléments fond vert + sous-titres
 
-Habillage pour la vidéo TikTok / Reels des bûchettes (montage CapCut de 20,97 s, format vertical 1080×1920).
+Habillage pour la vidéo TikTok / Reels des bûchettes (montage CapCut de 22 s, format vertical 1080×1920).
 Tous les fichiers sont dans `renders/` : MP4 1080×1920, 30 i/s, fond vert pur `#00FF00`.
 
 ## Le plus rapide : un seul calque
 
 1. Passer le projet CapCut en **9:16** et tourner les rushs de 90° (ils sont couchés dans l'aperçu).
 2. Poser `00-habillage-complet-fond-vert.mp4` sur une piste **au-dessus** de la vidéo, à `00:00`.
-   Il dure exactement 20,97 s et il est déjà calé sur les coupes.
+   Il dure 22 s et il est déjà calé sur les coupes ; si la vidéo est un peu plus courte, couper la fin du clip.
 3. Sélectionner le clip → **Vidéo › Suppression › Incrustation (chroma key)** → pipette sur le vert,
    intensité ≈ 20–30, ombre 0.
 4. **Légendes › Importer un fichier** → `buchettes-noel.srt`. Placer les sous-titres dans la zone blanche
@@ -76,7 +76,7 @@ Les 13 éléments à la suite dans une seule vidéo de 56,4 s (à découper dans
 | 4 | 8,57 → 12,5 s | Aussi belles que gourmandes |
 | 5 | 12,7 → 15,0 s | Et à l'intérieur… |
 | 6 | 15,0 → 17,0 s | …c'est encore meilleur ! |
-| 7 | 17,0 → 20,96 s | 3+1 OFFERT sur les bûchettes de Noël Galzin |
+| 7 | 17,0 → 22,0 s | 3+1 OFFERT sur les bûchettes de Noël Galzin |
 
 ## Charte
 

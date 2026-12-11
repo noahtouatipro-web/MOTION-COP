@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "7a6dd65b-1142-4606-9ef0-3a63932572d1",
-  "currentRevision": "44033a3e-73f8-4d4c-aab9-4d40b31482f8",
+  "currentRevision": "7b12cd0c-d596-4f59-ac27-a51c347520a6",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -37,8 +37,8 @@
       "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
     },
     "build-elements.mjs": {
-      "hash": "9f3f423e9884ab7390d4aa79424b06b99cfba2b42384af678f3606e8bebf44b2",
-      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/9f/9f3f423e9884ab7390d4aa79424b06b99cfba2b42384af678f3606e8bebf44b2"
+      "hash": "ab780faafba87b9ed828cda2ecff5d73d0ed507500420af69323aebe8d6c8c91",
+      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/ab/ab780faafba87b9ed828cda2ecff5d73d0ed507500420af69323aebe8d6c8c91"
     },
     "elements/01-titre-buchettes-de-noel.html": {
       "hash": "6c608ecf2a74286205edd8944934b367e8d22bfd1014462ca6f618223f15f500",
@@ -97,8 +97,8 @@
       "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/e5/e5da816b77f863aa4798d974bc68d65805329ca4d39ebcf353967c5b47e677a6"
     },
     "index.html": {
-      "hash": "99e3a2b5488c34ea72d406db9f67d7a4b1931fba103a1f06538c8defd87ea4bc",
-      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/99/99e3a2b5488c34ea72d406db9f67d7a4b1931fba103a1f06538c8defd87ea4bc"
+      "hash": "1b15afaef0a39dc931f4f5fb9637ab09e8b7ac6173e9b8f2ffb67db33e146cd3",
+      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/1b/1b15afaef0a39dc931f4f5fb9637ab09e8b7ac6173e9b8f2ffb67db33e146cd3"
     },
     "meta.json": {
       "hash": "6d903b5a02fa7eea64d84856543c294ecdcdf10ce0d5b3491a99e1748201d093",
@@ -113,12 +113,12 @@
       "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/cc/cca5663fa2b623da916d5717c75af6fa089b3f7171bd189943112d977497cc80"
     },
     "buchettes-noel.srt": {
-      "hash": "923f902a079c8062b2651b3099ecc2f22f6bf3c9aa7843ebaa2587a94f044e3d",
-      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/92/923f902a079c8062b2651b3099ecc2f22f6bf3c9aa7843ebaa2587a94f044e3d"
+      "hash": "bbb7e551b56127b42d9b320ea58bfeca69e0ed9b9656cb65d4e7a55c8f8e6042",
+      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/bb/bbb7e551b56127b42d9b320ea58bfeca69e0ed9b9656cb65d4e7a55c8f8e6042"
     },
     "PLAN-MONTAGE.md": {
-      "hash": "d8731823891e249f4b2f19e3636aed87112f5089660e8eeb99dabe05a8a0c428",
-      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/d8/d8731823891e249f4b2f19e3636aed87112f5089660e8eeb99dabe05a8a0c428"
+      "hash": "fd71f0aad0d572724493201fe5c014edb4a609c727c1fa3cb8f99eeaad601846",
+      "content": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/fd/fd71f0aad0d572724493201fe5c014edb4a609c727c1fa3cb8f99eeaad601846"
     }
   },
   "revisions": {
@@ -375,6 +375,33 @@
         "index.html": {
           "before": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/b8/b87ab03f622faa53df93381e23f006763ce2d97db4912817f416e5c5b8b68a21",
           "after": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/99/99e3a2b5488c34ea72d406db9f67d7a4b1931fba103a1f06538c8defd87ea4bc"
+        }
+      }
+    },
+    "7b12cd0c-d596-4f59-ac27-a51c347520a6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796984471325,
+      "endedAt": 1796984471336,
+      "files": {
+        "buchettes-noel.srt": {
+          "before": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/92/923f902a079c8062b2651b3099ecc2f22f6bf3c9aa7843ebaa2587a94f044e3d",
+          "after": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/bb/bbb7e551b56127b42d9b320ea58bfeca69e0ed9b9656cb65d4e7a55c8f8e6042"
+        },
+        "build-elements.mjs": {
+          "before": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/9f/9f3f423e9884ab7390d4aa79424b06b99cfba2b42384af678f3606e8bebf44b2",
+          "after": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/ab/ab780faafba87b9ed828cda2ecff5d73d0ed507500420af69323aebe8d6c8c91"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/99/99e3a2b5488c34ea72d406db9f67d7a4b1931fba103a1f06538c8defd87ea4bc",
+          "after": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/1b/1b15afaef0a39dc931f4f5fb9637ab09e8b7ac6173e9b8f2ffb67db33e146cd3"
+        },
+        "PLAN-MONTAGE.md": {
+          "before": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/d8/d8731823891e249f4b2f19e3636aed87112f5089660e8eeb99dabe05a8a0c428",
+          "after": "/root/.cache/hyperframes/history/7a6dd65b-1142-4606-9ef0-3a63932572d1/blobs/fd/fd71f0aad0d572724493201fe5c014edb4a609c727c1fa3cb8f99eeaad601846"
         }
       }
     }
@@ -692,15 +719,15 @@
   },
   "renders": {
     "latest": {
-      "id": "e2e9705e-b1ca-4842-993a-f39ef0f8b2db",
-      "completedAt": 1796984087698,
+      "id": "764f6981-dd58-4c34-86aa-2fea44cbd26a",
+      "completedAt": 1796984554699,
       "output": "/home/user/MOTION-COP/videos/galzin-buchettes-noel/renders/00-habillage-complet-fond-vert.mp4",
       "status": "completed",
-      "revision": "44033a3e-73f8-4d4c-aab9-4d40b31482f8"
+      "revision": "7b12cd0c-d596-4f59-ac27-a51c347520a6"
     },
     "retainedRevisions": [
-      "44033a3e-73f8-4d4c-aab9-4d40b31482f8",
-      "f6bb9b3d-ab6b-4361-867e-4125d1c8745f"
+      "7b12cd0c-d596-4f59-ac27-a51c347520a6",
+      "44033a3e-73f8-4d4c-aab9-4d40b31482f8"
     ]
   },
   "pendingArtifactCleanup": []
