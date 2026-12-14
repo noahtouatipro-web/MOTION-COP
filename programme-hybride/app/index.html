@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hybrid Training Program — Athlete Performance System</title>
+<meta name="description" content="Programme d'entraînement hybride sur 7 jours : VMA, force, zone 2, seuil, Hyrox.">
+<meta name="theme-color" content="#020503">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APS Hybrid">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Oxanium";font-weight:600;font-display:swap;src:url(assets/fonts/oxanium-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Oxanium";font-weight:700;font-display:swap;src:url(assets/fonts/oxanium-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Oxanium";font-weight:800;font-display:swap;src:url(assets/fonts/oxanium-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+:root{
+  --neon:#39ff14;--neon-soft:#8dff74;--green:#1fae3a;--bg:#020503;--panel:#06100a;
+  --line:rgba(57,255,20,.26);--line-soft:rgba(57,255,20,.13);--txt:#dcffe2;--muted:#8ab894;
+  --display:"Oxanium",system-ui,sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --tabs:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding:150px 0 100px}
+body{
+  font-family:var(--body);font-size:16px;line-height:1.4;color:var(--txt);min-height:100dvh;
+  background:
+    linear-gradient(rgba(57,255,20,.05) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,rgba(57,255,20,.05) 1px,transparent 1px) 0 0/28px 28px,
+    radial-gradient(ellipse 520px 340px at 92% -4%,rgba(57,255,20,.17),transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+ul{list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.glow{text-shadow:0 0 6px rgba(57,255,20,.85),0 0 22px rgba(57,255,20,.45)}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em}
+
+/* ----- header ----- */
+.top{position:sticky;top:0;z-index:5;background:rgba(2,5,3,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{padding-top:12px;padding-bottom:12px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.brand b{color:var(--neon)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon),0 0 18px rgba(57,255,20,.6);margin-right:8px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.weeks button{border:1px solid var(--line);padding:8px 4px 7px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--txt);background:rgba(6,16,10,.8);line-height:1.1}
+.weeks button span{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+.weeks button[aria-pressed=true]{background:var(--neon);border-color:var(--neon);color:#021004;box-shadow:0 0 12px rgba(57,255,20,.6)}
+.weeks button[aria-pressed=true] span{color:#0a3a12;font-weight:700}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.prog .bar{flex:1;height:5px;background:rgba(57,255,20,.13);transform:skewX(-18deg)}
+.prog .bar i{display:block;height:100%;background:var(--neon);box-shadow:0 0 8px rgba(57,255,20,.9);transition:width .25s}
+.prog b{color:var(--neon)}
+
+main.wrap{padding:16px 16px calc(var(--tabs) + 28px + env(safe-area-inset-bottom))}
+
+/* ----- day strip ----- */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.strip button{position:relative;border:1px solid var(--line-soft);background:rgba(6,16,10,.8);padding:8px 0 7px;min-height:56px}
+.strip .n{display:block;font-family:var(--display);font-weight:800;font-size:19px;line-height:1;color:var(--neon)}
+.strip .d{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);margin-top:5px}
+.strip button[aria-pressed=true]{background:var(--neon);border-color:var(--neon);box-shadow:0 0 14px rgba(57,255,20,.55)}
+.strip button[aria-pressed=true] .n{color:#021004}
+.strip button[aria-pressed=true] .d{color:#0a3a12;font-weight:700}
+.strip .today{border-color:var(--neon)}
+.strip .ok::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon)}
+.strip button[aria-pressed=true].ok::after{background:#021004;box-shadow:none}
+
+/* ----- day card ----- */
+.card{position:relative;margin-top:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(57,255,20,.08),rgba(6,16,10,.9) 38%);padding:18px 16px 16px}
+.card::before,.card::after{content:"";position:absolute;width:22px;height:22px;pointer-events:none}
+.card::before{left:-1px;top:-1px;border-left:3px solid var(--neon);border-top:3px solid var(--neon)}
+.card::after{right:-1px;bottom:-1px;border-right:3px solid var(--neon);border-bottom:3px solid var(--neon)}
+.dhead{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.dnum{font-family:var(--display);font-weight:800;font-size:64px;line-height:.82;color:transparent;-webkit-text-stroke:1.3px var(--neon);letter-spacing:-.02em}
+.dday{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--neon);font-weight:700;text-transform:uppercase}
+.dday span{color:var(--muted);font-weight:400}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(22px,6.4vw,30px);line-height:1.02;letter-spacing:.03em;color:#f4fff5;text-transform:uppercase;margin:6px 0 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.12em;padding:4px 8px 3px;border:1px solid var(--neon);color:var(--neon);text-transform:uppercase;white-space:nowrap}
+.chip.fill{background:var(--neon);color:#021004}
+.chip.dim{border-color:var(--green);color:var(--neon-soft)}
+.meta{display:flex;gap:18px;align-items:center;margin-top:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.meta div{display:flex;align-items:center;gap:8px}
+.meta b{font-family:var(--display);font-size:16px;letter-spacing:.04em;color:var(--neon)}
+.load{display:inline-flex;gap:3px}
+.load i{width:13px;height:8px;background:rgba(57,255,20,.14);transform:skewX(-18deg)}
+.load i.on{background:var(--neon);box-shadow:0 0 6px rgba(57,255,20,.9)}
+.goal{margin-top:14px;font-size:16px}
+.goal b{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#021004;background:var(--neon);padding:2px 7px 1px;margin-right:8px;vertical-align:2px}
+.wknote{margin-top:12px;padding:9px 12px;border-left:3px solid var(--neon);background:rgba(57,255,20,.08);font-size:14.5px;color:var(--txt)}
+.wknote b{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--neon);text-transform:uppercase;margin-right:8px}
+
+.blocks{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.block{border:1px solid var(--line-soft);background:rgba(2,5,3,.66);padding:12px 13px 10px}
+.block h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.13em;color:var(--neon);text-transform:uppercase;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.block h2 em{font-family:var(--mono);font-style:normal;font-weight:400;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.block li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(57,255,20,.14);font-weight:500;font-size:15.5px}
+.block li:last-child{border-bottom:0}
+.block li em{font-family:var(--mono);font-style:normal;font-size:12px;color:var(--neon-soft);white-space:nowrap}
+.block li.plain{justify-content:flex-start}
+.block li.plain::before{content:"";flex:none;width:6px;height:6px;background:var(--neon);transform:translateY(-2px) rotate(45deg)}
+.block p{font-size:14px;color:var(--muted);padding-top:8px}
+.block p.t{color:var(--txt);font-size:15px;padding-top:4px}
+.note{margin-top:14px;font-size:14.5px;color:var(--muted)}
+.note b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--neon);text-transform:uppercase;margin-bottom:3px}
+
+/* format tile */
+.fmt{margin-top:14px;border:1px solid var(--line);background:rgba(2,5,3,.66);padding:14px 14px 12px}
+.fmt .wk{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.fmt .big{font-family:var(--display);font-weight:800;font-size:clamp(40px,13vw,58px);line-height:1;color:var(--neon);margin:10px 0 14px;white-space:nowrap}
+.fmt .big span{font-size:.5em;font-weight:700;color:var(--neon-soft);margin:0 .12em}
+.fmt .big small{font-size:.45em;font-weight:700;color:var(--neon-soft);margin-left:.1em}
+.reps{display:flex;align-items:flex-end;gap:4px;height:56px;margin-bottom:12px}
+.reps i{flex:1;background:linear-gradient(180deg,var(--neon),rgba(57,255,20,.28));border-top:2px solid #c9ffbe}
+.fmt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15.5px;border-top:1px solid var(--line);padding-top:10px}
+.fmt dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;padding-top:4px}
+.fmt dd{font-weight:600;text-align:right}
+.rot{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.rot div{border:1px solid var(--line-soft);padding:7px 4px 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.rot div span{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.14em;margin-bottom:3px}
+.rot .on{border-color:var(--neon);color:var(--neon);background:rgba(57,255,20,.1)}
+
+/* zone 2 */
+.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+@media(min-width:560px){.tl{grid-template-columns:repeat(4,1fr)}}
+.seg{padding:12px 12px 10px;background:linear-gradient(180deg,rgba(57,255,20,.2),rgba(57,255,20,.05));border:1px solid var(--line);border-top:3px solid var(--neon)}
+.seg .mn{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:var(--neon)}
+.seg .mn small{font-size:14px;margin-left:3px;color:var(--neon-soft)}
+.seg .nm{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;color:#f1fff3;margin-top:6px;text-transform:uppercase}
+.seg .tc{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:3px}
+.hr{display:flex;gap:3px;margin:8px 0 4px}
+.hr i{flex:1;height:24px;background:rgba(57,255,20,.1);font-family:var(--mono);font-style:normal;font-size:10px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.hr i.on{background:var(--neon);color:#021004;font-weight:700;box-shadow:0 0 10px rgba(57,255,20,.8)}
+
+/* hyrox */
+.run{margin-top:14px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.1em;color:#021004;background:var(--neon);padding:9px 12px 7px;box-shadow:0 0 12px rgba(57,255,20,.6);text-transform:uppercase}
+.stations{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+@media(min-width:560px){.stations{grid-template-columns:repeat(4,1fr)}}
+.st{border:1px solid var(--line);background:rgba(2,5,3,.66);padding:10px 10px 9px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.st .i{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--neon)}
+.st .nm{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.05em;color:#f1fff3;text-transform:uppercase;line-height:1.1}
+.st .ds{font-family:var(--mono);font-size:11px;color:var(--neon-soft);margin-top:3px}
+.st.off{opacity:.38}
+
+/* validate */
+.done{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;min-height:54px;border:1px solid var(--neon);font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--neon);background:rgba(57,255,20,.06)}
+.done svg{width:20px;height:20px;display:none}
+.done[aria-pressed=true]{background:var(--neon);color:#021004;box-shadow:0 0 16px rgba(57,255,20,.7)}
+.done[aria-pressed=true] svg{display:block}
+
+/* week view */
+.sec{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--neon);margin:4px 0 12px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.wrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;width:100%;text-align:left;border:1px solid var(--line-soft);border-left:3px solid var(--neon);background:linear-gradient(90deg,rgba(57,255,20,.09),rgba(6,16,10,.75) 45%);padding:11px 12px 10px 10px;margin-bottom:6px}
+.wrow .n{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:var(--neon);min-width:38px}
+.wrow .t{font-family:var(--display);font-weight:700;font-size:16.5px;letter-spacing:.04em;color:#f1fff3;line-height:1.1;text-transform:uppercase}
+.wrow .s{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.wrow .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.wrow .state{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.wrow.ok{border-left-color:#fff}
+.wrow.ok .state{color:var(--neon);font-weight:700}
+.wrow.today{border-color:var(--neon)}
+.logic{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.logic div{font-size:14.5px;color:var(--muted);padding-left:12px;border-left:1px solid var(--neon)}
+.logic b{display:block;font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.1em;color:var(--neon);text-transform:uppercase;margin-bottom:2px}
+.ghost{display:block;width:100%;margin-top:16px;min-height:46px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;text-decoration:none;line-height:44px}
+
+/* cycle */
+.cyc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.wk{border:1px solid var(--line-soft);background:rgba(6,16,10,.85);padding:14px 14px 8px;width:100%;text-align:left}
+.wk.on{border-color:var(--neon);box-shadow:0 0 14px rgba(57,255,20,.25)}
+.wk h2{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.1em;color:#f4fff5;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wk h2 em{font-family:var(--mono);font-style:normal;font-weight:700;font-size:10px;letter-spacing:.18em;color:var(--neon)}
+.wk li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed rgba(57,255,20,.14);font-size:15px;font-weight:500}
+.wk li:last-child{border-bottom:0}
+.wk li span{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--neon);text-transform:uppercase;white-space:nowrap;padding-top:2px}
+.wk li b{font-weight:500;text-align:right}
+.rules{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.rule{border:1px solid var(--line-soft);border-top:3px solid var(--neon);background:rgba(6,16,10,.85);padding:12px 13px}
+.rule .i{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.rule b{display:block;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.08em;color:var(--neon);text-transform:uppercase;margin:4px 0}
+.rule p{font-size:14.5px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(2,5,3,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:var(--tabs)}
+.tabs button{position:relative;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tabs button[aria-current=page]{color:var(--neon);text-shadow:0 0 10px rgba(57,255,20,.7)}
+.tabs button[aria-current=page]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><span><i class="dot"></i><b>APS</b> // Hybrid Training</span><span id="wlabel"></span></div>
+  <div class="weeks" id="weeks" role="group" aria-label="Semaine du cycle"></div>
+  <div class="prog"><span>Semaine</span><div class="bar"><i id="pbar"></i></div><b id="pcount"></b></div>
+</div></header>
+
+<main class="wrap" id="view"></main>
+
+<nav class="tabs" aria-label="Navigation"><div class="wrap">
+  <button data-tab="day">Séance</button>
+  <button data-tab="week">Semaine</button>
+  <button data-tab="cycle">Cycle</button>
+</div></nav>
+
+<script>
+(function(){
+"use strict";
+var WEEKS=[{s:"S1",k:"Base"},{s:"S2",k:"Build"},{s:"S3",k:"Peak"},{s:"S4",k:"Deload"}];
+var VMA=[{n:10,d:"400",h:42,al:"100–105 % VMA",r:"1 min 15 trot"},{n:10,d:"600",h:62,al:"95–100 % VMA",r:"1 min 30 trot"},{n:8,d:"1 000",h:100,al:"90–95 % VMA",r:"2 min trot"},{n:6,d:"400",h:42,al:"100 % VMA",r:"1 min 15 trot"}];
+var SEUIL=[{n:4,d:"2 000",u:"M"},{n:4,d:"8",u:"MIN"},{n:5,d:"2 000",u:"M"},{n:3,d:"2 000",u:"M"}];
+var FORCE=["5 × 3 à 85 %","5 × 3 à 87,5 %","5 × 2 à 90 %","3 × 3 à 80 %"];
+var HYROX=[{t:"Demi-simulation",p:"4 × (1 km + 1 station), stations 1 à 4. Allure course cible.",on:[1,2,3,4]},{t:"Demi-simulation",p:"4 × (1 km + 1 station), stations 5 à 8. Allure course cible.",on:[5,6,7,8]},{t:"Simulation complète",p:"Enchaînement complet des 8 stations, en conditions de course.",on:[1,2,3,4,5,6,7,8]},{t:"Décharge",p:"4 stations au choix, 1 km avant chacune, en allure facile.",on:[1,2,3,4,5,6,7,8]}];
+var STATIONS=[["SkiErg","1 000 m"],["Sled Push","50 m"],["Sled Pull","50 m"],["Burpee Broad Jumps","80 m"],["Rowing","1 000 m"],["Farmer Carry","200 m"],["Sandbag Lunges","100 m"],["Wall Balls","100 reps"]];
+var VOL=["","Semaine 2 : une série de plus sur les mouvements de base.","Semaine 3 : une série de plus sur les mouvements de base.","Décharge : 2 séries par exercice, mêmes charges."];
+
+var DAYS=[
+ {n:"01",en:"Monday",fr:"Lundi",sh:"LUN",title:"Upper Body",tags:["Hypertrophy","Upper strength"],type:"Strength",cls:"dim",load:3,dur:function(){return "~75 min"},
+  goal:"Développer le volume musculaire, la force et l’équilibre du haut du corps.",body:upper},
+ {n:"02",en:"Tuesday",fr:"Mardi",sh:"MAR",title:"Speed Development",tags:["VMA","Track session"],type:"Run",cls:"fill",load:5,dur:function(){return "~70 min"},
+  goal:"Développer la vitesse maximale aérobie et la capacité à maintenir des allures élevées.",body:vma},
+ {n:"03",en:"Wednesday",fr:"Mercredi",sh:"MER",title:"ATHX Strength",tags:["Maximum strength","Metcon"],type:"Strength",cls:"dim",load:5,dur:function(){return "~90 min"},
+  goal:"Développer la force maximale, la puissance et la masse musculaire.",body:athx},
+ {n:"04",en:"Thursday",fr:"Jeudi",sh:"JEU",title:"Aerobic Engine",tags:["Zone 2","Endurance fondamentale"],type:"Engine",cls:"",load:2,dur:function(w){return w===3?"60 min":"80 min"},
+  goal:"Développer le moteur aérobie et améliorer l’efficacité cardiovasculaire.",body:zone2},
+ {n:"05",en:"Friday",fr:"Vendredi",sh:"VEN",title:"Threshold Training",tags:["Running","Seuil"],type:"Run",cls:"fill",load:4,dur:function(){return "~70 min"},
+  goal:"Améliorer la capacité à maintenir une allure élevée dans la durée.",body:seuil},
+ {n:"06",en:"Saturday",fr:"Samedi",sh:"SAM",title:"Hyrox Compromised",tags:["Race specific","Performance"],type:"Run + Stations",cls:"fill",load:5,dur:function(){return "~80 min"},
+  goal:"Développer la capacité à enchaîner la course et les ateliers sous fatigue.",body:hyrox},
+ {n:"07",en:"Sunday",fr:"Dimanche",sh:"DIM",title:"Lower Body",tags:["Leg strength","Hypertrophy"],type:"Strength",cls:"dim",load:4,dur:function(){return "~70 min"},
+  goal:"Développer la force et la masse musculaire du bas du corps.",body:lower}
+];
+
+/* ---------- state ---------- */
+var KEY="aps-hybrid-v1";
+var st={week:0,day:(new Date().getDay()+6)%7,tab:"day",done:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"{}");if(sv.week>=0&&sv.week<4)st.week=sv.week;if(sv.done)st.done=sv.done;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({week:st.week,done:st.done}))}catch(e){}}
+var TODAY=st.day;
+function isDone(w,d){return !!st.done[w+"-"+d]}
+
+/* ---------- helpers ---------- */
+function sets(v,main,w){
+  var m=/^(\d+)( × .*)$/.exec(v); if(!m) return v;
+  var n=+m[1]; if(w===3) n=2; else if(main&&(w===1||w===2)) n+=1;
+  return n+m[2];
+}
+function list(items,w){return "<ul>"+items.map(function(i){return "<li>"+i[0]+"<em>"+sets(i[1],i[2],w)+"</em></li>"}).join("")+"</ul>"}
+function plain(items){return "<ul>"+items.map(function(i){return '<li class="plain">'+i+"</li>"}).join("")+"</ul>"}
+function block(h,sub,inner,p){return '<div class="block"><h2>'+h+(sub?"<em>"+sub+"</em>":"")+"</h2>"+inner+(p?"<p>"+p+"</p>":"")+"</div>"}
+function note(t){return '<p class="note"><b>Repères</b>'+t+"</p>"}
+function wknote(t){return t?'<p class="wknote"><b>'+WEEKS[st.week].s+"</b>"+t+"</p>":""}
+function loadBars(n){var h="";for(var i=0;i<5;i++)h+='<i'+(i<n?' class="on"':"")+"></i>";return '<span class="load" aria-label="Charge '+n+' sur 5">'+h+"</span>"}
+function reps(n,h){var s="";for(var i=0;i<n;i++)s+='<i style="height:'+h+'%"></i>';return '<div class="reps" aria-hidden="true">'+s+"</div>"}
+function rot(labels,w){return '<div class="rot">'+labels.map(function(l,i){return '<div'+(i===w?' class="on"':"")+"><span>"+WEEKS[i].s+"</span>"+l+"</div>"}).join("")+"</div>"}
+function fmt(w,n,d,u,h,al,r){
+  return '<div class="fmt"><div class="wk">Format du jour · semaine '+(w+1)+" · "+WEEKS[w].k+'</div><div class="big glow">'+n+"<span>×</span>"+d+"<small>"+u+"</small></div>"+reps(n,h)+
+    "<dl><dt>Allure</dt><dd>"+al+"</dd><dt>Récup</dt><dd>"+r+"</dd></dl></div>";
+}
+
+/* ---------- day bodies ---------- */
+function upper(w){
+  return wknote(VOL[w])+'<div class="blocks">'+
+    block("Pectoraux","",list([["Développé couché","4 × 6–8",1],["Développé incliné","3 × 8–10"],["Pec Fly","3 × 12–15"]],w))+
+    block("Épaules","",list([["Strict Press","4 × 6–8",1],["Développé haltères assis","3 × 8–10"],["Élévations latérales","4 × 12–15"]],w))+
+    block("Dos","",list([["Tractions","4 × 6–10",1],["Rowing","4 × 8–10",1],["Tirage vertical","3 × 10–12"]],w))+
+    block("Bras","",list([["Curl biceps","3 × 10–12"],["Extension triceps","3 × 10–12"]],w),"En superset pour gagner du temps.")+
+    "</div>"+note("Repos 2 min sur les mouvements de base, 60 à 75 s sur l’isolation. Garder 1 à 2 répétitions en réserve : les jambes restent au repos avant la piste du lendemain.");
+}
+function vma(w){
+  var f=VMA[w];
+  return fmt(w,f.n,f.d,"M",f.h,f.al,f.r)+rot(VMA.map(function(x){return x.n+" × "+x.d}),w)+
+    note("Échauffement 20 min : footing, gammes, 3 accélérations. Récupération adaptée à l’intensité de l’effort. La dernière répétition doit être aussi rapide que la première. Retour au calme 10 min.");
+}
+function athx(w){
+  var lifts=w%2===0?["Back Squat lourd","Strict Press lourd"]:["Deadlift lourd","Bench Press lourd"];
+  return '<div class="blocks">'+
+    block("Bloc A — Force",FORCE[w]+" du max","<ul>"+lifts.map(function(l){return "<li>"+l+"<em>"+FORCE[w].split(" à ")[0]+"</em></li>"}).join("")+"</ul>",
+      (w%2===0?"Semaine prochaine : Deadlift + Bench Press.":"Semaine prochaine : Back Squat + Strict Press.")+" Repos 3 min.")+
+    block("Bloc B — Metcon","12–20 min",plain(["Mouvements fonctionnels","Charges lourdes","Travail explosif","Effort métabolique intense"]),"WOD type CrossFit : AMRAP, EMOM ou For Time.")+
+    block("Bloc C — Accessoires","3 × 8–12",plain(["Tractions lestées","Rowing","Renforcement du dos","Complément épaules"]),"Exécution propre, sans aller à l’échec.")+
+    "</div>"+note("Montée en charge progressive avant le bloc A. Deux barres lourdes bien exécutées valent mieux que quatre barres bâclées : la qualité prime sur le volume.");
+}
+function zone2(w){
+  var m=w===3?15:20,names=["SkiErg","RowErg","BikeErg","Running"];
+  function tc(x){return (x<10?"0":"")+x+":00"}
+  return wknote(w===3?"Décharge : 60 minutes au lieu de 80, soit 4 × 15 min.":"")+'<div class="tl">'+names.map(function(nm,i){
+    return '<div class="seg"><div class="mn glow">'+m+'<small>MIN</small></div><div class="nm">'+nm+'</div><div class="tc">'+tc(i*m)+" — "+tc((i+1)*m)+"</div></div>"}).join("")+"</div>"+
+    '<div class="blocks">'+
+    block("Zone cible","",'<div class="hr"><i>Z1</i><i class="on">Z2</i><i>Z3</i><i>Z4</i><i>Z5</i></div><p class="t">Environ 60 à 70 % de la FC max, conversation possible.</p>')+
+    block("Continuous work","",'<p class="t">'+(m*4)+" minutes sans pause. Transitions de moins d’une minute entre les ergomètres.</p>")+
+    block("Priorité","",'<p class="t">Intensité constante. La maîtrise de la fréquence cardiaque passe avant l’allure.</p>')+"</div>";
+}
+function seuil(w){
+  var f=SEUIL[w];
+  return fmt(w,f.n,f.d,f.u,100,"Seuil · 85–90 % VMA","2 min active")+rot(SEUIL.map(function(x){return x.n+" × "+x.d+(x.u==="MIN"?" min":"")}),w)+
+    note("Récupération active entre les répétitions. Intensité contrôlée au seuil : effort « confortablement difficile », 7 à 8 sur 10. Si l’allure s’effondre, la séance s’arrête.");
+}
+function hyrox(w){
+  var h=HYROX[w];
+  return '<p class="wknote"><b>'+WEEKS[w].s+" · "+h.t+"</b>"+h.p+'</p><div class="run">Running — 1 km avant chaque station</div><div class="stations">'+
+    STATIONS.map(function(s,i){return '<div class="st'+(h.on.indexOf(i+1)<0?" off":"")+'"><div class="i">'+(i+1)+'</div><div><div class="nm">'+s[0]+'</div><div class="ds">'+s[1]+"</div></div></div>"}).join("")+"</div>"+
+    note("Travail des transitions, de la gestion de l’effort et de la résistance musculaire. Le premier kilomètre se court en retenue : la course se gagne sur les quatre derniers.");
+}
+function lower(w){
+  return wknote(VOL[w])+'<div class="blocks">'+
+    block("Quadriceps","",list([["Back Squat","4 × 6–8",1],["Presse à cuisses","3 × 10–12"],["Leg Extension","3 × 12–15"]],w),"Squat en charge modérée et tempo contrôlé : le lourd est déjà fait le mercredi.")+
+    block("Ischio-jambiers","",list([["Romanian Deadlift","4 × 8–10",1],["Leg Curl","3 × 10–12"]],w),"Descente lente sur 3 secondes, étirement complet des ischios.")+
+    block("Renforcement","",list([["Fentes marchées","3 × 20 pas"],["Mollets","4 × 12–15"]],w),"Fentes à grands pas, buste droit. Mollets en amplitude complète.")+
+    "</div>"+note("Volume à adapter selon la fatigue musculaire accumulée pendant la semaine : au lendemain du Hyrox, retirer une série par exercice si les jambes sont marquées. Le lundi (upper body) leur laisse 48 h avant la piste.");
+}
+
+/* ---------- views ---------- */
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+function viewDay(){
+  var w=st.week,d=DAYS[st.day],ok=isDone(w,st.day);
+  return '<div class="strip" role="group" aria-label="Jour">'+DAYS.map(function(x,i){
+      return '<button data-day="'+i+'" aria-pressed="'+(i===st.day)+'" aria-label="'+x.fr+", "+x.title+(isDone(w,i)?", validée":"")+'" class="'+(i===TODAY?"today ":"")+(isDone(w,i)?"ok":"")+'"><span class="n">'+x.n+'</span><span class="d">'+x.sh+"</span></button>"}).join("")+"</div>"+
+    '<article class="card"><div class="dhead"><div class="dnum" aria-hidden="true">'+d.n+'</div><div><div class="dday">'+d.en+" <span>/ "+d.fr+(st.day===TODAY?" · aujourd’hui":"")+"</span></div><h1>"+d.title+"</h1></div></div>"+
+    '<div class="tags">'+d.tags.map(function(t){return '<span class="chip">'+t+"</span>"}).join("")+"</div>"+
+    '<div class="meta"><div>Charge '+loadBars(d.load)+"</div><div>Durée <b>"+d.dur(w)+"</b></div></div>"+
+    '<p class="goal"><b>OBJECTIF</b>'+d.goal+"</p>"+d.body(w)+
+    '<button class="done" data-done aria-pressed="'+ok+'">'+CHECK+(ok?"Séance validée":"Valider la séance")+"</button></article>";
+}
+function viewWeek(){
+  var w=st.week;
+  return '<div class="sec">Semaine '+(w+1)+" · "+WEEKS[w].k+"</div>"+DAYS.map(function(d,i){
+      var ok=isDone(w,i);
+      return '<button class="wrow'+(ok?" ok":"")+(i===TODAY?" today":"")+'" data-open="'+i+'"><span class="n">'+d.n+'</span><span><span class="t" style="display:block">'+d.title+'</span><span class="s" style="display:block">'+d.fr+" · "+d.type+" · "+d.dur(w)+'</span></span><span class="r">'+loadBars(d.load)+'<span class="state">'+(ok?"Validée":i===TODAY?"Aujourd’hui":"À faire")+"</span></span></button>"}).join("")+
+    '<div class="logic"><div><b>Jambes fraîches sur la piste</b>La VMA arrive après une journée haut du corps, jamais au lendemain d’une séance jambes.</div>'+
+    "<div><b>Lourd, puis facile</b>Chaque séance de force lourde est suivie d’une journée à faible impact (zone 2 ou upper).</div>"+
+    "<div><b>Fatigue spécifique</b>Seuil vendredi puis Hyrox samedi : on apprend à courir vite sur des jambes entamées.</div></div>"+
+    '<button class="ghost" data-reset>Réinitialiser la semaine '+(w+1)+"</button>";
+}
+function viewCycle(){
+  var up=["Volume de base","+ 1 série sur les bases","+ 1 série sur les bases","2 séries par exercice"],hy=["Stations 1 à 4","Stations 5 à 8","Simulation complète","4 stations, allure facile"];
+  return '<div class="sec">Cycle de 4 semaines</div><div class="cyc">'+WEEKS.map(function(x,w){
+      var n=0;for(var i=0;i<7;i++)if(isDone(w,i))n++;
+      return '<button class="wk'+(w===st.week?" on":"")+'" data-week="'+w+'"><h2>Semaine '+(w+1)+"<em>"+x.k.toUpperCase()+" · "+n+"/7</em></h2><ul>"+
+        "<li><span>VMA</span><b>"+VMA[w].n+" × "+VMA[w].d+" m</b></li>"+
+        "<li><span>Seuil</span><b>"+SEUIL[w].n+" × "+SEUIL[w].d+(SEUIL[w].u==="MIN"?" min":" m")+"</b></li>"+
+        "<li><span>Hyrox</span><b>"+hy[w]+"</b></li>"+
+        "<li><span>Force ATHX</span><b>"+FORCE[w]+"</b></li>"+
+        "<li><span>Upper / Lower</span><b>"+up[w]+"</b></li>"+
+        "<li><span>Zone 2</span><b>"+(w===3?60:80)+" min</b></li></ul></button>"}).join("")+"</div>"+
+    '<div class="rules">'+
+    '<div class="rule"><div class="i">RULE 01</div><b>Facile = facile</b><p>La zone 2 reste en zone 2. C’est elle qui permet d’encaisser les journées dures.</p></div>'+
+    '<div class="rule"><div class="i">RULE 02</div><b>Qualité avant volume</b><p>Une allure ou une barre qui se dégrade met fin à la série, pas à la progression.</p></div>'+
+    '<div class="rule"><div class="i">RULE 03</div><b>Décharge obligatoire</b><p>Sans jour off, la semaine 4 est la soupape : elle ne se saute pas.</p></div>'+
+    '<div class="rule"><div class="i">RULE 04</div><b>Écouter les signaux</b><p>Douleur articulaire, sommeil dégradé, FC de repos en hausse : remplacer la séance par 40 min de zone 2.</p></div></div>'+
+    '<a class="ghost" href="programme.pdf" target="_blank" rel="noopener">Télécharger le programme en PDF</a>';
+}
+
+function render(keepScroll){
+  var w=st.week,n=0;for(var i=0;i<7;i++)if(isDone(w,i))n++;
+  document.getElementById("weeks").innerHTML=WEEKS.map(function(x,i){return '<button data-week="'+i+'" aria-pressed="'+(i===w)+'">'+x.s+"<span>"+x.k+"</span></button>"}).join("");
+  document.getElementById("wlabel").textContent="Semaine "+(w+1)+" / 4";
+  document.getElementById("pbar").style.width=(n/7*100)+"%";
+  document.getElementById("pcount").textContent=n+" / 7";
+  document.getElementById("view").innerHTML=st.tab==="day"?viewDay():st.tab==="week"?viewWeek():viewCycle();
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){if(b.dataset.tab===st.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(!keepScroll)window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.tab){st.tab=d.tab;render()}
+  else if(d.week!==undefined){st.week=+d.week;save();if(b.classList.contains("wk"))st.tab="week";render(!b.classList.contains("wk"))}
+  else if(d.day!==undefined){st.day=+d.day;render(true)}
+  else if(d.open!==undefined){st.day=+d.open;st.tab="day";render()}
+  else if(d.done!==undefined){var k=st.week+"-"+st.day;if(st.done[k])delete st.done[k];else st.done[k]=1;save();render(true)}
+  else if(d.reset!==undefined){for(var i=0;i<7;i++)delete st.done[st.week+"-"+i];save();render(true)}
+});
+render();
+})();
+</script>
+</body>
+</html>
