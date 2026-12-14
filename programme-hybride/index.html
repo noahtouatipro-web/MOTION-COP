@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Athlete Performance System — Hybrid Training Program</title>
+<style>
+@font-face{font-family:"Oxanium";font-weight:500;src:url(assets/fonts/oxanium-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Oxanium";font-weight:600;src:url(assets/fonts/oxanium-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Oxanium";font-weight:700;src:url(assets/fonts/oxanium-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Oxanium";font-weight:800;src:url(assets/fonts/oxanium-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;src:url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;src:url(assets/fonts/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+
+@page{size:210mm 297mm;margin:0}
+:root{
+  --neon:#39ff14;
+  --neon-soft:#8dff74;
+  --green:#1fae3a;
+  --deep:#0c3a17;
+  --bg:#020503;
+  --panel:#06100a;
+  --line:rgba(57,255,20,.26);
+  --line-soft:rgba(57,255,20,.12);
+  --txt:#dcffe2;
+  --muted:#86b391;
+  --display:"Oxanium",sans-serif;
+  --body:"Barlow",sans-serif;
+  --cond:"Barlow Condensed",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--bg)}
+body{font-family:var(--body);font-size:9.6pt;line-height:1.36;color:var(--txt);background:var(--bg)}
+ul{list-style:none}
+
+/* ---------- page ---------- */
+.page{
+  width:210mm;height:297mm;position:relative;overflow:hidden;
+  padding:10mm 12mm 9mm;display:flex;flex-direction:column;
+  break-after:page;
+  background:
+    radial-gradient(ellipse 130mm 85mm at 92% -4%,rgba(57,255,20,.16),transparent 70%),
+    radial-gradient(ellipse 110mm 80mm at -6% 104%,rgba(57,255,20,.10),transparent 70%),
+    var(--bg);
+}
+.page:last-child{break-after:auto}
+.page::before{ /* grille HUD */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(57,255,20,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(57,255,20,.055) 1px,transparent 1px);
+  background-size:7mm 7mm;background-position:-1px -1px;
+}
+.page>*{position:relative}
+.glow{text-shadow:0 0 1.6mm rgba(57,255,20,.85),0 0 6mm rgba(57,255,20,.45)}
+
+.topbar,.botbar{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.topbar{padding-bottom:3mm;border-bottom:1px solid var(--line);margin-bottom:5mm}
+.botbar{padding-top:3mm;border-top:1px solid var(--line);margin-top:5mm}
+.topbar b,.botbar b{color:var(--neon);font-weight:700}
+.topbar .dot{display:inline-block;width:1.8mm;height:1.8mm;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 2mm var(--neon),0 0 5mm rgba(57,255,20,.6);margin-right:2mm;vertical-align:-.1mm}
+
+/* ---------- cover ---------- */
+.hero{padding:6mm 0 0}
+.kicker{font-family:var(--mono);font-weight:500;font-size:9pt;letter-spacing:.42em;color:var(--neon);text-transform:uppercase}
+.kicker::before{content:"";display:inline-block;width:14mm;height:1px;background:var(--neon);margin-right:4mm;vertical-align:1mm;box-shadow:0 0 2mm var(--neon)}
+.title{font-family:var(--display);font-weight:800;font-size:30.5mm;line-height:.9;letter-spacing:-.01em;margin:6mm 0 0 -1.2mm;text-transform:uppercase}
+.title .l1{color:var(--neon)}
+.title .l2{color:transparent;-webkit-text-stroke:.38mm var(--neon)}
+.title .l3{color:#f1fff3}
+.sub{display:flex;align-items:center;gap:5mm;margin-top:7mm;font-family:var(--display);font-weight:600;font-size:12pt;letter-spacing:.22em;text-transform:uppercase;color:var(--txt)}
+.sub .badge{font-family:var(--display);font-weight:800;font-size:12pt;letter-spacing:.12em;color:#021004;background:var(--neon);padding:1.4mm 3.4mm 1.1mm;
+  box-shadow:0 0 3mm rgba(57,255,20,.8),0 0 9mm rgba(57,255,20,.4);clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - 2.6mm) 100%,0 100%)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:9mm}
+.stat{border:1px solid var(--line);background:rgba(6,16,10,.82);padding:3.2mm 3.6mm 3mm;position:relative}
+.stat::before{content:"";position:absolute;left:-1px;top:-1px;width:4mm;height:4mm;border-left:.5mm solid var(--neon);border-top:.5mm solid var(--neon)}
+.stat .v{font-family:var(--display);font-weight:800;font-size:23pt;line-height:1;color:var(--neon)}
+.stat .v small{font-size:10pt;font-weight:700;margin-left:1mm;color:var(--neon-soft)}
+.stat .k{font-family:var(--mono);font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1.6mm}
+
+.sec-label{display:flex;align-items:center;gap:3mm;font-family:var(--mono);font-size:7pt;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin:9mm 0 3mm}
+.sec-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sec-label i{font-style:normal;color:var(--muted);letter-spacing:.14em}
+
+.week{flex:1;display:flex;flex-direction:column;gap:1.7mm}
+.wrow{flex:1;display:grid;grid-template-columns:15mm 27mm 1fr 25mm 27mm;align-items:center;column-gap:3mm;
+  border:1px solid var(--line-soft);border-left:.8mm solid var(--neon);background:linear-gradient(90deg,rgba(57,255,20,.085),rgba(6,16,10,.7) 45%);padding:0 4mm 0 3mm}
+.wrow .n{font-family:var(--display);font-weight:800;font-size:19pt;line-height:1;color:var(--neon)}
+.wrow .d{font-family:var(--mono);font-size:7.2pt;letter-spacing:.14em;color:var(--txt);font-weight:700}
+.wrow .d span{display:block;color:var(--muted);font-weight:400;letter-spacing:.1em;margin-top:.4mm}
+.wrow .t{font-family:var(--display);font-weight:700;font-size:12.4pt;letter-spacing:.05em;color:#f1fff3;line-height:1.1}
+.wrow .t span{display:block;font-family:var(--mono);font-weight:400;font-size:6.5pt;letter-spacing:.14em;color:var(--muted);margin-top:.9mm}
+.chip{justify-self:start;font-family:var(--mono);font-weight:700;font-size:6.3pt;letter-spacing:.14em;padding:.9mm 2mm .8mm;border:1px solid var(--neon);color:var(--neon);text-transform:uppercase;white-space:nowrap}
+.chip.fill{background:var(--neon);color:#021004}
+.chip.dim{border-color:var(--green);color:var(--neon-soft)}
+.load{display:flex;gap:1mm;justify-self:end;align-items:center}
+.load i{width:3.6mm;height:2.2mm;background:rgba(57,255,20,.13);transform:skewX(-18deg)}
+.load i.on{background:var(--neon);box-shadow:0 0 1.6mm rgba(57,255,20,.9)}
+.logic{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm}
+.logic div{font-size:8.3pt;color:var(--muted);line-height:1.32;padding-left:3mm;border-left:1px solid var(--neon)}
+.logic b{display:block;font-family:var(--display);font-weight:700;font-size:8.6pt;letter-spacing:.1em;color:var(--neon);text-transform:uppercase;margin-bottom:.6mm}
+
+/* ---------- day cards ---------- */
+.stack{flex:1;display:flex;flex-direction:column;gap:5mm;min-height:0}
+.day{flex:1;display:flex;flex-direction:column;position:relative;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(57,255,20,.07),rgba(6,16,10,.88) 38%);padding:5.5mm 6mm 5mm}
+.day::before,.day::after{content:"";position:absolute;width:7mm;height:7mm;pointer-events:none}
+.day::before{left:-1px;top:-1px;border-left:.7mm solid var(--neon);border-top:.7mm solid var(--neon)}
+.day::after{right:-1px;bottom:-1px;border-right:.7mm solid var(--neon);border-bottom:.7mm solid var(--neon)}
+.day.grow2{flex:1.25}
+.day.fit{flex:none}
+.day.fit .block p{padding-top:3mm}
+.tail{flex:1;display:flex;flex-direction:column;gap:5mm}
+.tail .panel{flex:1;display:flex;flex-direction:column}
+.tail table{flex:1;height:100%}
+.tail .rules{margin-top:0}
+.dhead{display:grid;grid-template-columns:auto 1fr auto;column-gap:5mm;align-items:center;padding-bottom:4mm;border-bottom:1px solid var(--line)}
+.dnum{font-family:var(--display);font-weight:800;font-size:20mm;line-height:.82;color:transparent;-webkit-text-stroke:.32mm var(--neon);letter-spacing:-.02em}
+.dday{font-family:var(--mono);font-size:7.4pt;letter-spacing:.3em;color:var(--neon);font-weight:700;text-transform:uppercase}
+.dday span{color:var(--muted);font-weight:400}
+.dhead h2{font-family:var(--display);font-weight:800;font-size:21pt;line-height:1;letter-spacing:.035em;color:#f4fff5;text-transform:uppercase;margin:1.5mm 0 2mm}
+.tags{display:flex;gap:1.6mm;flex-wrap:wrap}
+.meta{text-align:right;display:flex;flex-direction:column;gap:1.7mm;align-items:flex-end}
+.meta .lbl{font-family:var(--mono);font-size:6pt;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.meta .dur{font-family:var(--display);font-weight:700;font-size:13pt;color:var(--neon);line-height:1}
+.meta .dur small{font-size:7.5pt;color:var(--neon-soft);margin-left:.6mm}
+.goal{margin:3.6mm 0 0;font-size:9.8pt;color:var(--txt);max-width:165mm}
+.goal b{font-family:var(--mono);font-size:6.8pt;letter-spacing:.24em;color:#021004;background:var(--neon);padding:.5mm 1.8mm .3mm;margin-right:2.4mm;vertical-align:.3mm;font-weight:700}
+
+.blocks{flex:1;display:grid;gap:3.5mm;margin-top:4mm;align-content:stretch}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.block{border:1px solid var(--line-soft);background:rgba(2,5,3,.62);padding:3.2mm 3.6mm 3mm;display:flex;flex-direction:column}
+.block h3{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;font-family:var(--display);font-weight:700;font-size:9.2pt;letter-spacing:.14em;color:var(--neon);text-transform:uppercase;padding-bottom:1.8mm;margin-bottom:1.6mm;border-bottom:1px solid var(--line)}
+.block h3.col{flex-direction:column;align-items:flex-start;gap:1mm}
+.block h3 em{font-family:var(--mono);font-style:normal;font-weight:400;font-size:6.2pt;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.block li{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;padding:1.15mm 0;border-bottom:1px dashed rgba(57,255,20,.13);font-weight:500;font-size:9.3pt;color:var(--txt)}
+.block li:last-child{border-bottom:0}
+.block li em{font-family:var(--mono);font-style:normal;font-size:7.2pt;color:var(--neon-soft);white-space:nowrap}
+.block li.plain{justify-content:flex-start}
+.block li.plain::before{content:"";flex:none;width:1.4mm;height:1.4mm;background:var(--neon);transform:translateY(-.3mm) rotate(45deg);margin-right:.6mm}
+.block p{font-size:8.6pt;color:var(--muted);margin-top:auto;padding-top:1.6mm}
+
+.note{margin-top:3.5mm;display:flex;gap:3mm;align-items:baseline;font-size:8.8pt;color:var(--muted)}
+.note b{flex:none;font-family:var(--mono);font-size:6.6pt;letter-spacing:.22em;color:var(--neon);font-weight:700;text-transform:uppercase}
+
+/* format tiles (VMA / seuil) */
+.fmt{border:1px solid var(--line);background:rgba(2,5,3,.62);padding:3.6mm 4mm 3.4mm;display:flex;flex-direction:column;position:relative}
+.fmt .wk{font-family:var(--mono);font-size:6.4pt;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.fmt .big{font-family:var(--display);font-weight:800;font-size:25pt;line-height:1;color:var(--neon);margin:2.6mm 0 3mm;white-space:nowrap}
+.fmt .big span{font-size:13pt;font-weight:700;color:var(--neon-soft);margin:0 1mm}
+.fmt .big small{font-size:12pt;font-weight:700;color:var(--neon-soft);margin-left:.8mm}
+.reps{flex:1;display:flex;align-items:flex-end;gap:1.1mm;min-height:9mm;padding-bottom:3mm}
+.reps i{flex:1;background:linear-gradient(180deg,var(--neon),rgba(57,255,20,.28));border-top:.5mm solid #c9ffbe}
+.fmt dl{display:grid;grid-template-columns:auto 1fr;gap:1.1mm 3mm;font-size:8.8pt;border-top:1px solid var(--line);padding-top:2.4mm}
+.fmt dt{font-family:var(--mono);font-size:6.3pt;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;padding-top:.5mm}
+.fmt dd{font-weight:600;color:var(--txt);text-align:right}
+
+/* zone 2 timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4mm;margin-top:5mm}
+.seg{position:relative;padding:4mm 4mm 3.6mm;background:linear-gradient(180deg,rgba(57,255,20,.2),rgba(57,255,20,.05));border:1px solid var(--line);border-top:.9mm solid var(--neon)}
+.seg .mn{font-family:var(--display);font-weight:800;font-size:24pt;line-height:1;color:var(--neon)}
+.seg .mn small{font-size:10pt;margin-left:.8mm;color:var(--neon-soft)}
+.seg .nm{font-family:var(--display);font-weight:700;font-size:11.5pt;letter-spacing:.1em;color:#f1fff3;margin-top:1.6mm;text-transform:uppercase}
+.seg .tc{font-family:var(--mono);font-size:6.3pt;letter-spacing:.14em;color:var(--muted);margin-top:1mm}
+.gauge{flex:1;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:3.5mm;margin-top:4mm}
+.gauge .block p{margin-top:0;padding-top:0;font-size:9.1pt;color:var(--txt)}
+.hr{display:flex;gap:.9mm;margin:1mm 0 2mm}
+.hr i{flex:1;height:5mm;background:rgba(57,255,20,.1);font-family:var(--mono);font-style:normal;font-size:6pt;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.hr i.on{background:var(--neon);color:#021004;font-weight:700;box-shadow:0 0 2.4mm rgba(57,255,20,.8)}
+
+/* hyrox */
+.run{display:flex;align-items:center;gap:3mm;margin-top:4mm;font-family:var(--display);font-weight:800;font-size:12pt;letter-spacing:.14em;color:#021004;background:var(--neon);padding:1.9mm 4mm 1.6mm;
+  box-shadow:0 0 3mm rgba(57,255,20,.6);text-transform:uppercase}
+.run span{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:6.8pt;letter-spacing:.16em}
+.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-top:2mm}
+.st{border:1px solid var(--line);background:rgba(2,5,3,.62);padding:2.6mm 3mm 2.4mm;display:grid;grid-template-columns:auto 1fr;column-gap:2.4mm;align-items:center}
+.st .i{font-family:var(--display);font-weight:800;font-size:17pt;line-height:1;color:transparent;-webkit-text-stroke:.22mm var(--neon)}
+.st .nm{font-family:var(--display);font-weight:700;font-size:8.3pt;letter-spacing:.06em;color:#f1fff3;text-transform:uppercase;line-height:1.1}
+.st .ds{font-family:var(--mono);font-size:6.8pt;color:var(--neon-soft);margin-top:.6mm}
+
+/* cycle */
+.panel{border:1px solid var(--line);background:rgba(6,16,10,.85);padding:5mm 6mm 4.6mm}
+.panel h4{font-family:var(--display);font-weight:800;font-size:13pt;letter-spacing:.12em;color:#f4fff5;text-transform:uppercase;display:flex;align-items:baseline;gap:3mm}
+.panel h4 em{font-family:var(--mono);font-style:normal;font-weight:400;font-size:6.6pt;letter-spacing:.18em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:3mm}
+th,td{text-align:left;padding:1.9mm 2.4mm;border-bottom:1px solid var(--line-soft);font-size:9pt}
+thead th{font-family:var(--mono);font-size:6.6pt;letter-spacing:.16em;color:var(--neon);text-transform:uppercase;border-bottom:1px solid var(--neon);font-weight:700}
+thead th span{display:block;color:var(--muted);font-weight:400;margin-top:.5mm}
+tbody th{font-family:var(--display);font-weight:700;font-size:8.6pt;letter-spacing:.1em;color:var(--neon);text-transform:uppercase;white-space:nowrap;width:30mm}
+tbody td{font-weight:500;color:var(--txt)}
+td.dl,th.dl{background:rgba(57,255,20,.07);color:var(--neon-soft)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:5mm}
+.rule{border-top:.7mm solid var(--neon);background:rgba(6,16,10,.85);border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:3mm 3.4mm 3.2mm}
+.rule .i{font-family:var(--mono);font-size:6.4pt;letter-spacing:.2em;color:var(--muted)}
+.rule b{display:block;font-family:var(--display);font-weight:700;font-size:9pt;letter-spacing:.08em;color:var(--neon);text-transform:uppercase;margin:1mm 0 1.2mm;line-height:1.15}
+.rule p{font-size:8.4pt;color:var(--txt);line-height:1.32}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER ============ -->
+<section class="page">
+  <div class="topbar"><span><i class="dot"></i><b>APS</b> // Athlete Performance System</span><span>Hybrid protocol <b>01</b></span></div>
+
+  <div class="hero">
+    <div class="kicker">Athlete Performance System</div>
+    <h1 class="title"><span class="l1 glow">Hybrid</span><br><span class="l2">Training</span><br><span class="l3">Program</span></h1>
+    <div class="sub"><span class="badge">07 DAYS</span>Weekly training schedule</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v glow">07</div><div class="k">Séances<br>par semaine</div></div>
+    <div class="stat"><div class="v glow">03</div><div class="k">Courses qualité<br>VMA · Seuil · Hyrox</div></div>
+    <div class="stat"><div class="v glow">03</div><div class="k">Séances force<br>ATHX · Upper · Lower</div></div>
+    <div class="stat"><div class="v glow">80<small>MIN</small></div><div class="k">Moteur aérobie<br>Zone 2</div></div>
+  </div>
+
+  <div class="sec-label">Week overview <i>charge / 5</i></div>
+  <div class="week">
+    <div class="wrow"><div class="n">01</div><div class="d">MONDAY<span>LUNDI</span></div><div class="t">UPPER BODY<span>HYPERTROPHY • UPPER STRENGTH</span></div><span class="chip dim">Strength</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+    <div class="wrow"><div class="n">02</div><div class="d">TUESDAY<span>MARDI</span></div><div class="t">SPEED DEVELOPMENT<span>VMA • TRACK SESSION</span></div><span class="chip fill">Run</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="wrow"><div class="n">03</div><div class="d">WEDNESDAY<span>MERCREDI</span></div><div class="t">ATHX STRENGTH<span>MAXIMUM STRENGTH • METCON</span></div><span class="chip dim">Strength</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="wrow"><div class="n">04</div><div class="d">THURSDAY<span>JEUDI</span></div><div class="t">AEROBIC ENGINE<span>ZONE 2 • ENDURANCE FONDAMENTALE</span></div><span class="chip">Engine</span><div class="load"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+    <div class="wrow"><div class="n">05</div><div class="d">FRIDAY<span>VENDREDI</span></div><div class="t">THRESHOLD TRAINING<span>RUNNING • SEUIL</span></div><span class="chip fill">Run</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+    <div class="wrow"><div class="n">06</div><div class="d">SATURDAY<span>SAMEDI</span></div><div class="t">HYROX COMPROMISED<span>RACE SPECIFIC • PERFORMANCE</span></div><span class="chip fill">Run + Stations</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+    <div class="wrow"><div class="n">07</div><div class="d">SUNDAY<span>DIMANCHE</span></div><div class="t">LOWER BODY<span>LEG STRENGTH • HYPERTROPHY</span></div><span class="chip dim">Strength</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+  </div>
+
+  <div class="logic">
+    <div><b>Jambes fraîches sur la piste</b>La VMA arrive après une journée haut du corps, jamais au lendemain d’une séance jambes.</div>
+    <div><b>Lourd, puis facile</b>Chaque séance de force lourde est suivie d’une journée à faible impact (zone 2 ou upper).</div>
+    <div><b>Fatigue spécifique</b>Seuil vendredi puis Hyrox samedi : on apprend à courir vite sur des jambes entamées.</div>
+  </div>
+
+  <div class="botbar"><span>Weekly training schedule — 07 days</span><span><b>01</b> / 05</span></div>
+</section>
+
+<!-- ============ PAGE 2 — 01 UPPER / 02 VMA ============ -->
+<section class="page">
+  <div class="topbar"><span><i class="dot"></i><b>APS</b> // Hybrid Training Program</span><span>Days <b>01 — 02</b></span></div>
+  <div class="stack">
+
+    <article class="day grow2">
+      <div class="dhead">
+        <div class="dnum">01</div>
+        <div><div class="dday">Monday <span>/ Lundi</span></div><h2>Upper Body</h2><div class="tags"><span class="chip">Hypertrophy</span><span class="chip">Upper strength</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="lbl">Durée</span><span class="dur">~75<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer le volume musculaire, la force et l’équilibre du haut du corps.</p>
+      <div class="blocks c2">
+        <div class="block"><h3>Pectoraux</h3><ul>
+          <li>Développé couché<em>4 × 6–8</em></li><li>Développé incliné<em>3 × 8–10</em></li><li>Pec Fly<em>3 × 12–15</em></li></ul></div>
+        <div class="block"><h3>Épaules</h3><ul>
+          <li>Strict Press<em>4 × 6–8</em></li><li>Développé haltères assis<em>3 × 8–10</em></li><li>Élévations latérales<em>4 × 12–15</em></li></ul></div>
+        <div class="block"><h3>Dos</h3><ul>
+          <li>Tractions<em>4 × 6–10</em></li><li>Rowing<em>4 × 8–10</em></li><li>Tirage vertical<em>3 × 10–12</em></li></ul></div>
+        <div class="block"><h3>Bras</h3><ul>
+          <li>Curl biceps<em>3 × 10–12</em></li><li>Extension triceps<em>3 × 10–12</em></li></ul>
+          <p>En superset pour gagner du temps.</p></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Repos 2 min sur les mouvements de base, 60 à 75 s sur l’isolation. Garder 1 à 2 répétitions en réserve : les jambes restent au repos avant la piste du lendemain.</span></div>
+    </article>
+
+    <article class="day">
+      <div class="dhead">
+        <div class="dnum">02</div>
+        <div><div class="dday">Tuesday <span>/ Mardi</span></div><h2>Speed Development</h2><div class="tags"><span class="chip">VMA</span><span class="chip">Track session</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="lbl">Durée</span><span class="dur">~70<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer la vitesse maximale aérobie et la capacité à maintenir des allures élevées.</p>
+      <div class="blocks c3">
+        <div class="fmt"><div class="wk">Format A · semaine 1</div><div class="big glow">10<span>×</span>400<small>M</small></div><div class="reps" data-n="10" data-h="42"></div>
+          <dl><dt>Allure</dt><dd>100–105 % VMA</dd><dt>Récup</dt><dd>1 min 15 trot</dd></dl></div>
+        <div class="fmt"><div class="wk">Format B · semaine 2</div><div class="big glow">10<span>×</span>600<small>M</small></div><div class="reps" data-n="10" data-h="62"></div>
+          <dl><dt>Allure</dt><dd>95–100 % VMA</dd><dt>Récup</dt><dd>1 min 30 trot</dd></dl></div>
+        <div class="fmt"><div class="wk">Format C · semaine 3</div><div class="big glow">8<span>×</span>1 000<small>M</small></div><div class="reps" data-n="8" data-h="100"></div>
+          <dl><dt>Allure</dt><dd>90–95 % VMA</dd><dt>Récup</dt><dd>2 min trot</dd></dl></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Échauffement 20 min : footing, gammes, 3 accélérations. Récupération adaptée à l’intensité de l’effort. La dernière répétition doit être aussi rapide que la première. Retour au calme 10 min.</span></div>
+    </article>
+
+  </div>
+  <div class="botbar"><span>Weekly training schedule — 07 days</span><span><b>02</b> / 05</span></div>
+</section>
+
+<!-- ============ PAGE 3 — 03 ATHX / 04 ZONE 2 ============ -->
+<section class="page">
+  <div class="topbar"><span><i class="dot"></i><b>APS</b> // Hybrid Training Program</span><span>Days <b>03 — 04</b></span></div>
+  <div class="stack">
+
+    <article class="day grow2">
+      <div class="dhead">
+        <div class="dnum">03</div>
+        <div><div class="dday">Wednesday <span>/ Mercredi</span></div><h2>ATHX Strength</h2><div class="tags"><span class="chip">Maximum strength</span><span class="chip">Metcon</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="lbl">Durée</span><span class="dur">~90<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer la force maximale, la puissance et la masse musculaire.</p>
+      <div class="blocks c3">
+        <div class="block"><h3 class="col">Bloc A — Force<em>5 × 3 · 85–90 % DU MAX</em></h3><ul>
+          <li>Back Squat lourd<em>SEM. A</em></li><li>Strict Press lourd<em>SEM. A</em></li><li>Deadlift lourd<em>SEM. B</em></li><li>Bench Press lourd<em>SEM. B</em></li></ul>
+          <p>Deux barres par séance, en alternance d’une semaine sur l’autre. Repos 3 min.</p></div>
+        <div class="block"><h3 class="col">Bloc B — Metcon<em>12–20 MIN</em></h3><ul>
+          <li class="plain">Mouvements fonctionnels</li><li class="plain">Charges lourdes</li><li class="plain">Travail explosif</li><li class="plain">Effort métabolique intense</li></ul>
+          <p>WOD type CrossFit : AMRAP, EMOM ou For Time.</p></div>
+        <div class="block"><h3 class="col">Bloc C — Accessoires<em>3 × 8–12</em></h3><ul>
+          <li class="plain">Tractions lestées</li><li class="plain">Rowing</li><li class="plain">Renforcement du dos</li><li class="plain">Complément épaules</li></ul>
+          <p>Exécution propre, sans aller à l’échec.</p></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Montée en charge progressive avant le bloc A. Deux barres lourdes bien exécutées valent mieux que quatre barres bâclées : la qualité prime sur le volume.</span></div>
+    </article>
+
+    <article class="day">
+      <div class="dhead">
+        <div class="dnum">04</div>
+        <div><div class="dday">Thursday <span>/ Jeudi</span></div><h2>Aerobic Engine</h2><div class="tags"><span class="chip">Zone 2</span><span class="chip">Endurance fondamentale</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span class="lbl">Durée</span><span class="dur">80<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer le moteur aérobie et améliorer l’efficacité cardiovasculaire.</p>
+      <div class="tl">
+        <div class="seg"><div class="mn glow">20<small>MIN</small></div><div class="nm">SkiErg</div><div class="tc">00:00 — 20:00</div></div>
+        <div class="seg"><div class="mn glow">20<small>MIN</small></div><div class="nm">RowErg</div><div class="tc">20:00 — 40:00</div></div>
+        <div class="seg"><div class="mn glow">20<small>MIN</small></div><div class="nm">BikeErg</div><div class="tc">40:00 — 60:00</div></div>
+        <div class="seg"><div class="mn glow">20<small>MIN</small></div><div class="nm">Running</div><div class="tc">60:00 — 80:00</div></div>
+      </div>
+      <div class="gauge">
+        <div class="block"><h3>Zone cible</h3><div class="hr"><i>Z1</i><i class="on">Z2</i><i>Z3</i><i>Z4</i><i>Z5</i></div><p>Environ 60 à 70 % de la FC max, conversation possible.</p></div>
+        <div class="block"><h3>Continuous work</h3><p>80 minutes sans pause. Transitions de moins d’une minute entre les ergomètres.</p></div>
+        <div class="block"><h3>Priorité</h3><p>Intensité constante. La maîtrise de la fréquence cardiaque passe avant l’allure.</p></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="botbar"><span>Weekly training schedule — 07 days</span><span><b>03</b> / 05</span></div>
+</section>
+
+<!-- ============ PAGE 4 — 05 SEUIL / 06 HYROX ============ -->
+<section class="page">
+  <div class="topbar"><span><i class="dot"></i><b>APS</b> // Hybrid Training Program</span><span>Days <b>05 — 06</b></span></div>
+  <div class="stack">
+
+    <article class="day">
+      <div class="dhead">
+        <div class="dnum">05</div>
+        <div><div class="dday">Friday <span>/ Vendredi</span></div><h2>Threshold Training</h2><div class="tags"><span class="chip">Running</span><span class="chip">Seuil</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="lbl">Durée</span><span class="dur">~70<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Améliorer la capacité à maintenir une allure élevée dans la durée.</p>
+      <div class="blocks c3">
+        <div class="fmt"><div class="wk">Format A · semaine 1</div><div class="big glow">4<span>×</span>2 000<small>M</small></div><div class="reps" data-n="4" data-h="100"></div>
+          <dl><dt>Allure</dt><dd>Seuil · 85–90 % VMA</dd><dt>Récup</dt><dd>2 min active</dd></dl></div>
+        <div class="fmt"><div class="wk">Format B · semaine 2</div><div class="big glow">4<span>×</span>8<small>MIN</small></div><div class="reps" data-n="4" data-h="100"></div>
+          <dl><dt>Allure</dt><dd>Seuil · 85–90 % VMA</dd><dt>Récup</dt><dd>2 min active</dd></dl></div>
+        <div class="fmt"><div class="wk">Format C · semaine 3</div><div class="big glow">5<span>×</span>2 000<small>M</small></div><div class="reps" data-n="5" data-h="100"></div>
+          <dl><dt>Allure</dt><dd>Seuil · 85–90 % VMA</dd><dt>Récup</dt><dd>2 min active</dd></dl></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Récupération active entre les répétitions. Intensité contrôlée au seuil : effort « confortablement difficile », 7 à 8 sur 10. Si l’allure s’effondre, la séance s’arrête.</span></div>
+    </article>
+
+    <article class="day grow2">
+      <div class="dhead">
+        <div class="dnum">06</div>
+        <div><div class="dday">Saturday <span>/ Samedi</span></div><h2>Hyrox Compromised</h2><div class="tags"><span class="chip">Race specific</span><span class="chip">Performance</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="lbl">Durée</span><span class="dur">~80<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer la capacité à enchaîner la course et les ateliers sous fatigue.</p>
+      <div class="run">Running — 1 km avant chaque station<span>8 × ( RUN + STATION )</span></div>
+      <div class="stations">
+        <div class="st"><div class="i">1</div><div><div class="nm">SkiErg</div><div class="ds">1 000 m</div></div></div>
+        <div class="st"><div class="i">2</div><div><div class="nm">Sled Push</div><div class="ds">50 m</div></div></div>
+        <div class="st"><div class="i">3</div><div><div class="nm">Sled Pull</div><div class="ds">50 m</div></div></div>
+        <div class="st"><div class="i">4</div><div><div class="nm">Burpee Broad Jumps</div><div class="ds">80 m</div></div></div>
+        <div class="st"><div class="i">5</div><div><div class="nm">Rowing</div><div class="ds">1 000 m</div></div></div>
+        <div class="st"><div class="i">6</div><div><div class="nm">Farmer Carry</div><div class="ds">200 m</div></div></div>
+        <div class="st"><div class="i">7</div><div><div class="nm">Sandbag Lunges</div><div class="ds">100 m</div></div></div>
+        <div class="st"><div class="i">8</div><div><div class="nm">Wall Balls</div><div class="ds">100 reps</div></div></div>
+      </div>
+      <div class="blocks c3">
+        <div class="block"><h3>Semaine 1<em>DEMI-SIMULATION</em></h3><p style="margin-top:0;padding-top:0;color:var(--txt);font-size:9.1pt">4 × (1 km + 1 station), stations 1 à 4. Allure course cible.</p></div>
+        <div class="block"><h3>Semaine 2<em>DEMI-SIMULATION</em></h3><p style="margin-top:0;padding-top:0;color:var(--txt);font-size:9.1pt">4 × (1 km + 1 station), stations 5 à 8. Allure course cible.</p></div>
+        <div class="block"><h3>Semaine 3<em>SIMULATION</em></h3><p style="margin-top:0;padding-top:0;color:var(--txt);font-size:9.1pt">Enchaînement complet des 8 stations, en conditions de course.</p></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Travail des transitions, de la gestion de l’effort et de la résistance musculaire. Le premier kilomètre se court en retenue : la course se gagne sur les quatre derniers.</span></div>
+    </article>
+
+  </div>
+  <div class="botbar"><span>Weekly training schedule — 07 days</span><span><b>04</b> / 05</span></div>
+</section>
+
+<!-- ============ PAGE 5 — 07 LOWER / CYCLE ============ -->
+<section class="page">
+  <div class="topbar"><span><i class="dot"></i><b>APS</b> // Hybrid Training Program</span><span>Day <b>07</b> + cycle</span></div>
+  <div class="stack">
+
+    <article class="day fit">
+      <div class="dhead">
+        <div class="dnum">07</div>
+        <div><div class="dday">Sunday <span>/ Dimanche</span></div><h2>Lower Body</h2><div class="tags"><span class="chip">Leg strength</span><span class="chip">Hypertrophy</span></div></div>
+        <div class="meta"><span class="lbl">Charge</span><div class="load"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="lbl">Durée</span><span class="dur">~70<small>MIN</small></span></div>
+      </div>
+      <p class="goal"><b>OBJECTIF</b>Développer la force et la masse musculaire du bas du corps.</p>
+      <div class="blocks c3">
+        <div class="block"><h3>Quadriceps</h3><ul>
+          <li>Back Squat<em>4 × 6–8</em></li><li>Presse à cuisses<em>3 × 10–12</em></li><li>Leg Extension<em>3 × 12–15</em></li></ul>
+          <p>Squat en charge modérée et tempo contrôlé : le lourd est déjà fait le mercredi.</p></div>
+        <div class="block"><h3>Ischio-jambiers</h3><ul>
+          <li>Romanian Deadlift<em>4 × 8–10</em></li><li>Leg Curl<em>3 × 10–12</em></li></ul>
+          <p>Descente lente sur 3 secondes, étirement complet des ischios.</p></div>
+        <div class="block"><h3>Renforcement</h3><ul>
+          <li>Fentes marchées<em>3 × 20 pas</em></li><li>Mollets<em>4 × 12–15</em></li></ul>
+          <p>Fentes à grands pas, buste droit. Mollets en amplitude complète.</p></div>
+      </div>
+      <div class="note"><b>Repères</b><span>Volume à adapter selon la fatigue musculaire accumulée pendant la semaine : au lendemain du Hyrox, retirer une série par exercice si les jambes sont marquées. Le lundi (upper body) leur laisse 48 h avant la piste.</span></div>
+    </article>
+
+    <div class="tail">
+      <div class="panel">
+        <h4>Cycle de 4 semaines <em>3 SEMAINES DE CHARGE · 1 SEMAINE DE DÉCHARGE</em></h4>
+        <table>
+          <thead><tr><th></th><th>Semaine 1<span>BASE</span></th><th>Semaine 2<span>BUILD</span></th><th>Semaine 3<span>PEAK</span></th><th class="dl">Semaine 4<span>DELOAD</span></th></tr></thead>
+          <tbody>
+            <tr><th>VMA</th><td>10 × 400 m</td><td>10 × 600 m</td><td>8 × 1 000 m</td><td class="dl">6 × 400 m</td></tr>
+            <tr><th>Seuil</th><td>4 × 2 000 m</td><td>4 × 8 min</td><td>5 × 2 000 m</td><td class="dl">3 × 2 000 m</td></tr>
+            <tr><th>Hyrox</th><td>Stations 1 à 4</td><td>Stations 5 à 8</td><td>Simulation complète</td><td class="dl">4 stations, allure facile</td></tr>
+            <tr><th>Force ATHX</th><td>5 × 3 à 85 %</td><td>5 × 3 à 87,5 %</td><td>5 × 2 à 90 %</td><td class="dl">3 × 3 à 80 %</td></tr>
+            <tr><th>Upper / Lower</th><td>Volume de base</td><td>+ 1 série sur les bases</td><td>+ 1 série sur les bases</td><td class="dl">2 séries par exercice</td></tr>
+            <tr><th>Zone 2</th><td>80 min</td><td>80 min</td><td>80 min</td><td class="dl">60 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rules">
+        <div class="rule"><div class="i">RULE 01</div><b>Facile = facile</b><p>La zone 2 reste en zone 2. C’est elle qui permet d’encaisser les journées dures.</p></div>
+        <div class="rule"><div class="i">RULE 02</div><b>Qualité avant volume</b><p>Une allure ou une barre qui se dégrade met fin à la série, pas à la progression.</p></div>
+        <div class="rule"><div class="i">RULE 03</div><b>Décharge obligatoire</b><p>Sans jour off, la semaine 4 est la soupape : elle ne se saute pas.</p></div>
+        <div class="rule"><div class="i">RULE 04</div><b>Écouter les signaux</b><p>Douleur articulaire, sommeil dégradé, FC de repos en hausse : remplacer la séance par 40 min de zone 2.</p></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="botbar"><span>Weekly training schedule — 07 days</span><span><b>05</b> / 05</span></div>
+</section>
+
+<script>
+document.querySelectorAll(".reps").forEach(function(r){for(var k=0;k<+r.dataset.n;k++){var b=document.createElement("i");b.style.height=r.dataset.h+"%";r.appendChild(b);}});
+</script>
+</body>
+</html>
