@@ -293,6 +293,19 @@ table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
 :root[data-theme="dark"] .plan b{color:#ff8fa3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plan b{color:#ff8fa3}}
 
+/* Questions annoncées */
+.feat{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:18px 20px;margin:14px 0 26px;display:flex;flex-direction:column;gap:10px}
+.feat h2{font-size:21px;line-height:1.2}
+.feat h2 a{text-decoration:none}
+.feat ol{margin:0;padding-left:20px;font-size:15px;display:flex;flex-direction:column;gap:3px}
+.feat ol li{margin:0}
+details.sure{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:12px}
+details.sure summary{font:650 18px/1.3 var(--font-display);padding:12px 0}
+details.sure .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px var(--font-mono);margin-right:10px;vertical-align:2px}
+details.sure .ans{padding:2px 0 14px;font-size:16px}
+details.sure .ans p,.card .ca p{margin:0 0 8px}
+.mn{font:500 13.5px/1.5 var(--font-mono);color:var(--url)}
+
 /* Lexique */
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:12px 0 4px}
 .chips::-webkit-scrollbar{display:none}

@@ -25,6 +25,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 var QCM = [], CARDS = [];
 Object.keys(D.qcm).forEach(function (s) { D.qcm[s].forEach(function (r, i) { QCM.push({ id: 'q' + s + '-' + i, s: +s, q: r[0], opts: r.slice(1, 5), e: r[5] }); }); });
 Object.keys(D.cards).forEach(function (s) { D.cards[s].forEach(function (r, i) { CARDS.push({ id: 'c' + s + '-' + i, s: +s, q: r[0], a: r[1] }); }); });
+(D.sure || []).forEach(function (r, i) { CARDS.push({ id: 'k' + i, s: r[2], q: r[0], a: r[1], sure: true }); });
 var LEX = (window.LEX ? window.LEX.terms : []).map(function (r) {
   return { id: 'l-' + norm(r[0]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), t: r[0], f: r[1], d: r[2], c: r[3], s: r[4], n: norm(r[0] + ' ' + strip(r[1]) + ' ' + strip(r[2])) + ' ' + norm(r[0]).replace(/[^a-z0-9]/g, '') };
 });
@@ -99,6 +100,8 @@ function route() {
   if ((m = /^fiche-(\d)$/.exec(h))) viewFiche(+m[1]);
   else if ((m = /^cartes-(\d)$/.exec(h))) viewCards(+m[1]);
   else if (h === 'cartes') viewCards(0);
+  else if (h === 'cartes-controle') viewCards('sure');
+  else if (h === 'controle') viewSure();
   else if (h === 'lexique-cartes') viewLexCards();
   else if (h === 'lexique') viewLex();
   else if ((m = /^qcm-(\d)$/.exec(h))) startQuiz('seq', +m[1]);
@@ -163,6 +166,9 @@ function viewHome() {
   view.innerHTML =
     '<div class="serp"><div>' +
       '<p class="count">Environ ' + D.seq.length + ' séquences, ' + CARDS.length + ' cartes, ' + QCM.length + ' questions de QCM et ' + LEX.length + ' mots de lexique</p>' +
+      '<section class="feat"><p class="eyebrow">Extrait optimisé · annoncé pour le contrôle</p><h2><a href="#controle">' + SURE.length + ' questions à savoir par cœur</a></h2>' +
+        '<ol>' + SURE.map(function (c) { return '<li>' + c.q + '</li>'; }).join('') + '</ol>' +
+        '<div class="row"><a class="btn" href="#controle">Voir les réponses</a><a class="btn ghost" href="#cartes-controle">M\'entraîner en cartes</a></div></section>' +
       D.seq.map(function (s) {
         var m = mastery(s.id), nq = QCM.filter(function (x) { return x.s === s.id; }).length, nc = CARDS.filter(function (x) { return x.s === s.id; }).length;
         return '<article class="res">' + urlLine(s) +
@@ -235,7 +241,7 @@ function viewFiche(n) {
 /* ───────── cartes (questions de cours) ───────── */
 var CS = null;
 function viewCards(f) { setTab('cartes'); CS = { f: f || 0 }; deal(); }
-function cardPool() { return CARDS.filter(function (c) { return !CS.f || c.s === CS.f; }); }
+function cardPool() { return CARDS.filter(function (c) { return CS.f === 'sure' ? c.sure : (!CS.f || c.s === CS.f); }); }
 function deal() {
   CS.list = shuffle(cardPool()).sort(function (a, b) { return box(a) - box(b); }).slice(0, 10);
   CS.i = 0; CS.shown = false; CS.n = CS.list.length; drawCards();
@@ -243,14 +249,14 @@ function deal() {
 function drawCards() {
   var pool = cardPool(), b = [0, 0, 0];
   pool.forEach(function (c) { var x = box(c); b[x >= 2 ? 2 : x]++; });
-  var chips = '<a class="chip' + (!CS.f ? ' on' : '') + '" href="#cartes">Toutes</a>' + D.seq.map(function (s) { return '<a class="chip' + (CS.f === s.id ? ' on' : '') + '" href="#cartes-' + s.id + '" title="' + esc(s.title) + '">Séq. ' + s.id + '</a>'; }).join('');
+  var chips = '<a class="chip' + (!CS.f ? ' on' : '') + '" href="#cartes">Toutes</a><a class="chip' + (CS.f === 'sure' ? ' on' : '') + '" href="#cartes-controle">Contrôle (' + CARDS.filter(function (c) { return c.sure; }).length + ')</a>' + D.seq.map(function (s) { return '<a class="chip' + (CS.f === s.id ? ' on' : '') + '" href="#cartes-' + s.id + '" title="' + esc(s.title) + '">Séq. ' + s.id + '</a>'; }).join('');
   var head = '<h1 class="page-h">Questions de cours</h1><p class="lead">Réponds dans ta tête ou à voix haute, puis retourne la carte. Les cartes à revoir reviennent en premier.</p>' +
     '<div class="row" style="margin:16px 0 12px">' + chips + '</div>' +
     '<div class="boxes"><span>À revoir : ' + b[0] + '</span><span>En cours : ' + b[1] + '</span><span>Maîtrisées : ' + b[2] + ' / ' + pool.length + '</span></div>';
   var body;
   if (CS.i >= CS.list.length) {
-    body = '<div class="card" style="align-items:flex-start;justify-content:center"><div class="cq">Série terminée</div><p class="muted">' + b[2] + ' cartes maîtrisées sur ' + pool.length + (CS.f ? ' dans cette séquence' : '') + '.</p>' +
-      '<div class="row"><button class="btn" data-act="deal">Série suivante</button><a class="btn ghost" href="#qcm' + (CS.f ? '-' + CS.f : '') + '">Passer au QCM</a></div></div>';
+    body = '<div class="card" style="align-items:flex-start;justify-content:center"><div class="cq">Série terminée</div><p class="muted">' + b[2] + ' cartes maîtrisées sur ' + pool.length + (CS.f === 'sure' ? ' dans cette série' : CS.f ? ' dans cette séquence' : '') + '.</p>' +
+      '<div class="row"><button class="btn" data-act="deal">Série suivante</button><a class="btn ghost" href="#qcm' + (typeof CS.f === 'number' && CS.f ? '-' + CS.f : '') + '">Passer au QCM</a></div></div>';
   } else {
     var c = CS.list[CS.i], s = seqOf(c.s);
     body = '<p class="eyebrow" style="margin:18px 0 8px">Carte ' + Math.min(CS.i + 1, CS.list.length) + ' / ' + CS.list.length + ' · séquence ' + c.s + ' · ' + s.title + '</p>' +
@@ -675,6 +681,25 @@ function viewEval() {
     '</div>';
   C.date = function (el) { S.examDate = el.value; save(); viewEval(); };
   C.bloc = function (el) { S.blocs[+el.dataset.i] = el.checked; save(); $('#nbBlocs').textContent = D.blocs.filter(function (b, i) { return S.blocs[i]; }).length; };
+}
+
+/* ───────── questions annoncées pour le contrôle ───────── */
+var SURE = CARDS.filter(function (c) { return c.sure; });
+function viewSure() {
+  setTab('tout');
+  view.innerHTML = '<article class="fiche"><a class="back" href="#tout">← Tous les résultats</a>' +
+    '<p class="eyebrow">Annoncé pour le contrôle</p><h1>' + SURE.length + ' questions à savoir par cœur</h1>' +
+    '<p class="lead">Chaque réponse est rédigée comme tu peux l\'écrire sur ta copie : la réponse directe d\'abord, puis le détail et un exemple. Cache la réponse, récite-la, puis vérifie.</p>' +
+    '<div class="row" style="margin:18px 0 6px"><a class="btn" href="#cartes-controle">M\'entraîner en cartes</a><button class="btn ghost" data-act="openAll">Tout afficher</button></div>' +
+    SURE.map(function (c, i) {
+      return '<details class="qa sure"><summary><span class="num">' + (i + 1) + '</span>' + c.q + '</summary><div class="ans">' + c.a +
+        '<p class="small" style="margin-top:10px"><a href="#fiche-' + c.s + '">Revoir la fiche ' + c.s + '</a></p></div></details>';
+    }).join('') + '</article>';
+  A.openAll = function (b) {
+    var open = b.textContent === 'Tout afficher';
+    $$('details.sure').forEach(function (d) { d.open = open; });
+    b.textContent = open ? 'Tout masquer' : 'Tout afficher';
+  };
 }
 
 /* ───────── menu « Plus » (barre du bas sur téléphone) ───────── */
