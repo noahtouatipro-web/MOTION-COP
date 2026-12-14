@@ -228,14 +228,14 @@ var STATIONS=[["SkiErg","1 000 m"],["Sled Push","50 m"],["Sled Pull","50 m"],["B
 var VOL=["","Semaine 2 : une série de plus sur les mouvements de base.","Semaine 3 : une série de plus sur les mouvements de base.","Décharge : 2 séries par exercice, mêmes charges."];
 
 var DAYS=[
- {n:"01",en:"Monday",fr:"Lundi",sh:"LUN",title:"Upper Body",tags:["Hypertrophy","Upper strength"],type:"Strength",cls:"dim",load:3,dur:function(){return "~75 min"},
-  goal:"Développer le volume musculaire, la force et l’équilibre du haut du corps.",body:upper},
- {n:"02",en:"Tuesday",fr:"Mardi",sh:"MAR",title:"Speed Development",tags:["VMA","Track session"],type:"Run",cls:"fill",load:5,dur:function(){return "~70 min"},
+ {n:"01",en:"Monday",fr:"Lundi",sh:"LUN",title:"Speed Development",tags:["VMA","Track session"],type:"Run",cls:"fill",load:5,dur:function(){return "~70 min"},
   goal:"Développer la vitesse maximale aérobie et la capacité à maintenir des allures élevées.",body:vma},
- {n:"03",en:"Wednesday",fr:"Mercredi",sh:"MER",title:"ATHX Strength",tags:["Maximum strength","Metcon"],type:"Strength",cls:"dim",load:5,dur:function(){return "~90 min"},
+ {n:"02",en:"Tuesday",fr:"Mardi",sh:"MAR",title:"ATHX Strength",tags:["Maximum strength","Metcon"],type:"Strength",cls:"dim",load:5,dur:function(){return "~90 min"},
   goal:"Développer la force maximale, la puissance et la masse musculaire.",body:athx},
- {n:"04",en:"Thursday",fr:"Jeudi",sh:"JEU",title:"Aerobic Engine",tags:["Zone 2","Endurance fondamentale"],type:"Engine",cls:"",load:2,dur:function(w){return w===3?"60 min":"80 min"},
+ {n:"03",en:"Wednesday",fr:"Mercredi",sh:"MER",title:"Aerobic Engine",tags:["Zone 2","Endurance fondamentale"],type:"Engine",cls:"",load:2,dur:function(w){return w===3?"60 min":"80 min"},
   goal:"Développer le moteur aérobie et améliorer l’efficacité cardiovasculaire.",body:zone2},
+ {n:"04",en:"Thursday",fr:"Jeudi",sh:"JEU",title:"Upper Body",tags:["Hypertrophy","Upper strength"],type:"Strength",cls:"dim",load:3,dur:function(){return "~75 min"},
+  goal:"Développer le volume musculaire, la force et l’équilibre du haut du corps.",body:upper},
  {n:"05",en:"Friday",fr:"Vendredi",sh:"VEN",title:"Threshold Training",tags:["Running","Seuil"],type:"Run",cls:"fill",load:4,dur:function(){return "~70 min"},
   goal:"Améliorer la capacité à maintenir une allure élevée dans la durée.",body:seuil},
  {n:"06",en:"Saturday",fr:"Samedi",sh:"SAM",title:"Hyrox Compromised",tags:["Race specific","Performance"],type:"Run + Stations",cls:"fill",load:5,dur:function(){return "~80 min"},
@@ -245,9 +245,12 @@ var DAYS=[
 ];
 
 /* ---------- state ---------- */
-var KEY="aps-hybrid-v1";
+var KEY="aps-hybrid-v2",OLD="aps-hybrid-v1",MOVE=[3,0,1,2,4,5,6];
 var st={week:0,day:(new Date().getDay()+6)%7,tab:"day",done:{}};
-try{var sv=JSON.parse(localStorage.getItem(KEY)||"{}");if(sv.week>=0&&sv.week<4)st.week=sv.week;if(sv.done)st.done=sv.done;}catch(e){}
+try{
+  var old=localStorage.getItem(OLD);
+  if(old&&!localStorage.getItem(KEY)){var o=JSON.parse(old),nd={};Object.keys(o.done||{}).forEach(function(k){var a=k.split("-");nd[a[0]+"-"+MOVE[+a[1]]]=1});localStorage.setItem(KEY,JSON.stringify({week:o.week||0,done:nd}));}
+  var sv=JSON.parse(localStorage.getItem(KEY)||"{}");if(sv.week>=0&&sv.week<4)st.week=sv.week;if(sv.done)st.done=sv.done;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({week:st.week,done:st.done}))}catch(e){}}
 var TODAY=st.day;
 function isDone(w,d){return !!st.done[w+"-"+d]}
@@ -278,7 +281,7 @@ function upper(w){
     block("Épaules","",list([["Strict Press","4 × 6–8",1],["Développé haltères assis","3 × 8–10"],["Élévations latérales","4 × 12–15"]],w))+
     block("Dos","",list([["Tractions","4 × 6–10",1],["Rowing","4 × 8–10",1],["Tirage vertical","3 × 10–12"]],w))+
     block("Bras","",list([["Curl biceps","3 × 10–12"],["Extension triceps","3 × 10–12"]],w),"En superset pour gagner du temps.")+
-    "</div>"+note("Repos 2 min sur les mouvements de base, 60 à 75 s sur l’isolation. Garder 1 à 2 répétitions en réserve : les jambes restent au repos avant la piste du lendemain.");
+    "</div>"+note("Repos 2 min sur les mouvements de base, 60 à 75 s sur l’isolation. Garder 1 à 2 répétitions en réserve : les jambes restent au repos avant le seuil du lendemain.");
 }
 function vma(w){
   var f=VMA[w];
@@ -317,10 +320,10 @@ function hyrox(w){
 }
 function lower(w){
   return wknote(VOL[w])+'<div class="blocks">'+
-    block("Quadriceps","",list([["Back Squat","4 × 6–8",1],["Presse à cuisses","3 × 10–12"],["Leg Extension","3 × 12–15"]],w),"Squat en charge modérée et tempo contrôlé : le lourd est déjà fait le mercredi.")+
+    block("Quadriceps","",list([["Back Squat","4 × 6–8",1],["Presse à cuisses","3 × 10–12"],["Leg Extension","3 × 12–15"]],w),"Squat en charge modérée et tempo contrôlé : le lourd est déjà fait le mardi.")+
     block("Ischio-jambiers","",list([["Romanian Deadlift","4 × 8–10",1],["Leg Curl","3 × 10–12"]],w),"Descente lente sur 3 secondes, étirement complet des ischios.")+
     block("Renforcement","",list([["Fentes marchées","3 × 20 pas"],["Mollets","4 × 12–15"]],w),"Fentes à grands pas, buste droit. Mollets en amplitude complète.")+
-    "</div>"+note("Volume à adapter selon la fatigue musculaire accumulée pendant la semaine : au lendemain du Hyrox, retirer une série par exercice si les jambes sont marquées. Le lundi (upper body) leur laisse 48 h avant la piste.");
+    "</div>"+note("Volume à adapter selon la fatigue musculaire accumulée pendant la semaine : au lendemain du Hyrox, retirer une série par exercice si les jambes sont marquées. La VMA arrive dès le lundi : pas de série à l’échec.");
 }
 
 /* ---------- views ---------- */
@@ -340,8 +343,8 @@ function viewWeek(){
   return '<div class="sec">Semaine '+(w+1)+" · "+WEEKS[w].k+"</div>"+DAYS.map(function(d,i){
       var ok=isDone(w,i);
       return '<button class="wrow'+(ok?" ok":"")+(i===TODAY?" today":"")+'" data-open="'+i+'"><span class="n">'+d.n+'</span><span><span class="t" style="display:block">'+d.title+'</span><span class="s" style="display:block">'+d.fr+" · "+d.type+" · "+d.dur(w)+'</span></span><span class="r">'+loadBars(d.load)+'<span class="state">'+(ok?"Validée":i===TODAY?"Aujourd’hui":"À faire")+"</span></span></button>"}).join("")+
-    '<div class="logic"><div><b>Jambes fraîches sur la piste</b>La VMA arrive après une journée haut du corps, jamais au lendemain d’une séance jambes.</div>'+
-    "<div><b>Lourd, puis facile</b>Chaque séance de force lourde est suivie d’une journée à faible impact (zone 2 ou upper).</div>"+
+    '<div class="logic"><div><b>Vitesse en ouverture</b>La VMA ouvre la semaine, le lundi, avant la force maximale du mardi.</div>'+
+    "<div><b>Lourd, puis facile</b>Après l’ATHX du mardi, zone 2 puis upper body : deux jours pour laisser souffler les jambes.</div>"+
     "<div><b>Fatigue spécifique</b>Seuil vendredi puis Hyrox samedi : on apprend à courir vite sur des jambes entamées.</div></div>"+
     '<button class="ghost" data-reset>Réinitialiser la semaine '+(w+1)+"</button>";
 }
