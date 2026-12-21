@@ -199,12 +199,12 @@ def badge_fidelite(x, y, w=820):
             f'<text x="{x + h/2:.0f}" y="{y + h * 0.64:.0f}" text-anchor="middle" font-family="{IMPACT}" '
             f'font-size="{h * 0.4:.0f}" fill="{C["chocolat"]}">5%</text>'
             f'<text x="{x + h + 10:.0f}" y="{y + h * 0.3:.0f}" font-family="{HEROICA}" font-weight="bold" '
-            f'font-size="{h * 0.17:.0f}" fill="{C["creme"]}">toujours crédités</text>'
+            f'font-size="{h * 0.145:.0f}" fill="{C["creme"]}">toujours crédités</text>'
             f'<text x="{x + h + 10:.0f}" y="{y + h * 0.5:.0f}" font-family="{HEROICA}" font-weight="bold" '
-            f'font-size="{h * 0.17:.0f}" fill="{C["creme"]}">en plus sur votre</text>'
+            f'font-size="{h * 0.145:.0f}" fill="{C["creme"]}">en plus sur votre</text>'
             f'<rect x="{x + h:.0f}" y="{y + h * 0.58:.0f}" width="{w - h - 50:.0f}" height="{h * 0.25:.0f}" '
             f'rx="{h * 0.12:.0f}" fill="#C27A3D"/>'
-            f'<text x="{x + h + 25:.0f}" y="{y + h * 0.77:.0f}" font-family="{IMPACT}" font-size="{h * 0.18:.0f}" '
+            f'<text x="{x + h + 25:.0f}" y="{y + h * 0.77:.0f}" font-family="{IMPACT}" font-size="{h * 0.16:.0f}" '
             f'fill="{C["chocolat_fonce"]}">CARTE DE FIDÉLITÉ</text></g>')
 
 

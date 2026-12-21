@@ -108,6 +108,15 @@ Source : `affichettes/_kit-galzin/Suivi_Aquilux_Galzin.xlsx` (tableau partagé, 
 - **Supports complémentaires** selon le magasin : affiches papier (Pompignane 55 × 30,5 ; Carnon 60 × 84 avec flèche vers la droite ; Baillargues stop-trottoir 84 × 59,5 et 43 × 30,5), bâches (Pignan 470 × 80 ; Pérols 420 × 100 ; Port Marianne 300 × 80 en hauteur), adhésifs (Poussan 70 × 150 ; Balaruc 260 × 60 ; SJV 2 × 140 × 210).
 - Une campagne = **5 mises en page** (les proportions diffèrent : 2:3, 3:4, A3, 1:2 et bandeau paysage), pas un simple redimensionnement.
 
+## Fidélité aperçu / Illustrator (retour du client, déc. 2026)
+
+Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'ovale, texte du badge coupé, motif qui dépassait du plan de travail. Cause : les vraies polices sont **plus larges** que celles de l'aperçu. Depuis :
+
+- **Aperçu avec la vraie Impact** : `apercu.js` utilise `assets/fonts-apercu/Impact.TTF` si le fichier est là (non versionné, licence Microsoft). Pour le remettre : télécharger `https://downloads.sourceforge.net/corefonts/impact32.exe`, puis `cabextract` et copier `Impact.TTF` dans ce dossier. Sans lui, l'aperçu retombe sur Anton, plus étroite : prévoir alors 15 % de marge sur tout texte Impact.
+- **Eroika Slab** : l'aperçu grossit Zilla Slab de 12 % pour approcher sa largeur. Compter 0,6 × corps par caractère.
+- **Ancrer les textes voisins sur un même axe** au lieu de les centrer séparément : dans l'ovale, le chiffre des euros en `anchor="end"`, « €90 » et la mention « Soit… » en `anchor="start"` juste à droite (voir `prix()` dans `affichettes/aquilux-mini-viennoiseries/pistes.py`). Ainsi rien ne se chevauche si la police est plus large que prévu.
+- **Rien hors du plan de travail** : découper les motifs avec un `clipPath` au format de la page et garder les photos à l'intérieur (ou les faire déborder volontairement, en le disant).
+
 ## Fichiers de la Skill
 
 - `scripts/galzin_kit.py` : couleurs, éléments, `svg()`. Lancé seul, il génère le gabarit A4, la bibliothèque d'éléments et le nuancier `.ase`.

@@ -17,12 +17,15 @@ def mini(p, cx, cy, w, rot=0):
     return image(p, cx - w * k / 2, cy - w * k * 0.33, w * k, w * k * 0.66, 600, rot=rot, id=f"mini-{n[0]}")
 
 def prix(cx, cy, rx=800):
+    """Ovale 2027. Tout est ancré sur un axe (x0) : le « 3 » finit à gauche, « €90 » et la mention partent à droite,
+    pour que rien ne se chevauche quelle que soit la largeur réelle des polices dans Illustrator."""
     k = rx / 800
+    x0 = cx - 110 * k
     return (f'<g id="PRIX"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{rx*0.775:.0f}" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="{34*k:.0f}"/>'
-            + text(cx - 330*k, cy + 330*k, "3", 900*k, CH)
-            + text(cx - 110*k, cy - 20*k, "€90", 400*k, CH, anchor="start")
-            + text(cx + 215*k, cy + 150*k, "Soit 0,49€ pièce", 96*k, CH, HEROICA, italic=True)
-            + text(cx + 215*k, cy + 265*k, "au lieu de 0,55€ !", 96*k, CH, HEROICA, italic=True) + '</g>')
+            + text(x0 - 15*k, cy + 310*k, "3", 820*k, CH, anchor="end")
+            + text(x0 + 25*k, cy - 30*k, "€90", 390*k, CH, anchor="start")
+            + text(x0 + 45*k, cy + 130*k, "Soit 0,49€ pièce", 70*k, CH, HEROICA, anchor="start", italic=True)
+            + text(x0 + 45*k, cy + 235*k, "au lieu de 0,55€ !", 70*k, CH, HEROICA, anchor="start", italic=True) + '</g>')
 
 def mention(fill=CR):
     return text(300, H - 70, "Photos non contractuelles", 56, fill, HEROICA, anchor="start", italic=True)
@@ -100,12 +103,13 @@ def piste_c():
 def piste_d():
     """La cascade : tout le texte à gauche, les 8 minis qui dégringolent à droite, de plus en plus gros."""
     vague = "M0 3780 C 800 3530, 1600 4050, 2400 3900 S 3500 4450, {w} 4300 V{h} H0 Z"
-    chute = [(CRO, 3380, 340, 760, 32), (CHO, 3080, 850, 880, -24), (CRO, 3450, 1450, 1000, 38), (CHO, 2850, 2030, 1120, -16),
-             (CRO, 3380, 2700, 1260, 22), (CHO, 2950, 3420, 1400, -20), (CRO, 3300, 4130, 1540, 12), (CHO, 2850, 4880, 1700, -8)]
+    chute = [(CRO, 3330, 420, 760, 32), (CHO, 3050, 900, 880, -24), (CRO, 3360, 1480, 1000, 38), (CHO, 2850, 2050, 1120, -16),
+             (CRO, 3270, 2720, 1260, 22), (CHO, 2930, 3420, 1400, -20), (CRO, 3150, 4100, 1500, 12), (CHO, 2850, 4780, 1650, -8)]
     miettes = [(2900, 420, 16), (3720, 760, 12), (2620, 1250, 14), (3820, 1900, 18), (2480, 2500, 13), (3860, 3150, 16),
                (2400, 2950, 10), (3700, 3620, 14), (2300, 4350, 18), (3850, 4800, 15), (2050, 4900, 12), (3650, 5350, 16),
                (2200, 5300, 10), (3000, 1280, 10), (3760, 2350, 11)]
-    b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, H, pas=420, trait=6)}</g>',
+    b = [f'<clipPath id="CLIP_PAGE"><rect width="{W}" height="{H}"/></clipPath>'
+         f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/><g clip-path="url(#CLIP_PAGE)">{motif(W, H, pas=420, trait=6)}</g></g>',
          f'<g id="VAGUE"><path d="{vague.format(w=W, h=H)}" fill="url(#Cuivre2027)" transform="translate(0 -75)"/>'
          f'<path d="{vague.format(w=W, h=H)}" fill="{CH}"/><clipPath id="CLIP_VAGUE"><path d="{vague.format(w=W, h=H)}"/></clipPath>'
          f'<g clip-path="url(#CLIP_VAGUE)">{motif(W, 2600, couleur="#45291E", pas=420, trait=6, y0=3500, id="MOTIF_CHOCOLAT")}</g></g>',
@@ -120,7 +124,7 @@ def piste_d():
          text(930, 2670, "MINIS", 520, CH, anchor="start"),
          text(930, 2910, "4 CROISSANTS", 180, CH, anchor="start"),
          text(930, 3130, "+ 4 CHOCOLATINES", 180, CH, anchor="start"),
-         slab(2950, 5560, "À partager…", 210, CR), slab(2950, 5800, "ou pas !", 210, CJ),
+         slab(2950, 5610, "À partager…", 190, CR), slab(2950, 5840, "ou pas !", 190, CJ),
          '</g>', prix(1230, 4300, 940),
          f'<g id="LOGO_MENTIONS">{badge_fidelite(330, 5210, 1500)}{mention()}</g>']
     return "\n".join(b)
