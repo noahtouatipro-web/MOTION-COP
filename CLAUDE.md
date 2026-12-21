@@ -117,6 +117,22 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
 - **BUT × ÉCHO** : `videos/but-echo-ia` (16:9, ~152 s, voix ElevenLabs féminine, prononciation « BUT » corrigée).
 - **Bannières LinkedIn** : `banniere-linkedin-noah/`.
 
+## Passation Malissa (déc. 2026) — missions en cours
+
+Malissa (graphiste / com) a quitté Galzin en décembre 2026 : l'utilisateur (Noah) est désormais **seul à la communication**. Résumé de son mail de passation ; les tâches datées sont dans Notion (base « ✅ Mes Tâches », domaine « Galzin 💼 »).
+
+- **Réseaux sociaux + newsletter** : chaque visuel réseaux se décline en newsletter. Planning fêtes 2026 déjà créé sauf : **Épiphanie (28/12) à créer** (photo du royaume introuvable sur le serveur) et **Résolutions 2027 (02/01)**, facultatif, à finir depuis son fichier Illustrator.
+- **Aquilux viennoiseries** (croissants / chocolatines, nouveaux tarifs 2027 — c'est le PDF de référence « DA 2027 ») : ajouter le **lot de 8 mini-viennoiseries** (4 mini-chocolatines + 4 mini-croissants), faire valider par **Philippe Desroches et William Galzin**, puis envoyer en production. Le mail dit « 4 + 1 offert » alors que le visuel dit « PAR 4, 3+1 offert » : à confirmer.
+- **Aquilux menu 5,90 €** : validé ; retirer « parisien » après « sandwich mixte » ; savoir quels magasins veulent un Aquilux et lesquels une PLV simple (managers sans réponse).
+- **Tarifs formule petit-déj** (café + croissant ou chocolatine) : graphisme fait et validé ; reste à exporter à l'échelle de chaque magasin (tableau Aquilux) et envoyer à l'impression.
+- **Terminé** : 3 tarifs « Prix garanti » ; offre 2 baguettes (en production, impressions à récupérer).
+- **Écrans en boutique** : continuer les mises à jour.
+- **Pub presse** : une publicité **par mois** dans les journaux de Saint-Affrique ; sujet à choisir avec Fabien et Benjamin.
+- **Étiquettes / packaging** : faire le point avec Manon ; les impressions se gèrent en direct avec Tecme.
+- **Contacts** : imprimeur **Copyshirt** (Cédric ; absent du 24/12/2026 au 01/01/2027 inclus) ; Benjamin (informé des offres Aquilux) ; Fabien Durand ; Philippe Desroches et William Galzin (validations).
+- Les fichiers sources de Malissa sont sur le serveur partagé de Galzin (« com général » › « ressources graphiques ») : **pas accessible depuis une session cloud**, l'utilisateur doit déposer les fichiers ici. Toujours repartir de ses fichiers Illustrator quand ils existent.
+- Rappel vocabulaire : le mail dit « pains au chocolat », sur les visuels on écrit **« Chocolatine »**.
+
 ## Façon de travailler
 
 - Proposer d'abord un storyboard / quelques images clés pour validation, puis rendre.
