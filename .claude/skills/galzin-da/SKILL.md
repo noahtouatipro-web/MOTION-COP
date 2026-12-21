@@ -108,6 +108,23 @@ Source : `affichettes/_kit-galzin/Suivi_Aquilux_Galzin.xlsx` (tableau partagé, 
 - **Supports complémentaires** selon le magasin : affiches papier (Pompignane 55 × 30,5 ; Carnon 60 × 84 avec flèche vers la droite ; Baillargues stop-trottoir 84 × 59,5 et 43 × 30,5), bâches (Pignan 470 × 80 ; Pérols 420 × 100 ; Port Marianne 300 × 80 en hauteur), adhésifs (Poussan 70 × 150 ; Balaruc 260 × 60 ; SJV 2 × 140 × 210).
 - Une campagne = **5 mises en page** (les proportions diffèrent : 2:3, 3:4, A3, 1:2 et bandeau paysage), pas un simple redimensionnement.
 
+## Niveau de composition attendu (visuels réseaux fêtes 2026, envoyés par le client comme référence, déc. 2026)
+
+Références : `references/reseaux-2026-*.jpg` (bûche pralinée, 3 chocolats, dernière chance, Épiphanie × Minions, pavlova). **Les regarder avant un visuel réseaux ou une PLV** : c'est « le niveau attendu en composition et en petits pictos ». Ce qui les rend finis :
+
+- **Un héros énorme** : le produit occupe la moitié du visuel ou plus, il **sort du cadre** d'un côté et chevauche la vague, le titre ou l'éclat. Jamais de produits petits et répétés à taille égale.
+- **Trois niveaux de texte, pas plus** : une accroche en Eroika Slab italique (« Découvrez la nouvelle », « Pour Noël, ajoutez de la couleur à table avec notre »), le nom en **Impact XXL** sur toute la largeur, puis une ligne de détail en italique (composition, « Existe aussi en bûchette ! »).
+- **Fond en deux zones séparées par une grande courbe** : crème en haut pour le texte, couleur pleine en bas (rouge profond en dégradé radial pour Noël, chocolat pour l'Épiphanie). Le dégradé est plus clair derrière le produit, ce qui le fait ressortir.
+- **Petits pictos de saison** qui donnent le ton : bonnet de Noël posé sur le logo, boules suspendues à des fils, traîneau et rennes sur la vague, éclat cuivré dentelé derrière le produit ou portant « NOUVEAU ! ». Un ou deux par visuel, liés au sujet, jamais décoratifs au hasard.
+- **Logo rond** présent sur ces visuels réseaux, posé à cheval sur la courbe.
+- **Prix** : petit ovale cuivré penché, posé sur le produit (« 12,90€ » en Eroika Slab Bold Italic). Ici le format « 3 €65 » géant des PLV Aquilux ne s'applique pas.
+- **Bloc promo** : pastille crème arrondie pleine largeur en bas (« -10 % » en Impact rouge + code promo), introduite par une petite phrase italique (« Et n'oubliez pas !! »).
+- **Texte sur une courbe** quand il suit la vague (« Galettes faites maison 100 % pur beurre »).
+- **Ombres douces** sous les produits et les éléments posés, pour donner du relief.
+- Mention « Photo non-contractuelle » en petit dans un coin.
+
+À retenir pour les PLV aussi : un héros, une hiérarchie nette, un picto qui raconte, et rien de flottant sans raison.
+
 ## Fidélité aperçu / Illustrator (retour du client, déc. 2026)
 
 Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'ovale, texte du badge coupé, motif qui dépassait du plan de travail. Cause : les vraies polices sont **plus larges** que celles de l'aperçu. Depuis :
