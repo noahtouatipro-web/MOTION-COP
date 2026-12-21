@@ -99,20 +99,30 @@ def piste_c():
 
 def piste_d():
     """La cascade : tout le texte à gauche, les 8 minis qui dégringolent à droite, de plus en plus gros."""
-    vague = f"M0 4520 C 800 4270, 1600 4760, 2400 4560 S 3500 4320, {W} 4520 V{H} H0 Z"
-    chute = [(CRO, 3350, 330, 680, 32), (CHO, 2950, 880, 800, -24), (CRO, 3420, 1450, 900, 38), (CHO, 2780, 2050, 1020, -16),
-             (CRO, 3330, 2700, 1150, 22), (CHO, 2760, 3350, 1280, -20), (CRO, 3250, 3980, 1400, 12), (CHO, 2800, 4680, 1550, -8)]
+    vague = "M0 3780 C 800 3530, 1600 4050, 2400 3900 S 3500 4450, {w} 4300 V{h} H0 Z"
+    chute = [(CRO, 3380, 340, 760, 32), (CHO, 3080, 850, 880, -24), (CRO, 3450, 1450, 1000, 38), (CHO, 2850, 2030, 1120, -16),
+             (CRO, 3380, 2700, 1260, 22), (CHO, 2950, 3420, 1400, -20), (CRO, 3300, 4130, 1540, 12), (CHO, 2850, 4880, 1700, -8)]
+    miettes = [(2900, 420, 16), (3720, 760, 12), (2620, 1250, 14), (3820, 1900, 18), (2480, 2500, 13), (3860, 3150, 16),
+               (2400, 2950, 10), (3700, 3620, 14), (2300, 4350, 18), (3850, 4800, 15), (2050, 4900, 12), (3650, 5350, 16),
+               (2200, 5300, 10), (3000, 1280, 10), (3760, 2350, 11)]
     b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, H, pas=420, trait=6)}</g>',
-         f'<g id="VAGUE"><path d="{vague}" fill="{CH}"/></g>',
+         f'<g id="VAGUE"><path d="{vague.format(w=W, h=H)}" fill="url(#Cuivre2027)" transform="translate(0 -75)"/>'
+         f'<path d="{vague.format(w=W, h=H)}" fill="{CH}"/><clipPath id="CLIP_VAGUE"><path d="{vague.format(w=W, h=H)}"/></clipPath>'
+         f'<g clip-path="url(#CLIP_VAGUE)">{motif(W, 2600, couleur="#45291E", pas=420, trait=6, y0=3500, id="MOTIF_CHOCOLAT")}</g></g>',
+         '<g id="MIETTES" fill="#C58243">' + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.7:.0f}" transform="rotate({(x+y)%90} {x} {y})"/>' for x, y, r in miettes) + '</g>',
          '<g id="PHOTOS">' + "".join(mini(*m) for m in chute) + '</g>',
          '<g id="TEXTES">',
-         slab(280, 640, "Mini", 500, CH, "start"), slab(280, 1030, "viennoiseries", 275, CH, "start"),
-         text(280, 1330, "PUR BEURRE", 210, CH, anchor="start", spacing=4),
-         text(280, 2330, "LE LOT", 560, CH, anchor="start"), text(280, 2900, "DE 8", 560, CH, anchor="start"),
-         text(280, 3280, "4 MINI CROISSANTS", 175, CH, anchor="start"),
-         text(280, 3510, "+ 4 MINI CHOCOLATINES", 175, CH, anchor="start"),
-         '</g>', prix(1130, 4830, 800),
-         f'<g id="LOGO_MENTIONS">{badge_fidelite(2500, 5420, 1200)}{mention()}</g>']
+         slab(270, 700, "Mini", 620, CH, "start"), slab(280, 1110, "viennoiseries", 300, CH, "start"),
+         f'<rect x="280" y="1250" width="1180" height="300" rx="150" fill="{CH}"/>',
+         text(870, 1475, "PUR BEURRE", 200, CJ, spacing=4),
+         text(280, 2060, "LE LOT DE", 380, CH, anchor="start", spacing=6),
+         text(260, 3130, "8", 1120, CH, anchor="start"),
+         text(930, 2670, "MINIS", 520, CH, anchor="start"),
+         text(930, 2910, "4 CROISSANTS", 180, CH, anchor="start"),
+         text(930, 3130, "+ 4 CHOCOLATINES", 180, CH, anchor="start"),
+         slab(2950, 5560, "À partager…", 210, CR), slab(2950, 5800, "ou pas !", 210, CJ),
+         '</g>', prix(1230, 4300, 940),
+         f'<g id="LOGO_MENTIONS">{badge_fidelite(330, 5210, 1500)}{mention()}</g>']
     return "\n".join(b)
 
 if __name__ == "__main__":
