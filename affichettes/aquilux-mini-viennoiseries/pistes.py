@@ -3,7 +3,7 @@ import math, sys
 from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE / "../../.claude/skills/galzin-da/scripts"))
-from galzin_kit import C, IMPACT, HEROICA, svg, text, image, badge_fidelite, motif
+from galzin_kit import C, IMPACT, HEROICA, svg, text, image, badge_fidelite, motif, plus
 
 CH, CR, CJ = C["chocolat_2027"], C["creme_2027"], C["creme_jaune_2027"]
 W, H = 4000, 6000
@@ -30,36 +30,45 @@ def mention(fill=CR):
 def slab(x, y, t, s, fill, anchor="middle"):
     return text(x, y, t, s, fill, HEROICA, anchor=anchor, italic=True, bold=True)
 
+def grappe(p, cx, cy, w):
+    """4 minis rangés 2 x 2, légèrement superposés."""
+    pos = [(-0.44, -0.33, -7), (0.44, -0.38, 6), (-0.38, 0.33, 5), (0.46, 0.28, -8)]
+    return "".join(mini(p, cx + dx * w, cy + dy * w, w, r) for dx, dy, r in pos)
+
 def piste_a():
-    """Blocs miroirs comme le panneau croissant / chocolatine : un bloc par produit, l'ovale à cheval sur la vague."""
-    vague = f"M0 2950 C 800 3300, 1500 2750, 2300 2900 S 3500 3200, {W} 2950 V{H} H0 Z"
-    b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, 3300, pas=420, trait=6)}</g>',
-         f'<g id="VAGUE"><path d="{vague}" fill="{CH}"/></g>', '<g id="PHOTOS">',
-         mini(CRO, 1500, 1050, 1500, -8), mini(CRO, 780, 1500, 1500, 6), mini(CRO, 1750, 1900, 1500, 10), mini(CRO, 850, 2350, 1500, -5),
-         mini(CHO, 2500, 3900, 1500, 6), mini(CHO, 3250, 4350, 1500, -8), mini(CHO, 2650, 4720, 1500, -4), mini(CHO, 3200, 5200, 1500, 8),
-         '</g><g id="TEXTES">',
-         slab(3780, 620, "Mini", 400, CH, "end"), slab(3780, 1010, "croissants", 400, CH, "end"),
-         text(3780, 1290, "PUR BEURRE", 210, CH, anchor="end"), text(3780, 1900, "x4", 520, CH, anchor="end"),
-         slab(280, 3950, "Mini", 400, CR, "start"), slab(280, 4340, "chocolatines", 330, CR, "start"),
-         text(280, 4620, "PUR BEURRE", 210, CR, anchor="start"), text(280, 5230, "x4", 520, CJ, anchor="start"),
-         text(1000, 5230, "= LE LOT DE 8", 210, CJ, anchor="start"),
-         '</g>', prix(2950, 2900, 820),
-         f'<g id="LOGO_MENTIONS">{badge_fidelite(280, 5430, 1150)}{mention()}</g>']
+    """L'addition : 4 mini croissants + 4 mini chocolatines = le lot de 8. Blocs miroirs, un seul prix en bas."""
+    vague = f"M0 2500 C 800 2800, 1500 2300, 2300 2440 S 3500 2700, {W} 2480 V4950 H0 Z"
+    b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, H, pas=420, trait=6)}</g>',
+         f'<g id="VAGUE"><path d="{vague}" fill="{CH}"/><rect y="{H-130}" width="{W}" height="130" fill="{CH}"/></g>',
+         f'<g id="PHOTOS">{grappe(CRO, 1180, 1280, 1080)}{grappe(CHO, 2880, 3680, 1150)}</g>',
+         '<g id="TEXTES">',
+         text(3080, 1130, "4", 1050, CH), slab(3080, 1480, "mini", 290, CH), slab(3080, 1790, "croissants", 290, CH),
+         text(3080, 2060, "PUR BEURRE", 170, CH, spacing=4),
+         text(950, 3600, "4", 1050, CJ), slab(950, 3950, "mini", 270, CR), slab(950, 4250, "chocolatines", 270, CR),
+         text(950, 4520, "PUR BEURRE", 170, CJ, spacing=4),
+         text(300, 5330, "LE LOT DE 8", 350, CH, anchor="start"),
+         '</g>',
+         f'<g id="PLUS"><circle cx="2000" cy="2470" r="270" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="30"/>{plus(2000, 2470, 300, CH)}</g>',
+         prix(3080, 5130, 760),
+         f'<g id="LOGO_MENTIONS">{badge_fidelite(300, 5440, 950)}{mention()}</g>']
     return "\n".join(b)
 
 def piste_b():
-    """Tout chocolat : les 8 minis en couronne autour du prix."""
-    cx, cy, r = 2000, 3200, 1330
-    b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CH}"/>{motif(W, H, couleur="#45291E", pas=420, trait=6)}</g>',
-         f'<g id="BANDEAU"><rect y="4950" width="{W}" height="780" fill="{CR}"/></g>', '<g id="PHOTOS">']
+    """Tout chocolat : les 8 minis en couronne sur une assiette crème, le prix au centre."""
+    cx, cy, r, ra = 2000, 2980, 1270, 1540
+    b = [f'<defs><clipPath id="CLIP_ASSIETTE"><circle cx="{cx}" cy="{cy}" r="{ra}"/></clipPath></defs>',
+         f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CH}"/>{motif(W, H, couleur="#45291E", pas=420, trait=6)}</g>',
+         f'<g id="ASSIETTE"><circle cx="{cx}" cy="{cy}" r="{ra + 45}" fill="url(#Cuivre2027)"/><circle cx="{cx}" cy="{cy}" r="{ra}" fill="{CR}"/>'
+         f'<g clip-path="url(#CLIP_ASSIETTE)">{motif(2*ra, 2*ra, pas=380, trait=6, x0=cx-ra, y0=cy-ra, id="MOTIF_ASSIETTE")}</g></g>',
+         '<g id="PHOTOS">']
     for i in range(8):
         a = math.radians(i * 45 - 90)
-        b.append(mini(CRO if i % 2 == 0 else CHO, cx + r * math.cos(a), cy + r * 1.02 * math.sin(a), 1120, (i * 45) % 180 - 90 if i % 4 else 0))
+        b.append(mini(CRO if i % 2 == 0 else CHO, cx + r * math.cos(a), cy + r * 1.06 * math.sin(a), 1160, round(24 * math.sin(2 * math.radians(i * 45)))))
     b += ['</g><g id="TEXTES">',
-          slab(W/2, 560, "Mini viennoiseries", 400, CR), text(W/2, 900, "PUR BEURRE", 230, CJ, spacing=8),
-          text(W/2, 1190, "4 MINI CROISSANTS + 4 MINI CHOCOLATINES", 150, CR, spacing=4),
-          text(W/2, 5560, "LE LOT DE 8", 600, CH),
-          '</g>', prix(cx, cy, 700), f'<g id="LOGO_MENTIONS">{mention()}</g>']
+          slab(W/2, 480, "Mini viennoiseries", 340, CR), text(W/2, 800, "PUR BEURRE", 210, CJ, spacing=8),
+          text(W/2, 5400, "LE LOT DE 8", 600, CJ),
+          text(W/2, 5670, "4 MINI CROISSANTS + 4 MINI CHOCOLATINES", 150, CR, spacing=4),
+          '</g>', prix(cx, cy, 760), f'<g id="LOGO_MENTIONS">{mention()}</g>']
     return "\n".join(b)
 
 def piste_c():
