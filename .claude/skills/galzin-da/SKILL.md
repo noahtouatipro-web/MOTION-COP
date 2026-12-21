@@ -51,6 +51,16 @@ Référence : `references/da-2027-3plus1-croissant-chocolatine.jpg` (affiche « 
 - **Absents sur ce visuel** : logo rond, tirets décoratifs, gros « + », étoiles, ovales penchés. Ne pas les rajouter d'office sur une PLV promo ; garder le logo pour les visuels institutionnels ou d'information.
 - « Photos non contractuelles » en tout petit, en bas à gauche, dans le liseré chocolat.
 
+### Liberté créative (demande du client, déc. 2026)
+
+Le client va commander beaucoup de PLV et **veut de la variété** : « sois créa, de temps en temps change ». La DA 2027 est un esprit, pas un gabarit à recopier.
+
+- **Varier d'une PLV à l'autre** : composition (blocs miroirs, bandeau en biais, grande vague, produit plein centre…), place de l'ovale, sens de lecture. Ne pas ressortir deux fois la même mise en page.
+- **Varier le fond et le motif** : densité, taille et épaisseur du trait, motif sur crème ou sur chocolat, seulement dans une zone, ou limité aux dessins liés au produit.
+- **Le motif qui déborde sur le marron lui plaît** : des dessins en trait crème clair (`#FDE9D4`) à cheval sur la limite crème / chocolat, comme une frise. À réutiliser de temps en temps, pas partout.
+- **Proposer des variantes** quand c'est utile (2 ou 3 pistes sur une planche), sans attendre qu'il le demande.
+- Ce qui ne bouge pas : les deux polices, les couleurs, le prix au format « 3 €65 » dans l'ovale cuivre, les photos détourées entières, la lisibilité à 3 mètres.
+
 ## Règles validées par le client (à respecter sans qu'on le redise)
 
 1. **Viser plus grand.** Moins d'éléments, chacun plus gros. Titre Impact XXL, accroche Eroika Slab énorme, photo héros et prix géant qui débordent du cadre. Lisible à 3 mètres.
