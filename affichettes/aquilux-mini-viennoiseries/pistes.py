@@ -36,19 +36,28 @@ def grappe(p, cx, cy, w):
     return "".join(mini(p, cx + dx * w, cy + dy * w, w, r) for dx, dy, r in pos)
 
 def piste_a():
-    """L'addition : 4 mini croissants + 4 mini chocolatines = le lot de 8. Blocs miroirs, un seul prix en bas."""
+    """L'addition : 4 mini croissants + 4 mini chocolatines = le lot de 8. Les minis jouent avec les gros « 4 »."""
     vague = f"M0 2500 C 800 2800, 1500 2300, 2300 2440 S 3500 2700, {W} 2480 V4950 H0 Z"
     b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, H, pas=420, trait=6)}</g>',
          f'<g id="VAGUE"><path d="{vague}" fill="{CH}"/><rect y="{H-130}" width="{W}" height="130" fill="{CH}"/></g>',
-         f'<g id="PHOTOS">{grappe(CRO, 1180, 1280, 1080)}{grappe(CHO, 2880, 3680, 1150)}</g>',
-         '<g id="TEXTES">',
-         text(3080, 1130, "4", 1050, CH), slab(3080, 1480, "mini", 290, CH), slab(3080, 1790, "croissants", 290, CH),
-         text(3080, 2060, "PUR BEURRE", 170, CH, spacing=4),
-         text(950, 3600, "4", 1050, CJ), slab(950, 3950, "mini", 270, CR), slab(950, 4250, "chocolatines", 270, CR),
-         text(950, 4520, "PUR BEURRE", 170, CJ, spacing=4),
+         '<g id="CHIFFRES">', text(1050, 1560, "4", 1600, CH), text(2850, 4400, "4", 1500, CJ), '</g>',
+         '<g id="PHOTOS">',
+         mini(CRO, 3620, 330, 900, 24),        # s'échappe par le coin
+         mini(CRO, 1560, 470, 1050, -16),      # perché sur le 4
+         mini(CRO, 560, 1640, 1150, 14),       # adossé au pied du 4
+         mini(CRO, 1950, 2020, 1500, -7),      # le grand, qui plonge dans la vague
+         mini(CHO, 330, 2880, 1050, -18),      # à cheval sur la vague
+         mini(CHO, 2200, 3400, 1150, 14),      # perchée sur le 4
+         mini(CHO, 3520, 3900, 1100, -13),     # adossée au 4
+         mini(CHO, 1950, 4560, 1450, 7),       # la grande, devant
+         '</g><g id="TEXTES">',
+         slab(2950, 1010, "mini", 290, CH), slab(2950, 1320, "croissants", 290, CH),
+         text(2950, 1580, "PUR BEURRE", 170, CH, spacing=4),
+         slab(1050, 3420, "mini", 250, CR), slab(1050, 3700, "chocolatines", 250, CR),
+         text(1050, 3950, "PUR BEURRE", 170, CJ, spacing=4),
          text(300, 5330, "LE LOT DE 8", 350, CH, anchor="start"),
          '</g>',
-         f'<g id="PLUS"><circle cx="2000" cy="2470" r="270" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="30"/>{plus(2000, 2470, 300, CH)}</g>',
+         f'<g id="PLUS"><circle cx="3300" cy="2560" r="250" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="30"/>{plus(3300, 2560, 280, CH)}</g>',
          prix(3080, 5130, 760),
          f'<g id="LOGO_MENTIONS">{badge_fidelite(300, 5440, 950)}{mention()}</g>']
     return "\n".join(b)
