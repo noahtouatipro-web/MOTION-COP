@@ -112,6 +112,53 @@ def tirets(cx, cy, cote, color, k=1.0):
             f'<path d="M{cx} {cy + 40*k:.0f}l{sg*90*k:.0f} {40*k:.0f}"/></g>')
 
 
+# --- Motif de fond DA 2027 : dessins au trait ton sur ton (recréé à la demande du client, déc. 2026) -------
+def _epi():
+    g = "M0 95V-45"
+    for y in (-35, -5, 25, 55):
+        g += f"M0 {y}q-34 -6 -34 -40q30 6 34 40M0 {y}q34 -6 34 -40q-30 6 -34 40"
+    return g + "M0 -45q-16 -22 0 -50q16 28 0 50"
+
+
+DOODLES = {  # tracés dans une boîte de ±100 autour de (0,0), à dessiner en contour seul
+    "baguette": "M-95 -22h190a22 22 0 0 1 0 44h-190a22 22 0 0 1 0 -44ZM-62 -12l16 24M-24 -12l16 24M14 -12l16 24M52 -12l16 24",
+    "croissant": "M-92 28Q-60 -70 0 -72Q60 -70 92 28Q50 -8 0 -8Q-50 -8 -92 28ZM-50 -50l14 44M-17 -68l8 60M17 -68l-8 60M50 -50l-14 44",
+    "toque": "M-55 -8C-98 -18 -82 -76 -40 -60C-30 -96 30 -96 40 -60C82 -76 98 -18 55 -8V62H-55ZM-55 32H55M-20 -8v22M20 -8v22",
+    "cupcake": "M-50 2L-36 78H36L50 2M-20 2l5 76M20 2l-5 76M-60 2C-74 -30 -42 -46 -30 -40C-30 -74 30 -74 30 -40"
+               "C42 -46 74 -30 60 2ZM-10 -74a10 10 0 1 0 20 0a10 10 0 1 0 -20 0",
+    "epi": _epi(),
+    "boule": "M-72 0a72 72 0 1 0 144 0a72 72 0 1 0 -144 0M-44 -16H44M-44 16H44M-16 -44V44M16 -44V44",
+    "cookie": "M-62 0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0M-30 -22a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M14 -30a7 7 0 1 0 14 0"
+              "a7 7 0 1 0 -14 0M-8 8a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M-36 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M22 20a7 7 0 1 0 14 0"
+              "a7 7 0 1 0 -14 0",
+    "gateau": "M-82 48V6L52 -58L82 6V48ZM-82 6H82M-82 27H82M52 -58v-0M30 -66a11 11 0 1 0 22 0a11 11 0 1 0 -22 0",
+    "pain_mie": "M-70 62V-6C-98 -14 -90 -62 -50 -58C-30 -84 30 -84 50 -58C90 -62 98 -14 70 -6V62ZM-40 -20l14 -14M-6 -24l14 -14M28 -20l14 -14",
+}
+
+
+def motif(w, h, couleur="#F2D8BC", pas=330, trait=5, x0=0, y0=0, marge=120, id="MOTIF"):
+    """Fond « dessins de boulangerie au trait », ton sur ton (DA 2027). À poser juste au-dessus du fond.
+
+    couleur : un ton légèrement plus foncé que le fond (crème : #F2D8BC ; sur chocolat_2027 : #45291E).
+    pas : écart entre deux dessins (0,1 mm). Disposition en quinconce, rotations et tailles fixes (pas de hasard).
+    marge : débord autorisé autour de la zone ; mettre -130 pour qu'aucun dessin ne dépasse (zone posée dans la page).
+    """
+    noms, out = list(DOODLES), []
+    rangs, cols = int(h / (pas * 0.85)) + 2, int(w / pas) + 2
+    for r in range(rangs):
+        for c in range(cols):
+            k = (r * 7 + c * 3) % len(noms)
+            x = x0 + c * pas + (pas / 2 if r % 2 else 0) + ((r * 37 + c * 53) % 60 - 30)
+            y = y0 + r * pas * 0.85 + ((r * 29 + c * 71) % 50 - 25)
+            rot = (r * 47 + c * 83) % 50 - 25
+            e = 1.05 + ((r * 13 + c * 17) % 5) * 0.1
+            if not (x0 - marge <= x <= x0 + w + marge and y0 - marge <= y <= y0 + h + marge):
+                continue
+            out.append(f'<path transform="translate({x:.0f} {y:.0f}) rotate({rot}) scale({e:.2f})" d="{DOODLES[noms[k]]}"/>')
+    return (f'<g id="{id}" fill="none" stroke="{couleur}" stroke-width="{trait}" stroke-linecap="round" '
+            f'stroke-linejoin="round">' + "".join(out) + '</g>')
+
+
 def plus(x, y, s=120, color=C["chocolat"]):
     """Croix « + » épaisse (comme sur l'affiche petit-déj)."""
     t = s * 0.3

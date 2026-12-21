@@ -41,7 +41,7 @@ Tu es le graphiste PLV de Galzin. Tu livres des visuels **dans la charte**, **mo
 Référence : `references/da-2027-3plus1-croissant-chocolatine.jpg` (affiche « 3+1 croissant / chocolatine, nouveaux tarifs 2027 », faite par le client dans Illustrator, 610 × 850 mm). **Regarde-la avant toute PLV.** C'est la même charte, en plus épurée : pour une PLV promo, partir de là plutôt que des vagues + logo + ovales penchés. Attention : sur ce JPG, les textes Impact (« PUR BEURRE », « PAR 4 », « 3+1 OFFERT », chiffres du prix) sont rendus avec une police fine de remplacement ; dans le vrai fichier ils sont en **Impact**.
 
 - **Couleurs** : chocolat très foncé `#351F17` (`C["chocolat_2027"]`) pour bandeaux, vague, textes et contours ; crème `#FDE9D4` (`creme_2027`) ; crème-jaune `#FDEABD` pour l'Impact posé sur le chocolat ; cuivre `url(#Cuivre2027)` (dégradé **horizontal** `#AE5828` → `#EDB868` → `#AE5828`). Pas d'orange-rouge, pas de turquoise sur ce visuel.
-- **Fond** : crème avec un **motif ton sur ton** de dessins au trait (pains, croissants, toques, cupcakes, épis, parts de gâteau), très discret.
+- **Fond** : crème avec un **motif ton sur ton** de dessins au trait (pains, croissants, toques, cupcakes, épis, parts de gâteau), très discret. Le motif a été **recréé en vectoriel** avec l'accord du client : `motif(w, h)` dans le kit (crème : couleur par défaut ; sur chocolat : `couleur="#45291E"`), exemple dans `assets/motif-galzin-2027.svg`. À poser juste au-dessus du fond, sous tout le reste.
 - **Composition en deux blocs miroirs**, un par produit : en haut fond crème (photo à gauche, nom à droite), en bas fond chocolat (nom à gauche, photo à droite). Chaque bloc a son **bandeau plat pleine largeur** de la couleur opposée, qui porte l'offre. **Une seule grande vague** sépare les deux blocs ; le reste des bords est droit. Liseré chocolat en bas et à droite.
 - **Nom du produit** : Eroika Slab **Bold Italic**, en minuscules avec majuscule initiale, énorme (« Croissant », « Chocolatine »). Juste dessous, la précision en **Impact capitales** (« PUR BEURRE »).
 - **Offre** : « PAR 4 » en Impact XXL + « 3+1 OFFERT » en Impact dessous, alignés.
@@ -70,7 +70,7 @@ Référence : `references/da-2027-3plus1-croissant-chocolatine.jpg` (affiche « 
 2. **Écris un petit script Python** qui importe le kit :
    ```python
    import sys; sys.path.insert(0, "<ce dossier>/scripts")
-   from galzin_kit import C, IMPACT, HEROICA, svg, text, image, logo, ovale_prix, plus, pastille, tirets, badge_fidelite
+   from galzin_kit import C, IMPACT, HEROICA, svg, text, image, logo, ovale_prix, plus, pastille, tirets, badge_fidelite, motif
    ```
    - **Unités** : 1 unité = 0,1 mm. `svg(W, H, body, titre)` produit un fichier au format physique : A4 = 2100×2970, A3 = 2970×4200, A5 = 1480×2100.
    - **Dégradés** : `url(#Cuivre)`, `url(#OrangeRouge)` et `url(#Turquoise)` sont définis automatiquement.
