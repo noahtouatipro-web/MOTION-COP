@@ -33,10 +33,16 @@ C = {
     "cuivre": "#D89D58",
     "cuivre_fonce": "#8A4A1C",
     "blanc": "#FFFFFF",
+    # --- DA 2027 (relevé sur « 3+1 croissant / chocolatine, nouveaux tarifs 2027 ») : base de toute nouvelle PLV
+    "chocolat_2027": "#351F17",   # bandeaux, vague, textes, contour des ovales (plus sombre que « chocolat »)
+    "creme_2027": "#FDE9D4",      # fond clair (un peu plus pêche que « creme »), texte sur chocolat
+    "creme_jaune_2027": "#FDEABD",  # « PAR 4 / 3+1 OFFERT » en Impact sur bandeau chocolat
+    "cuivre_2027_bord": "#AE5828",
+    "cuivre_2027_centre": "#EDB868",
 }
 
 IMPACT = "Impact"
-HEROICA = "Eroika Slab"  # graisses disponibles : Normal, Bold, Bold Italic
+HEROICA = "Eroika Slab"  # le client a aussi Light Italic, Medium Italic et Bold Italic (vu dans son PDF 2027)
 
 DEFS = f"""
   <defs>
@@ -46,6 +52,11 @@ DEFS = f"""
       <stop offset="0.55" stop-color="{C['cuivre_clair']}"/>
       <stop offset="0.78" stop-color="#C27A3D"/>
       <stop offset="1" stop-color="{C['cuivre_fonce']}"/>
+    </linearGradient>
+    <linearGradient id="Cuivre2027" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{C['cuivre_2027_bord']}"/>
+      <stop offset="0.5" stop-color="{C['cuivre_2027_centre']}"/>
+      <stop offset="1" stop-color="{C['cuivre_2027_bord']}"/>
     </linearGradient>
     <linearGradient id="Turquoise" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3E8F90"/>
