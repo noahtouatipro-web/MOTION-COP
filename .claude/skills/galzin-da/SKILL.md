@@ -91,6 +91,23 @@ Le client va commander beaucoup de PLV et **veut de la variété** : « sois cr�
 4. **Compatibilité Illustrator** : n'utiliser que du SVG simple. **Jamais `paint-order`** (Illustrator l'ignore et le texte devient blanc) : pour un halo, dupliquer le texte en dessous avec un contour blanc. Éviter aussi les filtres SVG, `mix-blend-mode` et les polices web.
 5. **QR code** si besoin : `qrcode` en Python, à dessiner en carrés vectoriels. Le garder court (≥ 0,4 mm par module) et vérifier qu'il se décode.
 
+## Formats des panneaux Aquilux par magasin (suivi du client, déc. 2026)
+
+Source : `affichettes/_kit-galzin/Suivi_Aquilux_Galzin.xlsx` (tableau partagé, les managers le corrigent : **le relire avant chaque campagne**). Dimensions en cm, **largeur × hauteur**. 19 magasins, 21 panneaux.
+
+| Format (L × H) | Panneaux | Magasins |
+|---|---|---|
+| 40 × 60 | 13 | PLR, Tine, Peugeot / Victoire (Millau) ; Pompignane, Carnon, Pignan, Poussan, Baillargues, Pérols, Balaruc, SJV, Maurin, Sabines (Montpellier) |
+| 60 × 80 | 4 | Rodez × 2, Baraqueville × 2 |
+| 30 × 42 | 2 | Lattes, Port Marianne |
+| 40 × 80 | 1 | Verdun |
+| 70 × 26 (paysage) | 1 | Moulin |
+
+- **Œillets** : oui partout en 40 × 60 sauf PLR ; non sur les autres formats. Avec œillets, garder texte et prix à plus de 3 cm des bords et des coins.
+- **Statut « À vérifier »** (déc. 2026) : Moulin, PLR, Tine, Peugeot / Victoire, Verdun. Le rappeler au client avant impression.
+- **Supports complémentaires** selon le magasin : affiches papier (Pompignane 55 × 30,5 ; Carnon 60 × 84 avec flèche vers la droite ; Baillargues stop-trottoir 84 × 59,5 et 43 × 30,5), bâches (Pignan 470 × 80 ; Pérols 420 × 100 ; Port Marianne 300 × 80 en hauteur), adhésifs (Poussan 70 × 150 ; Balaruc 260 × 60 ; SJV 2 × 140 × 210).
+- Une campagne = **5 mises en page** (les proportions diffèrent : 2:3, 3:4, A3, 1:2 et bandeau paysage), pas un simple redimensionnement.
+
 ## Fichiers de la Skill
 
 - `scripts/galzin_kit.py` : couleurs, éléments, `svg()`. Lancé seul, il génère le gabarit A4, la bibliothèque d'éléments et le nuancier `.ase`.
