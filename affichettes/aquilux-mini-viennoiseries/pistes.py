@@ -97,7 +97,25 @@ def piste_c():
           '</g>', prix(3080, 5000, 780), f'<g id="LOGO_MENTIONS">{mention()}</g>']
     return "\n".join(b)
 
+def piste_d():
+    """La cascade : tout le texte à gauche, les 8 minis qui dégringolent à droite, de plus en plus gros."""
+    vague = f"M0 4520 C 800 4270, 1600 4760, 2400 4560 S 3500 4320, {W} 4520 V{H} H0 Z"
+    chute = [(CRO, 3350, 330, 680, 32), (CHO, 2950, 880, 800, -24), (CRO, 3420, 1450, 900, 38), (CHO, 2780, 2050, 1020, -16),
+             (CRO, 3330, 2700, 1150, 22), (CHO, 2760, 3350, 1280, -20), (CRO, 3250, 3980, 1400, 12), (CHO, 2800, 4680, 1550, -8)]
+    b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/>{motif(W, H, pas=420, trait=6)}</g>',
+         f'<g id="VAGUE"><path d="{vague}" fill="{CH}"/></g>',
+         '<g id="PHOTOS">' + "".join(mini(*m) for m in chute) + '</g>',
+         '<g id="TEXTES">',
+         slab(280, 640, "Mini", 500, CH, "start"), slab(280, 1030, "viennoiseries", 275, CH, "start"),
+         text(280, 1330, "PUR BEURRE", 210, CH, anchor="start", spacing=4),
+         text(280, 2330, "LE LOT", 560, CH, anchor="start"), text(280, 2900, "DE 8", 560, CH, anchor="start"),
+         text(280, 3280, "4 MINI CROISSANTS", 175, CH, anchor="start"),
+         text(280, 3510, "+ 4 MINI CHOCOLATINES", 175, CH, anchor="start"),
+         '</g>', prix(1130, 4830, 800),
+         f'<g id="LOGO_MENTIONS">{badge_fidelite(2500, 5420, 1200)}{mention()}</g>']
+    return "\n".join(b)
+
 if __name__ == "__main__":
-    for nom, f in (("a-miroir", piste_a), ("b-couronne", piste_b), ("c-typo", piste_c)):
+    for nom, f in (("a-miroir", piste_a), ("b-couronne", piste_b), ("c-typo", piste_c), ("d-cascade", piste_d)):
         p = HERE / f"galzin-aquilux-mini-viennoiseries-40x60-piste-{nom}.svg"
         p.write_text(svg(W, H, f(), f"Galzin - Aquilux lot de 8 minis - piste {nom}"), encoding="utf-8"); print(p.name)
