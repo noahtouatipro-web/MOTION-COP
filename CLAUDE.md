@@ -103,7 +103,9 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
 - **Cartes TV** : `galzin-carte-pizzas` (30 s), `galzin-carte-sandwichs` (22 s).
 - **Boucle affiches 3e écran** : `galzin-affiches`.
 - **TikTok** : `galzin-fidelite-tiktok` (activer sa carte sur galzin.fr, vraies pages du site sur un
-  ordinateur portable), `galzin-commande` (comment commander, 23 s).
+  ordinateur portable), `galzin-commande` (comment commander, 23 s), `galzin-buches-tiktok` (bûches de Noël
+  avec prix, 28 s, à coller après un face cam ; voix Chloé sur le modèle ElevenLabs `eleven_v4`, animation calée
+  sur la voix via l'objet `V` de `index.html`, pistes refaites par `audio/mixer.py`).
 - **Galette des rois** : `galzin-minions-tiktok` (22 s), `galzin-minions-tv` (15 s) — Galzin × Les Minions.
 - **Divers** : `galzin-outro` (end card), `galzin-beignet-pop` (overlay Halloween).
 - **PLV / print** (`affichettes/`) : petit-déj A5, formule matin A3, pizza de la semaine A3, menus

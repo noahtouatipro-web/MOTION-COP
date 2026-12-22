@@ -113,7 +113,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="20.5" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1080" data-height="1920">
       <svg width="0" height="0" style="position: absolute">
         <defs>
           <linearGradient id="gCuivre" x1="0" y1="0" x2="1" y2="1">
@@ -129,7 +129,7 @@
       </svg>
       <div class="mention" id="mention">Photos non contractuelles</div>
 
-      <!-- ═ SCÈNE 1 : LES TRADITIONS (2,0 → 5,6) ═ -->
+      <!-- ═ SCÈNE 1 : LES TRADITIONS (2,0 → 7,4) ═ -->
       <div class="sc" id="s1">
         <img class="buche tr-img" id="tr1" src="assets/img/tradition-chocolat.png" alt="Bûche tradition chocolat" style="left: 60px; top: 392px" />
         <div class="tr-lab" id="trl1" style="left: 520px; top: 520px"><div class="anton k">Tradition</div><div class="n">Chocolat</div></div>
@@ -143,7 +143,7 @@
         </div>
       </div>
 
-      <!-- ═ SCÈNE 2 : LES CRÉATIONS (5,6 → 13,4) ═ -->
+      <!-- ═ SCÈNE 2 : LES CRÉATIONS (7,4 → 17,7) ═ -->
       <div class="sc" id="s2">
         <div class="cr" id="cr1">
           <img class="buche" src="assets/img/3-chocolats.png" alt="Bûche 3 chocolats" style="top: 560px" />
@@ -211,7 +211,7 @@
         <img class="buche" id="t0h" src="assets/img/coeur-hiver.png" alt="" />
       </div>
 
-      <!-- ═ SCÈNE 3 : LA NOUVEAUTÉ (13,4 → 17,3) ═ -->
+      <!-- ═ SCÈNE 3 : LA NOUVEAUTÉ (17,7 → 22,9) ═ -->
       <div class="sc" id="s3">
         <div class="abs" id="rays"></div>
         <div class="abs" id="halo"></div>
@@ -227,7 +227,12 @@
         </div>
       </div>
 
-      <!-- ═ SCÈNE 4 : FIN (17,3 → 20,5) ═ -->
+      <!-- pistes audio : voix off ElevenLabs, musique (déjà baissée sous la voix), effets -->
+      <audio id="voix" src="audio/voix.wav" data-start="0" data-duration="28" data-track-index="10" data-volume="1"></audio>
+      <audio id="musique" src="audio/musique.wav" data-start="0" data-duration="28" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx" src="audio/sfx.wav" data-start="0" data-duration="28" data-track-index="12" data-volume="1"></audio>
+
+      <!-- ═ SCÈNE 4 : FIN (22,9 → 28) ═ -->
       <div class="sc" id="s4">
         <img class="abs" id="e-logo" src="assets/img/galzin-logo.png" alt="Galzin" />
         <div class="ctr anton" id="e-a">Commandez</div>
@@ -242,26 +247,40 @@
 
     <script>
       // ─────────────────────────────────────────────────────────────────────────────
-      // 0 titre · 2,0 traditions 24,50 € · 5,6 créations 27,50 € (6 bûches, 1,25 s chacune)
-      // 13,4 NOUVEAU bûche pralinée 12,90 € · 17,3 fin (galzin.fr) · durée 20,5 s
+      // Calé sur la voix off (audio/voix.wav, prise A, qui démarre à 0,25 s).
+      // V = moment où chaque élément apparaît, en secondes : c'est ici qu'on recale si la voix change.
       // ─────────────────────────────────────────────────────────────────────────────
+      const V = {
+        prix1: 5.45,                                   // « à 24,50 € »
+        creations: [8.6, 9.5, 10.4, 11.5, 12.4, 13.5], // 3 chocolats · casse-noisette · citron pistache · cœur d'hiver · crème des bois · omelette
+        glacee: 15.15,                                 // « glacée ! »
+        prix2: 16.4,                                   // « Toutes à 27,50 € »
+        finCreations: 17.72,
+        nouveau: 18.12,                                // « Et la petite nouvelle »
+        pralinee: 19.5,                                // « la bûche pralinée »
+        seulement: 20.75,                              // « à seulement »
+        prix3: 21.3,                                   // « 12,90 € »
+        fin: 22.95,                                    // « Commandez vite »
+        url: 23.72,                                    // « galzin.fr »
+        boulangerie: 24.9,                             // « ou directement en boulangerie »
+      };
       const tl = gsap.timeline({ paused: true });
       const BANDEAU = -1580; // le bandeau remonté : il reste 340 px de chocolat + la vague
-      const DUR = 20.5;
+      const DUR = 28;
 
       // flocons (positions fixes, pas de hasard)
       const zone = document.getElementById("flocons");
       let graine = 7;
       const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 40; i++) {
         const f = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         f.setAttribute("viewBox", "0 0 26 26"); f.setAttribute("class", "flocon");
         f.innerHTML = '<g stroke="#f1c680" stroke-width="3" stroke-linecap="round"><path d="M13 2v22M3.5 7.5l19 11M3.5 18.5l19-11"/></g>';
         zone.appendChild(f);
-        const x = 30 + alea() * 1020, y0 = -60 - alea() * 1900, k = 0.6 + alea() * 1.1, v = 150 + alea() * 110;
+        const x = 30 + alea() * 1020, y0 = 1700 - alea() * 4600, k = 0.6 + alea() * 1.1, v = 95 + alea() * 80;
         gsap.set(f, { x, y: y0, scale: k, opacity: 0.2 + alea() * 0.35 });
         tl.to(f, { y: y0 + v * DUR, rotation: 120 + alea() * 240, duration: DUR, ease: "none" }, 0);
-        tl.to(f, { x: x + 40 + alea() * 50, duration: 2.4 + alea() * 1.6, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+        tl.to(f, { x: x + 40 + alea() * 50, duration: 2.4 + alea() * 1.6, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
       }
 
       // étincelles de l'ovale « 12,90 € »
@@ -304,86 +323,83 @@
       tl.set("#s0", { autoAlpha: 0 }, 2.2);
       tl.to("#mention", { autoAlpha: 0.75, duration: 0.3 }, 2.2);
 
-      // ═ SCÈNE 1 : LES TRADITIONS ═
+      // ═ SCÈNE 1 : LES TRADITIONS ═  (« Les traditions : chocolat, vanille, ou café… à 24,50 € »)
       tl.set("#s1", { autoAlpha: 1 }, 2.0);
-      monte("#bt1", 2.12, -40);
-      [["#tr1", "#trl1", -1], ["#tr2", "#trl2", 1], ["#tr3", "#trl3", -1]].forEach(([img, lab, cote], i) => {
-        const t = 2.3 + i * 0.36;
+      monte("#bt1", 2.1, -40);
+      [["#tr1", "#trl1", -1, 3.08], ["#tr2", "#trl2", 1, 3.88], ["#tr3", "#trl3", -1, 4.6]].forEach(([img, lab, cote, t]) => {
         tl.fromTo(img, { autoAlpha: 0, x: cote * 340, rotation: cote * 14, scale: 0.7 }, { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, t);
         tl.fromTo(lab, { autoAlpha: 0, x: -cote * 80 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, t + 0.12);
       });
-      pop("#ov1", 3.5, 0.45, 0.2);
-      tl.to("#ov1", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.45);
-      tl.to(["#tr1", "#tr2", "#tr3"], { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 4.0);
-      tl.to("#s1", { autoAlpha: 0, x: -140, duration: 0.25, ease: "power2.in" }, 5.3);
-      tl.to("#bt1", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, 5.3);
+      pop("#ov1", V.prix1, 0.45, 0.2);
+      tl.to("#ov1", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, V.prix1 + 0.75);
+      tl.to(["#tr1", "#tr2", "#tr3"], { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 5.7);
+      tl.to("#s1", { autoAlpha: 0, x: -140, duration: 0.25, ease: "power2.in" }, 7.2);
+      tl.to("#bt1", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, 7.2);
 
-      // ═ SCÈNE 2 : LES CRÉATIONS (une bûche par seconde, le prix reste) ═
-      tl.set("#s2", { autoAlpha: 1 }, 5.5);
-      monte("#bt2", 5.52, -40);
-      pop("#ov2", 5.62, 0.4, 0.2);
-      tl.fromTo("#pips", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 5.7);
-      tl.fromTo("#pip", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 5.7);
-      const PAS = 1.25, T2 = 5.75; // PAS = durée de chaque création
-      for (let i = 0; i < 6; i++) {
-        const c = "#cr" + (i + 1), t = T2 + i * PAS;
+      // ═ SCÈNE 2 : LES CRÉATIONS ═  (chaque bûche arrive quand la voix la nomme, le prix reste)
+      tl.set("#s2", { autoAlpha: 1 }, 7.4);
+      monte("#bt2", 7.45, -40);
+      pop("#ov2", 7.7, 0.4, 0.2);
+      tl.fromTo("#pips", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 7.8);
+      tl.fromTo("#pip", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 7.8);
+      V.creations.forEach((t, i) => {
+        const c = "#cr" + (i + 1), fin = i < 5 ? V.creations[i + 1] : V.finCreations;
         tl.set(c, { autoAlpha: 1 }, t);
-        tl.fromTo(c + " .buche", { autoAlpha: 0, x: 520, rotation: 10, scale: 0.75 }, { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)", immediateRender: false }, t);
-        tl.fromTo(c + " .n", { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, t + 0.1);
-        tl.fromTo(c + " .s", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, t + 0.18);
-        tl.to(c + " .buche", { scale: 1.04, duration: PAS - 0.5, ease: "none" }, t + 0.34);
+        tl.fromTo(c + " .buche", { autoAlpha: 0, x: 520, rotation: 10, scale: 0.75 }, { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.32, ease: "back.out(1.5)", immediateRender: false }, t);
+        tl.fromTo(c + " .n", { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, t + 0.08);
+        tl.fromTo(c + " .s", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, t + 0.14);
+        tl.to(c + " .buche", { scale: 1.05, duration: fin - t - 0.5, ease: "none" }, t + 0.32);
         if (i > 0) { tl.to("#pip", { x: i * 48, duration: 0.22, ease: "power3.out" }, t); tl.to("#ov2", { scale: 1.07, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + 0.16); }
-        tl.to(c + " .buche", { autoAlpha: 0, x: -520, rotation: -10, scale: 0.8, duration: 0.2, ease: "power2.in" }, t + PAS - 0.16);
-        tl.to([c + " .n", c + " .s"], { autoAlpha: 0, y: -30, duration: 0.14, ease: "power2.in" }, t + PAS - 0.14);
-        tl.set(c, { autoAlpha: 0 }, t + PAS + 0.05);
-      }
-      pop("#glacee", T2 + 5 * PAS + 0.22, 0.3, 0.3);
-      tl.to("#glacee", { autoAlpha: 0, scale: 0.5, duration: 0.14 }, T2 + 6 * PAS - 0.16);
-      tl.to(["#ov2", "#pips", "#pip"], { autoAlpha: 0, duration: 0.18 }, T2 + 6 * PAS - 0.14);
-      tl.to("#bt2", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, T2 + 6 * PAS - 0.16);
-      tl.to("#mention", { autoAlpha: 0, duration: 0.15 }, T2 + 6 * PAS - 0.05);
+        tl.to(c + " .buche", { autoAlpha: 0, x: -520, rotation: -10, scale: 0.8, duration: 0.18, ease: "power2.in" }, fin - 0.16);
+        tl.to([c + " .n", c + " .s"], { autoAlpha: 0, y: -30, duration: 0.14, ease: "power2.in" }, fin - 0.14);
+        tl.set(c, { autoAlpha: 0 }, fin + 0.05);
+      });
+      pop("#glacee", V.glacee, 0.3, 0.3);
+      tl.to("#ov2", { scale: 1.16, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1 }, V.prix2); // « Toutes à 27,50 € »
+      tl.to("#glacee", { autoAlpha: 0, scale: 0.5, duration: 0.14 }, V.finCreations - 0.16);
+      tl.to(["#ov2", "#pips", "#pip"], { autoAlpha: 0, duration: 0.18 }, V.finCreations - 0.14);
+      tl.to("#bt2", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, V.finCreations - 0.16);
+      tl.to("#mention", { autoAlpha: 0, duration: 0.15 }, V.finCreations - 0.05);
 
-      // Les temps des scènes 3 et 4 sont écrits pour PAS = 1 ; D les décale si on change le rythme des créations.
-      const D = 6 * (PAS - 1);
-      ["to", "fromTo", "set"].forEach((m) => { const f = tl[m].bind(tl); tl[m] = (...a) => { if (typeof a[a.length - 1] === "number") a[a.length - 1] += D; return f(...a); }; });
-
-      // ═ SCÈNE 3 : LA NOUVEAUTÉ (le chocolat redescend plein écran) ═
-      tl.to("#band", { y: 0, duration: 0.45, ease: "power3.inOut" }, 11.68);
-      tl.set("#s2", { autoAlpha: 0 }, 12.1);
-      tl.set("#s3", { autoAlpha: 1 }, 11.9);
-      tl.fromTo(["#rays", "#halo"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, 12.15);
-      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: 4.2, ease: "none", immediateRender: false }, 12.0);
-      tl.fromTo("#nv", { autoAlpha: 0, scale: 2.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, 12.08);
-      tl.fromTo("#pral", { autoAlpha: 0, scale: 0.25, rotation: -14, y: 200 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 0.55, ease: "back.out(1.6)", immediateRender: false }, 12.3);
-      tl.to("#pral", { y: -18, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 2 }, 12.9);
-      monte("#nvn", 12.7, 50);
-      monte("#nvs", 12.95, 30);
-      pop("#nvp", 13.25, 0.3, 0.5);
-      monte("#nvq", 13.45, 20, 0.25);
-      pop("#ov3", 13.7, 0.45, 0.1);
+      // ═ SCÈNE 3 : LA NOUVEAUTÉ ═  (« Et la petite nouvelle : la bûche pralinée… à seulement 12,90 € ! »)
+      const N = V.finCreations; // le chocolat redescend plein écran
+      tl.to("#band", { y: 0, duration: 0.45, ease: "power3.inOut" }, N - 0.07);
+      tl.set("#s2", { autoAlpha: 0 }, N + 0.4);
+      tl.set("#s3", { autoAlpha: 1 }, N + 0.15);
+      tl.fromTo(["#rays", "#halo"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, N + 0.4);
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 50, duration: 5.4, ease: "none", immediateRender: false }, N + 0.25);
+      tl.fromTo("#nv", { autoAlpha: 0, scale: 2.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, V.nouveau);
+      tl.fromTo("#pral", { autoAlpha: 0, scale: 0.25, rotation: -14, y: 200 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 0.55, ease: "back.out(1.6)", immediateRender: false }, V.pralinee - 0.15);
+      tl.to("#pral", { y: -18, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 2 }, V.pralinee + 0.45);
+      monte("#nvn", V.pralinee + 0.2, 50);
+      monte("#nvs", V.pralinee + 0.6, 30);
+      pop("#nvp", V.seulement - 0.3, 0.3, 0.5);
+      monte("#nvq", V.seulement, 20, 0.25);
+      pop("#ov3", V.prix3, 0.45, 0.1);
       sparks.forEach((s, i) => {
         const a = (i / sparks.length) * Math.PI * 2;
-        tl.fromTo(s, { autoAlpha: 1, x: 0, y: 0, scale: 0.4, rotation: 0 }, { x: Math.cos(a) * 330, y: Math.sin(a) * 210, scale: 1.3, rotation: 180, duration: 0.6, ease: "power3.out", immediateRender: false }, 13.76);
-        tl.to(s, { autoAlpha: 0, duration: 0.25 }, 14.15 + (i % 3) * 0.05);
+        tl.fromTo(s, { autoAlpha: 1, x: 0, y: 0, scale: 0.4, rotation: 0 }, { x: Math.cos(a) * 330, y: Math.sin(a) * 210, scale: 1.3, rotation: 180, duration: 0.6, ease: "power3.out", immediateRender: false }, V.prix3 + 0.06);
+        tl.to(s, { autoAlpha: 0, duration: 0.25 }, V.prix3 + 0.45 + (i % 3) * 0.05);
       });
-      tl.to("#ov3", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 14.7);
-      tl.to(["#nv", "#pral", "#nvn", "#nvs", "#nvp", "#nvq", "#ov3"], { autoAlpha: 0, y: -90, duration: 0.24, ease: "power2.in", stagger: 0.02 }, 15.55);
-      tl.to(["#rays", "#halo"], { autoAlpha: 0, duration: 0.25 }, 15.55);
+      tl.to("#ov3", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, V.prix3 + 0.8);
+      tl.to(["#nv", "#pral", "#nvn", "#nvs", "#nvp", "#nvq", "#ov3"], { autoAlpha: 0, y: -90, duration: 0.24, ease: "power2.in", stagger: 0.02 }, V.fin - 0.35);
+      tl.to(["#rays", "#halo"], { autoAlpha: 0, duration: 0.25 }, V.fin - 0.35);
 
-      // ═ SCÈNE 4 : FIN ═
-      tl.to("#band", { y: BANDEAU, duration: 0.5, ease: "power3.inOut" }, 15.7);
-      tl.set("#s3", { autoAlpha: 0 }, 15.95);
-      tl.set("#s4", { autoAlpha: 1 }, 15.8);
-      tl.fromTo("#e-logo", { autoAlpha: 0, scale: 0.3, rotation: -25 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 15.95);
-      monte("#e-a", 16.15, 60);
-      monte("#e-b", 16.3, 60);
-      pop("#e-url", 16.6, 0.4, 0.4);
-      monte("#e-c", 16.85, 30);
-      tl.fromTo("#e1", { autoAlpha: 0, x: -300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 17.0);
-      tl.fromTo("#e3", { autoAlpha: 0, x: 300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 17.08);
-      tl.fromTo("#e2", { autoAlpha: 0, y: 200, scale: 0.5 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 17.16);
-      tl.to("#mention", { autoAlpha: 0.75, duration: 0.3 }, 16.4);
-      tl.to("#e-url", { scale: 1.07, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 17.9);
+      // ═ SCÈNE 4 : FIN ═  (« Commandez vite sur galzin.fr, ou directement en boulangerie. »)
+      const F = V.fin;
+      tl.to("#band", { y: BANDEAU, duration: 0.5, ease: "power3.inOut" }, F - 0.2);
+      tl.set("#s3", { autoAlpha: 0 }, F + 0.05);
+      tl.set("#s4", { autoAlpha: 1 }, F - 0.1);
+      tl.fromTo("#e-logo", { autoAlpha: 0, scale: 0.3, rotation: -25 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, F);
+      monte("#e-a", F + 0.08, 60);
+      monte("#e-b", F + 0.25, 60);
+      pop("#e-url", V.url, 0.4, 0.4);
+      tl.to("#mention", { autoAlpha: 0.75, duration: 0.3 }, F + 0.6);
+      monte("#e-c", V.boulangerie, 30);
+      tl.fromTo("#e1", { autoAlpha: 0, x: -300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, V.boulangerie + 0.25);
+      tl.fromTo("#e3", { autoAlpha: 0, x: 300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, V.boulangerie + 0.33);
+      tl.fromTo("#e2", { autoAlpha: 0, y: 200, scale: 0.5 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, V.boulangerie + 0.41);
+      tl.to("#e-url", { scale: 1.07, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.6);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

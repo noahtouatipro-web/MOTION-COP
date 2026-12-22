@@ -1,0 +1,1882 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 303 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/MOTION-COP/videos/galzin-buches-tiktok/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 28,
+    "infoCount": 8,
+    "findings": [
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(9)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 940.665,
+          "y": 3657.7850000000003,
+          "width": 53.99,
+          "height": 53.99
+        },
+        "rect": {
+          "left": 940.665,
+          "top": 3657.7850000000003,
+          "right": 994.655,
+          "bottom": 3711.775,
+          "width": 53.99,
+          "height": 53.99
+        },
+        "message": "Rotating element's bounding-box center drifts 3854px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(13)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 922.8149999999999,
+          "y": 2281.7149999999997,
+          "width": 44.89,
+          "height": 44.89
+        },
+        "rect": {
+          "left": 922.8149999999999,
+          "top": 2281.7149999999997,
+          "right": 967.705,
+          "bottom": 2326.605,
+          "width": 44.89,
+          "height": 44.89
+        },
+        "message": "Rotating element's bounding-box center drifts 4431px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(19)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 915.78,
+          "y": 2511.6,
+          "width": 62.02,
+          "height": 62.02
+        },
+        "rect": {
+          "left": 915.78,
+          "top": 2511.6,
+          "right": 977.8,
+          "bottom": 2573.6200000000003,
+          "width": 62.02,
+          "height": 62.02
+        },
+        "message": "Rotating element's bounding-box center drifts 4529px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(22)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 691.8100000000001,
+          "y": 775.9300000000001,
+          "width": 56.52,
+          "height": 56.52
+        },
+        "rect": {
+          "left": 691.8100000000001,
+          "top": 775.9300000000001,
+          "right": 748.33,
+          "bottom": 832.45,
+          "width": 56.52,
+          "height": 56.52
+        },
+        "message": "Rotating element's bounding-box center drifts 2933px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(26)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 871.3149999999999,
+          "y": 1653.125,
+          "width": 58.13,
+          "height": 58.13
+        },
+        "rect": {
+          "left": 871.3149999999999,
+          "top": 1653.125,
+          "right": 929.445,
+          "bottom": 1711.255,
+          "width": 58.13,
+          "height": 58.13
+        },
+        "message": "Rotating element's bounding-box center drifts 3951px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(35)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 846.0300000000001,
+          "y": 2484.6,
+          "width": 55.1,
+          "height": 55.1
+        },
+        "rect": {
+          "left": 846.0300000000001,
+          "top": 2484.6,
+          "right": 901.13,
+          "bottom": 2539.7000000000003,
+          "width": 55.1,
+          "height": 55.1
+        },
+        "message": "Rotating element's bounding-box center drifts 4601px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(37)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 228.71,
+          "y": 3480.1,
+          "width": 54.26,
+          "height": 54.26
+        },
+        "rect": {
+          "left": 228.71,
+          "top": 3480.1,
+          "right": 282.97,
+          "bottom": 3534.36,
+          "width": 54.26,
+          "height": 54.26
+        },
+        "message": "Rotating element's bounding-box center drifts 2731px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 27.967,
+        "selector": "#flocons > svg:nth-of-type(38)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 641.79,
+          "y": 3570.55,
+          "width": 43.74,
+          "height": 43.74
+        },
+        "rect": {
+          "left": 641.79,
+          "top": 3570.55,
+          "right": 685.53,
+          "bottom": 3614.29,
+          "width": 43.74,
+          "height": 43.74
+        },
+        "message": "Rotating element's bounding-box center drifts 3703px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 27.967,
+        "lastSeen": 27.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.967
+        ]
+      },
+      {
+        "selector": "#t0a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 136.92,
+          "y": 346,
+          "width": 806.14,
+          "height": 271
+        },
+        "time": 1.556,
+        "rect": {
+          "left": 136.92,
+          "top": 346,
+          "right": 943.06,
+          "bottom": 617,
+          "width": 806.14,
+          "height": 271
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Nos bûches",
+        "message": "<div> \"Nos bûches\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.556,
+        "lastSeen": 1.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.556
+        ]
+      },
+      {
+        "selector": "#t0b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 173.42,
+          "y": 547,
+          "width": 733.16,
+          "height": 376
+        },
+        "time": 1.556,
+        "rect": {
+          "left": 173.42,
+          "top": 547,
+          "right": 906.58,
+          "bottom": 923,
+          "width": 733.16,
+          "height": 376
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "de Noël",
+        "message": "<div> \"de Noël\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.556,
+        "lastSeen": 1.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.556
+        ]
+      },
+      {
+        "selector": "#t0c",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 272.72,
+          "y": 890,
+          "width": 534.55,
+          "height": 79
+        },
+        "time": 1.556,
+        "rect": {
+          "left": 272.72,
+          "top": 890,
+          "right": 807.27,
+          "bottom": 969,
+          "width": 534.55,
+          "height": 79
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Il est encore temps !",
+        "message": "<div> \"Il est encore temps !\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.556,
+        "lastSeen": 1.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.556
+        ]
+      },
+      {
+        "selector": "#mention",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 379.88,
+          "y": 1592,
+          "width": 320.25,
+          "height": 36
+        },
+        "time": 4.667,
+        "rect": {
+          "left": 379.88,
+          "top": 1592,
+          "right": 700.13,
+          "bottom": 1628,
+          "width": 320.25,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Photos non contractuelles",
+        "message": "<div> \"Photos non contractuelles\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.667,
+        "lastSeen": 27.967,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          4.667,
+          7.778,
+          10.889,
+          14,
+          17.111,
+          26.444,
+          27.967
+        ]
+      },
+      {
+        "selector": "#trl1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 520,
+          "y": 549,
+          "width": 408.83,
+          "height": 125
+        },
+        "time": 4.667,
+        "rect": {
+          "left": 520,
+          "top": 549,
+          "right": 928.83,
+          "bottom": 674,
+          "width": 408.83,
+          "height": 125
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Chocolat",
+        "message": "<div> \"Chocolat\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.667,
+        "lastSeen": 4.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.667
+        ]
+      },
+      {
+        "selector": "#bt1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160.09,
+          "y": 117,
+          "width": 759.8,
+          "height": 198
+        },
+        "time": 4.667,
+        "rect": {
+          "left": 160.09,
+          "top": 117,
+          "right": 919.89,
+          "bottom": 315,
+          "width": 759.8,
+          "height": 198
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Les Traditions",
+        "message": "<div> \"Les Traditions\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.667,
+        "lastSeen": 4.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.667
+        ]
+      },
+      {
+        "selector": "#bt1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 326.09,
+          "y": 285,
+          "width": 427.82,
+          "height": 62
+        },
+        "time": 4.667,
+        "rect": {
+          "left": 326.09,
+          "top": 285,
+          "right": 753.91,
+          "bottom": 347,
+          "width": 427.82,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "à la crème au beurre",
+        "message": "<div> \"à la crème au beurre\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.667,
+        "lastSeen": 4.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.667
+        ]
+      },
+      {
+        "selector": "#bt2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176.58,
+          "y": 117,
+          "width": 726.83,
+          "height": 198
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 176.58,
+          "top": 117,
+          "right": 903.41,
+          "bottom": 315,
+          "width": 726.83,
+          "height": 198
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Les Créations",
+        "message": "<div> \"Les Créations\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 17.111,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10.889,
+          14,
+          17.111
+        ]
+      },
+      {
+        "selector": "#bt2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 320.84,
+          "y": 285,
+          "width": 438.32,
+          "height": 62
+        },
+        "time": 7.778,
+        "rect": {
+          "left": 320.84,
+          "top": 285,
+          "right": 759.16,
+          "bottom": 347,
+          "width": 438.32,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "pour 6 à 8 personnes",
+        "message": "<div> \"pour 6 à 8 personnes\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.778,
+        "lastSeen": 17.111,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          7.778,
+          10.889,
+          14,
+          17.111
+        ]
+      },
+      {
+        "selector": "#cr3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 175.36,
+          "y": 1157,
+          "width": 729.28,
+          "height": 127
+        },
+        "time": 10.889,
+        "rect": {
+          "left": 175.36,
+          "top": 1157,
+          "right": 904.64,
+          "bottom": 1284,
+          "width": 729.28,
+          "height": 127
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Citron Pistache",
+        "message": "<div> \"Citron Pistache\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.889,
+        "lastSeen": 10.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.889
+        ]
+      },
+      {
+        "selector": "#cr3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.42,
+          "y": 1296,
+          "width": 681.16,
+          "height": 60
+        },
+        "time": 10.889,
+        "rect": {
+          "left": 199.42,
+          "top": 1296,
+          "right": 880.58,
+          "bottom": 1356,
+          "width": 681.16,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "mousse citron · crémeux pistache",
+        "message": "<div> \"mousse citron · crémeux pistache\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.889,
+        "lastSeen": 10.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.889
+        ]
+      },
+      {
+        "selector": "#ov2 > div:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 108.91,
+          "y": 458.81,
+          "width": 278.66,
+          "height": 168.14
+        },
+        "time": 10.889,
+        "rect": {
+          "left": 108.91,
+          "top": 458.81,
+          "right": 387.57,
+          "bottom": 626.95,
+          "width": 278.66,
+          "height": 168.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "27,50",
+        "message": "<div> \"27,50\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.889,
+        "lastSeen": 17.111,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          10.889,
+          14,
+          17.111
+        ]
+      },
+      {
+        "selector": "div.ctr.n > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 265.81,
+          "y": 1214,
+          "width": 548.36,
+          "height": 116
+        },
+        "time": 14,
+        "rect": {
+          "left": 265.81,
+          "top": 1214,
+          "right": 814.17,
+          "bottom": 1330,
+          "width": 548.36,
+          "height": 116
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Norvégienne",
+        "message": "<span> \"Norvégienne\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14,
+        "lastSeen": 17.111,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14,
+          17.111
+        ]
+      },
+      {
+        "selector": "#cr6 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.14,
+          "y": 1336,
+          "width": 631.7,
+          "height": 60
+        },
+        "time": 14,
+        "rect": {
+          "left": 224.14,
+          "top": 1336,
+          "right": 855.84,
+          "bottom": 1396,
+          "width": 631.7,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "glace vanille · sorbet framboise",
+        "message": "<div> \"glace vanille · sorbet framboise\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14,
+        "lastSeen": 17.111,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14,
+          17.111
+        ]
+      },
+      {
+        "selector": "#nv",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 261.33,
+          "y": 157.38,
+          "width": 557.34,
+          "height": 275.24
+        },
+        "time": 20.222,
+        "rect": {
+          "left": 261.33,
+          "top": 157.38,
+          "right": 818.67,
+          "bottom": 432.62,
+          "width": 557.34,
+          "height": 275.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Nouveau",
+        "message": "<div> \"Nouveau\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.222,
+        "lastSeen": 20.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.222
+        ]
+      },
+      {
+        "selector": "#nvn",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 116.5,
+          "y": 1105,
+          "width": 846.98,
+          "height": 154
+        },
+        "time": 20.222,
+        "rect": {
+          "left": 116.5,
+          "top": 1105,
+          "right": 963.48,
+          "bottom": 1259,
+          "width": 846.98,
+          "height": 154
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Bûche Pralinée",
+        "message": "<div> \"Bûche Pralinée\" is outside the safe area: TikTok (left and right edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.222,
+        "lastSeen": 20.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.222
+        ]
+      },
+      {
+        "selector": "#nvs",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 173.83,
+          "y": 1269.81,
+          "width": 732.33,
+          "height": 55
+        },
+        "time": 20.222,
+        "rect": {
+          "left": 173.83,
+          "top": 1269.81,
+          "right": 906.16,
+          "bottom": 1324.81,
+          "width": 732.33,
+          "height": 55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "génoise roulée · crème légère au praliné",
+        "message": "<div> \"génoise roulée · crème légère au praliné\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.222,
+        "lastSeen": 20.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.222
+        ]
+      },
+      {
+        "selector": "#e-a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 140.91,
+          "y": 557.16,
+          "width": 798.17,
+          "height": 253
+        },
+        "time": 23.333,
+        "rect": {
+          "left": 140.91,
+          "top": 557.16,
+          "right": 939.08,
+          "bottom": 810.16,
+          "width": 798.17,
+          "height": 253
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Commandez",
+        "message": "<div> \"Commandez\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.333,
+        "lastSeen": 27.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.333,
+          26.444,
+          27.967
+        ]
+      },
+      {
+        "selector": "#e-b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.91,
+          "y": 778.62,
+          "width": 808.17,
+          "height": 253
+        },
+        "time": 23.333,
+        "rect": {
+          "left": 135.91,
+          "top": 778.62,
+          "right": 944.08,
+          "bottom": 1031.62,
+          "width": 808.17,
+          "height": 253
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "votre bûche",
+        "message": "<div> \"votre bûche\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.333,
+        "lastSeen": 27.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.333,
+          26.444,
+          27.967
+        ]
+      },
+      {
+        "selector": "#e-c",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 179.2,
+          "y": 1182,
+          "width": 721.6,
+          "height": 70
+        },
+        "time": 26.444,
+        "rect": {
+          "left": 179.2,
+          "top": 1182,
+          "right": 900.8,
+          "bottom": 1252,
+          "width": 721.6,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ou directement en boulangerie",
+        "message": "<div> \"ou directement en boulangerie\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.444,
+        "lastSeen": 27.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.444,
+          27.967
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 1.556,
+        "selector": "#t0a",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 136.92,
+          "top": 346,
+          "right": 943.06,
+          "bottom": 617,
+          "width": 806.14,
+          "height": 271
+        },
+        "containerSelector": "#t0b > span:nth-of-type(1)",
+        "text": "Nos bûches",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.3,
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 136.92,
+          "y": 346,
+          "width": 806.14,
+          "height": 271
+        },
+        "firstSeen": 1.556,
+        "lastSeen": 1.556,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.556
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 4.667,
+        "selector": "#bt1 > div:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 326.09,
+          "top": 285,
+          "right": 753.91,
+          "bottom": 347,
+          "width": 427.82,
+          "height": 62
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(38) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "à la crème au beurre",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 617.24,
+          "top": 314.03,
+          "right": 642.93,
+          "bottom": 339.96,
+          "width": 25.69,
+          "height": 25.92
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 326.09,
+          "y": 285,
+          "width": 427.82,
+          "height": 62
+        },
+        "firstSeen": 4.667,
+        "lastSeen": 4.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.667
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 7.778,
+        "selector": "#bt2 > div:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 320.84,
+          "top": 285,
+          "right": 759.16,
+          "bottom": 347,
+          "width": 438.32,
+          "height": 62
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(24) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "pour 6 à 8 personnes",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 625.06,
+          "top": 332.13,
+          "right": 648.58,
+          "bottom": 355.72,
+          "width": 23.52,
+          "height": 23.59
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 320.84,
+          "y": 285,
+          "width": 438.32,
+          "height": 62
+        },
+        "firstSeen": 7.778,
+        "lastSeen": 7.778,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.778
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 10.889,
+        "selector": "#cr3 > div:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 175.36,
+          "top": 1157,
+          "right": 904.64,
+          "bottom": 1284,
+          "width": 729.28,
+          "height": 127
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(38) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "Citron Pistache",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 617.28,
+          "top": 1184.6,
+          "right": 641.68,
+          "bottom": 1209.74,
+          "width": 24.4,
+          "height": 25.15
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 175.36,
+          "y": 1157,
+          "width": 729.28,
+          "height": 127
+        },
+        "firstSeen": 10.889,
+        "lastSeen": 10.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.889
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 10.889,
+        "selector": "#cr3 > div:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 199.42,
+          "top": 1296,
+          "right": 880.58,
+          "bottom": 1356,
+          "width": 681.16,
+          "height": 60
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(34) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "mousse citron · crémeux pistache",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 457.67,
+          "top": 1297.02,
+          "right": 476.82,
+          "bottom": 1315.8,
+          "width": 19.15,
+          "height": 18.78
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.42,
+          "y": 1296,
+          "width": 681.16,
+          "height": 60
+        },
+        "firstSeen": 10.889,
+        "lastSeen": 10.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.889
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 14,
+        "selector": "div.ctr.n > span:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 265.81,
+          "top": 1214,
+          "right": 814.17,
+          "bottom": 1330,
+          "width": 548.36,
+          "height": 116
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(2) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "Norvégienne",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 805.96,
+          "top": 1248.35,
+          "right": 828.25,
+          "bottom": 1270.84,
+          "width": 22.29,
+          "height": 22.49
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 265.81,
+          "y": 1214,
+          "width": 548.36,
+          "height": 116
+        },
+        "firstSeen": 14,
+        "lastSeen": 14,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 20.222,
+        "selector": "#nvn",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 116.5,
+          "top": 1105,
+          "right": 963.48,
+          "bottom": 1259,
+          "width": 846.98,
+          "height": 154
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(19) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "Bûche Pralinée",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 943.13,
+          "top": 1203.18,
+          "right": 970.65,
+          "bottom": 1229.25,
+          "width": 27.51,
+          "height": 26.07
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 116.5,
+          "y": 1105,
+          "width": 846.98,
+          "height": 154
+        },
+        "firstSeen": 20.222,
+        "lastSeen": 20.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.222
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 26.444,
+        "selector": "#e-a",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 140.91,
+          "top": 557,
+          "right": 939.08,
+          "bottom": 810,
+          "width": 798.17,
+          "height": 253
+        },
+        "containerSelector": "#flocons > svg:nth-of-type(22) > g:nth-of-type(1) > path:nth-of-type(1)",
+        "text": "Commandez",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 675.04,
+          "top": 625.95,
+          "right": 701.43,
+          "bottom": 650.21,
+          "width": 26.39,
+          "height": 24.26
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 140.91,
+          "y": 557,
+          "width": 798.17,
+          "height": 253
+        },
+        "firstSeen": 26.444,
+        "lastSeen": 26.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.444
+        ]
+      }
+    ],
+    "duration": 28,
+    "samples": [
+      1.556,
+      4.667,
+      7.778,
+      10.889,
+      14,
+      17.111,
+      20.222,
+      23.333,
+      26.444,
+      27.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 36,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.556,
+      7.778,
+      14,
+      20.222,
+      26.444
+    ],
+    "checked": 18,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"noir · lait · blanc\" (3 words) is on screen 0.70 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "noir · lait · blanc",
+        "selector": "#cr1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 377.22,
+          "y": 1297.49,
+          "width": 325.55999999999995,
+          "height": 60
+        },
+        "time": 8.805,
+        "words": 3,
+        "seconds": 0.695,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 8.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.875,
+            "opacity": 0.95,
+            "heightPx": 60
+          },
+          {
+            "time": 9,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 9.125,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 9.25,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 9.375,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 9.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"vanille · praliné · noisette\" (3 words) is on screen 0.70 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "vanille · praliné · noisette",
+        "selector": "#cr2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 284.5,
+          "y": 1300.18,
+          "width": 511,
+          "height": 60
+        },
+        "time": 9.703,
+        "words": 3,
+        "seconds": 0.703,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 9.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.75,
+            "opacity": 0.86,
+            "heightPx": 60
+          },
+          {
+            "time": 9.875,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10.125,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10.25,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10.375,
+            "opacity": 0.56,
+            "heightPx": 60
+          },
+          {
+            "time": 10.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"mousse citron · crémeux pistache\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "mousse citron · crémeux pistache",
+        "selector": "#cr3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.42,
+          "y": 1305.49,
+          "width": 681.16,
+          "height": 60
+        },
+        "time": 10.602,
+        "words": 4,
+        "seconds": 0.898,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 10.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.625,
+            "opacity": 0.68,
+            "heightPx": 60
+          },
+          {
+            "time": 10.75,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10.875,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.125,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.25,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.375,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"fruits rouges · vanille · popcorn\" (4 words) is on screen 0.70 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "fruits rouges · vanille · popcorn",
+        "selector": "#cr4 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 226.52,
+          "y": 1300.18,
+          "width": 626.95,
+          "height": 60
+        },
+        "time": 11.703,
+        "words": 4,
+        "seconds": 0.703,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 11.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.75,
+            "opacity": 0.86,
+            "heightPx": 60
+          },
+          {
+            "time": 11.875,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.125,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.25,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.375,
+            "opacity": 0.56,
+            "heightPx": 60
+          },
+          {
+            "time": 12.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Crème des Bois\" (3 words) is on screen 0.96 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Crème des Bois",
+        "selector": "#cr5 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 184.05,
+          "y": 1159.88,
+          "width": 711.9000000000001,
+          "height": 127
+        },
+        "time": 12.539,
+        "words": 3,
+        "seconds": 0.961,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.5,
+            "opacity": 0.29,
+            "heightPx": 127
+          },
+          {
+            "time": 12.625,
+            "opacity": 0.94,
+            "heightPx": 127
+          },
+          {
+            "time": 12.75,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 12.875,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 13,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 13.125,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 13.25,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 13.375,
+            "opacity": 1,
+            "heightPx": 127
+          },
+          {
+            "time": 13.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"marron · vanille · myrtille\" (3 words) is on screen 0.90 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "marron · vanille · myrtille",
+        "selector": "#cr5 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 284.92,
+          "y": 1305.49,
+          "width": 510.16,
+          "height": 60
+        },
+        "time": 12.602,
+        "words": 3,
+        "seconds": 0.898,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 12.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.625,
+            "opacity": 0.68,
+            "heightPx": 60
+          },
+          {
+            "time": 12.75,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 12.875,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.125,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.25,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.375,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 13.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 224
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
