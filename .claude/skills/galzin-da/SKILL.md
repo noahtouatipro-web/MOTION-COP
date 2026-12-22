@@ -150,3 +150,9 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
 - **Eroika Slab est environ 15 % plus large que la police d'aperçu (Zilla Slab)** : pour un texte long coupé en lignes à la main (carte, menu), compter 20 % de marge sur la largeur estimée, sinon ça déborde dans Illustrator (constaté par le client, déc. 2026).
 - **Deux plans de travail** : joindre un script `.jsx` (modèle : `affichettes/carte-style-bouillon/2-plans-de-travail.jsx`) qui convertit les rectangles `plan-recto` / `plan-verso` en plans de travail.
 - **Fermeture d'une partie d'un site** (ex. le restaurant de Fabrègues ferme pour les fêtes, déc. 2026) : toujours écrire en gros ce qui **reste ouvert** (« La boulangerie reste ouverte ! ») et garder l'humour sur la partie qui ferme (cuisine, plats), pas sur des produits de boulangerie (galette…), sinon le client croit que tout est fermé.
+
+## Épiphanie (retours de Noah, déc. 2026)
+
+- **Royaume** (brioche des rois) : **jamais de fèves Minions dessus** — les fèves Minions ne sont que dans les galettes.
+- Offre « cidre offert » : la **bouteille doit être en grand et au premier plan**, devant le produit, pas cachée derrière.
+- Livrer tous les SVG d'une campagne regroupés dans un seul zip pour qu'il les ouvre et les assemble dans Illustrator.

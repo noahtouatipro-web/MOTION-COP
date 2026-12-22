@@ -137,22 +137,24 @@ def deux_galettes():
     return "\n".join(b)
 
 def royaume_cidre():
-    """À l'achat d'un royaume, une bouteille de cidre offerte : le royaume en héros, la bouteille derrière, à droite."""
+    """À l'achat d'un royaume, une bouteille de cidre offerte : la bouteille en grand au premier plan, devant le royaume.
+    Pas de fèves Minions ici : elles ne sont que dans les galettes."""
     courbe = f"M0 800 C 330 930, 820 640, {W} 760 V{H} H0 Z"
     titre = "CIDRE OFFERT !"
     corps = impact_ajuste(titre, W - 200)
     yt = 250 + corps * 0.82
     b = [fond(courbe),
-         '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1250, 1690, 190, 40), ombre(610, 1700, 700, 95),
-         image(IMG / "cidre-val-de-rance.png", 1105, 660, 285, 1040, 1000, id="cidre"),
-         image(IMG / "royaume.png", -70, 880, 1370, 880, 1400, id="royaume"),
-         feve(9, 960, 1000, 235, 4), feve(3, 420, 985, 225, -4), '</g><g id="TEXTES">',
-         slab(W / 2, 200, "Pour l'Épiphanie, chez Galzin…", 92, CH),
+         '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(560, 1640, 640, 90),
+         image(IMG / "royaume.png", -90, 900, 1240, 800, 1400, id="royaume"), ombre(1215, 1965, 230, 45, 0.6),
+         image(IMG / "cidre-val-de-rance.png", 1040, 625, 350, 1360, 1000, id="cidre"), '</g>',
+         '<g id="PICTOS">' + eclat(900, 900, 200, rot=-8) + '</g>',
+         '<g transform="rotate(-8 900 900)">' + text(900, 895, "OFFERTE", 62, CH) + slab(900, 945, "la bouteille", 34, CH) + '</g>',
+         '<g id="TEXTES">', slab(W / 2, 200, "Pour l'Épiphanie, chez Galzin…", 92, CH),
          text(W / 2, yt, titre, corps, CH),
          slab(W / 2, yt + 105, "pour l'achat d'un royaume", 66, CH),
-         slab(W / 2, yt + 180, "Brioche des rois aux fruits confits, 400 g", 50, CH),
-         '</g><g id="PRIX">', ovale_prix(1080, 1850, 330, 145, "19,90€", size=135, rot=-5),
-         slab(120, 1835, "Le royaume + la bouteille", 54, CR, "start"), slab(120, 1905, "de cidre offerte", 54, CR, "start"), '</g>',
+         slab(640, yt + 180, "Brioche des rois aux fruits confits, 400 g", 50, CH),
+         '</g><g id="PRIX">', ovale_prix(760, 1855, 285, 130, "19,90€", size=118, rot=-5),
+         slab(80, 1835, "Le royaume", 52, CR, "start"), slab(80, 1900, "+ le cidre offert", 52, CR, "start"), '</g>',
          f'<g id="LOGO_MENTIONS">{logo(55, 610, 250)}{pied(alcool=True)}</g>']
     return "\n".join(b)
 
