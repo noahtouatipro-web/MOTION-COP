@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Polices de remplacement de la charte : Anton = Impact, Zilla Slab = Eroika Slab */
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Zilla Slab";
+        src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Zilla Slab";
+        src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2");
+        font-weight: 700;
+        font-style: italic;
+      }
+      /* THEME — charte Galzin */
+      :root {
+        --chocolat: #5c2e15;
+        --chocolat-fonce: #3b1f0e;
+        --creme: #fdf0e2;
+        --caramel: #c58243;
+        --cuivre-clair: #f1c680;
+        --jaune-odp: #f6b13a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--chocolat);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: "Zilla Slab", serif;
+        font-weight: 700;
+        color: var(--creme);
+      }
+
+      /* ── Visuel ODP : scène en pixels source (1400 x 1400), affichée à 1080 px de haut ── */
+      #visuel {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1660px;
+        height: 1400px;
+        transform: scale(0.7714286);
+        transform-origin: 0 0;
+      }
+      #visuel img,
+      #visuel .bloc {
+        position: absolute;
+        display: block;
+      }
+      #fond {
+        left: 0;
+        top: 0;
+        width: 1660px;
+        height: 1400px;
+      }
+      #couronne-g {
+        left: 213px;
+        top: 213px;
+        width: 986px;
+        height: 658px;
+      }
+      #couronne {
+        left: 0;
+        top: 0;
+        width: 986px;
+        height: 658px;
+      }
+      #reflet-masque {
+        left: 0;
+        top: 0;
+        width: 986px;
+        height: 658px;
+        overflow: hidden;
+        -webkit-mask-image: url("assets/img/odp-couronne-masque.png");
+        mask-image: url("assets/img/odp-couronne-masque.png");
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+      }
+      #reflet {
+        left: 0;
+        top: -20%;
+        width: 17%;
+        height: 140%;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+      }
+      .etoile {
+        position: absolute;
+        display: block;
+      }
+      .etoile svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #pompier { left: 8px; top: 306px; width: 317px; height: 774px; }
+      #boulangere { left: 1059px; top: 464px; width: 341px; height: 609px; }
+      #etiquette { left: 105px; top: 0; width: 322px; height: 315px; }
+      #l1 { left: 440px; top: 29px; width: 869px; height: 128px; }
+      #l2 { left: 831px; top: 119px; width: 68px; height: 63px; }
+      #l3 { left: 509px; top: 155px; width: 688px; height: 121px; }
+      #l4 { left: 423px; top: 833px; width: 604px; height: 104px; }
+      #l5 { left: 339px; top: 924px; width: 793px; height: 127px; }
+      #l6 { left: 223px; top: 1022px; width: 994px; height: 115px; }
+
+      /* ── Panneau Galzin (chocolat ondulé) ── */
+      #panneau {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      #contenu {
+        position: absolute;
+        left: 1200px;
+        top: 0;
+        width: 700px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      #logo {
+        display: block;
+        width: 140px;
+        height: 140px;
+        margin-top: 22px;
+      }
+      .titre {
+        display: block;
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+        font-size: 114px;
+        line-height: 114px;
+        letter-spacing: 1px;
+        color: var(--creme);
+        white-space: nowrap;
+      }
+      #t1 { margin-top: 20px; }
+      #accroche {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 20px;
+        font-style: italic;
+        font-size: 46px;
+        line-height: 54px;
+        color: var(--cuivre-clair);
+        white-space: nowrap;
+      }
+      #accroche svg {
+        display: block;
+        width: 44px;
+        height: 44px;
+        flex: none;
+      }
+      .ligne {
+        display: block;
+        font-size: 44px;
+        line-height: 50px;
+        white-space: nowrap;
+      }
+      #c1 { margin-top: 28px; }
+      #c2 {
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+        font-size: 96px;
+        line-height: 108px;
+        letter-spacing: 1px;
+        color: var(--cuivre-clair);
+      }
+      #pilule-g {
+        display: block;
+        margin-top: 22px;
+        transform: rotate(-4deg);
+      }
+      #pilule {
+        display: block;
+        padding: 6px 52px 10px;
+        border: 6px solid var(--creme);
+        border-radius: 90px;
+        background: linear-gradient(100deg, #e8721d 0%, #e30f20 100%);
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+        font-size: 100px;
+        line-height: 112px;
+        letter-spacing: 1px;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+      #benef {
+        margin-top: 24px;
+        font-size: 38px;
+        line-height: 44px;
+      }
+      .partenaire {
+        display: block;
+        font-style: italic;
+        font-size: 28px;
+        line-height: 33px;
+        color: var(--cuivre-clair);
+        white-space: nowrap;
+      }
+      #p1 { margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Visuel officiel ODP découpé en calques (assets/img/odp-*.png) -->
+      <div id="visuel">
+        <img id="fond" src="assets/img/odp-fond.png" alt="" />
+        <div id="couronne-g" class="bloc">
+          <img id="couronne" src="assets/img/odp-couronne.png" alt="" />
+          <div id="reflet-masque" class="bloc"><div id="reflet" class="bloc" data-layout-allow-overflow></div></div>
+        </div>
+        <div id="etoiles" class="bloc"></div>
+        <img id="boulangere" data-layout-allow-overflow src="assets/img/odp-boulangere.png" alt="" />
+        <img id="pompier" data-layout-allow-overflow src="assets/img/odp-pompier.png" alt="" />
+        <img id="etiquette" data-layout-allow-overflow src="assets/img/odp-etiquette.png" alt="" />
+        <img id="l1" src="assets/img/odp-l1.png" alt="1 galette achetée" />
+        <img id="l2" src="assets/img/odp-l2.png" alt="=" />
+        <img id="l3" src="assets/img/odp-l3.png" alt="1 € pour l'ODP" />
+        <img id="l4" src="assets/img/odp-l4.png" alt="Soutenez les" />
+        <img id="l5" src="assets/img/odp-l5.png" alt="1 785 orphelins" />
+        <img id="l6" src="assets/img/odp-l6.png" alt="de sapeurs-pompiers" />
+      </div>
+
+      <!-- Panneau Galzin -->
+      <svg id="panneau" viewBox="0 0 1920 1080" aria-hidden="true">
+        <path fill="#5c2e15" d="M1920 0H1170C1235 190 1105 370 1150 590C1190 780 1175 950 1120 1080H1920Z" />
+        <path fill="#3b1f0e" fill-opacity="0.5" d="M1120 1080C1340 930 1620 1010 1920 880V1080Z" />
+        <path fill="none" stroke="#c58243" stroke-width="9" d="M1143 0C1208 190 1078 370 1123 590C1163 780 1148 950 1093 1080" />
+      </svg>
+      <div id="contenu">
+        <img id="logo" src="assets/img/galzin-logo.png" alt="Galzin" />
+        <div class="titre" id="t1">OPÉRATION</div>
+        <div class="titre" id="t2">SOLIDAIRE</div>
+        <div id="accroche">
+          <svg viewBox="0 0 44 44"><g fill="none" stroke="#f1c680" stroke-width="6" stroke-linecap="round"><path d="M40 8L8 -6" transform="translate(0 6)" /><path d="M40 22H2" /><path d="M40 36L8 44" /></g></svg>
+          <span>Galette des Rois 2027</span>
+          <svg viewBox="0 0 44 44"><g fill="none" stroke="#f1c680" stroke-width="6" stroke-linecap="round"><path d="M4 8L36 0" /><path d="M4 22H42" /><path d="M4 36L36 44" /></g></svg>
+        </div>
+        <div class="ligne" id="c1">Pour chaque galette</div>
+        <div class="ligne" id="c2">GRAND FORMAT</div>
+        <div class="ligne" id="c3">achetée</div>
+        <div id="pilule-g"><div id="pilule">1 € REVERSÉ</div></div>
+        <div class="ligne" id="benef">aux orphelins de sapeurs-pompiers</div>
+        <div class="partenaire" id="p1">En partenariat avec l'Amicale</div>
+        <div class="partenaire" id="p2">des sapeurs-pompiers de Fabrègues</div>
+      </div>
+    </div>
+
+    <script>
+      // ── Étincelles ajoutées autour de la couronne (positions en px source)
+      const ETOILES = [
+        [365, 430, 54], [545, 332, 40], [690, 236, 66], [812, 302, 36], [905, 292, 50], [1065, 322, 58],
+        [1150, 432, 40], [742, 548, 60], [478, 700, 42], [935, 640, 46], [1010, 512, 38], [600, 560, 36],
+      ];
+      const boite = document.getElementById("etoiles");
+      const STAR = "M0 -1C.1 -.32 .32 -.1 1 0C.32 .1 .1 .32 0 1C-.1 .32 -.32 .1 -1 0C-.32 -.1 -.1 -.32 0 -1Z";
+      ETOILES.forEach(([x, y, s], i) => {
+        const d = document.createElement("div");
+        d.className = "etoile";
+        d.id = "e" + i;
+        d.style.cssText = "left:" + (x - s / 2) + "px;top:" + (y - s / 2) + "px;width:" + s + "px;height:" + s + "px";
+        d.innerHTML = '<svg viewBox="-1 -1 2 2"><path fill="#ffffff" d="' + STAR + '"/></svg>';
+        boite.appendChild(d);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const FIN = 13.9; // début de la sortie (boucle : la dernière image = la première)
+
+      // ── Entrées : visuel ODP
+      tl.fromTo("#etiquette", { y: -340, rotation: 0, transformOrigin: "39.4% 0%" }, { y: 0, duration: 0.5, ease: "power2.in" }, 0.15);
+      [[9, 0.42], [-6, 0.5], [4, 0.5], [-2.5, 0.55], [1.5, 0.6], [0, 0.6]].reduce((t, [r, d]) => {
+        tl.to("#etiquette", { rotation: r, duration: d, ease: "sine.inOut" }, t);
+        return t + d;
+      }, 0.65);
+      tl.fromTo("#pompier", { x: -460 }, { x: 0, duration: 0.65, ease: "back.out(1.3)" }, 0.35);
+      tl.fromTo("#boulangere", { x: 520 }, { x: 0, duration: 0.65, ease: "back.out(1.3)" }, 0.5);
+      tl.fromTo("#couronne-g", { autoAlpha: 0, scale: 0.25, rotation: -10, transformOrigin: "50% 62%" },
+        { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.75, ease: "back.out(1.7)" }, 0.8);
+      [["#l1", 1.35], ["#l2", 1.6], ["#l3", 1.75], ["#l4", 2.4], ["#l5", 2.65], ["#l6", 3.0]].forEach(([id, t]) => {
+        tl.fromTo(id, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      });
+
+      // ── Entrées : panneau Galzin
+      [["#t1", 1.0], ["#t2", 1.14]].forEach(([id, t]) => {
+        tl.fromTo(id, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, t);
+      });
+      tl.fromTo("#accroche", { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 1.6);
+      [["#c1", 2.5], ["#c2", 2.68], ["#c3", 2.86]].forEach(([id, t]) => {
+        tl.fromTo(id, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, t);
+      });
+      tl.fromTo("#pilule", { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "back.out(2.2)" }, 3.4);
+      tl.fromTo("#benef", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.85);
+      [["#p1", 4.3], ["#p2", 4.42]].forEach(([id, t]) => {
+        tl.fromTo(id, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, t);
+      });
+
+      // ── Vie : la couronne flotte, les personnages se balancent, l'étiquette oscille
+      for (let t = 1.7, i = 0; t + 1.5 <= FIN; t += 1.5, i++) {
+        tl.to("#couronne", { y: i % 2 ? 0 : -12, rotation: i % 2 ? 0 : (i % 4 ? 0.9 : -0.9), transformOrigin: "50% 80%", duration: 1.5, ease: "sine.inOut" }, t);
+      }
+      for (let t = 1.2, i = 0; t + 1.6 <= FIN; t += 1.6, i++) {
+        const a = [-1.3, 0, 1.3, 0][i % 4];
+        tl.to("#pompier", { rotation: a, transformOrigin: "50% 96%", duration: 1.6, ease: "sine.inOut" }, t);
+        tl.to("#boulangere", { rotation: -a * 1.2, transformOrigin: "50% 96%", duration: 1.6, ease: "sine.inOut" }, t + 0.3);
+      }
+      for (let t = 4.0, i = 0; t + 1.3 <= FIN; t += 1.3, i++) {
+        tl.to("#etiquette", { rotation: [2.2, 0, -2.2, 0][i % 4], duration: 1.3, ease: "sine.inOut" }, t);
+      }
+      // petits sauts de joie
+      [[6.2, "#boulangere"], [6.5, "#pompier"], [10.4, "#pompier"], [10.7, "#boulangere"]].forEach(([t, id]) => {
+        tl.to(id, { y: -22, duration: 0.2, ease: "power2.out" }, t);
+        tl.to(id, { y: 0, duration: 0.32, ease: "bounce.out" }, t + 0.2);
+      });
+      // reflet qui balaie la couronne
+      [1.6, 4.6, 7.8, 11.0].forEach((t, i) => {
+        tl.fromTo("#reflet", { xPercent: -160, skewX: -22 },
+          { xPercent: 720, duration: 0.95, ease: "power1.inOut", immediateRender: i === 0 }, t);
+      });
+      // étincelles
+      ETOILES.forEach((e, i) => {
+        const id = "#e" + i;
+        tl.set(id, { autoAlpha: 0, scale: 0 }, 0);
+        const pas = 1.9 + (i % 4) * 0.35;
+        for (let t = 1.45 + (i * 0.37) % 1.8; t + 0.9 <= FIN; t += pas) {
+          tl.fromTo(id, { autoAlpha: 1, scale: 0, rotation: 0 }, { scale: 1, rotation: 60, duration: 0.42, ease: "power2.out" }, t);
+          tl.to(id, { scale: 0, rotation: 120, duration: 0.42, ease: "power2.in" }, t + 0.42);
+        }
+      });
+      // rappels : « 1 785 orphelins » et « 1 € reversé » battent à tour de rôle
+      [5.4, 8.6, 11.8].forEach((t) => {
+        tl.to("#l5", { scale: 1.08, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 3 }, t);
+        tl.to("#pilule", { scale: 1.09, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 3 }, t + 1.2);
+      });
+
+      // ── Sortie (retour à l'état de départ pour boucler)
+      tl.to(["#l1", "#l2", "#l3", "#l4", "#l5", "#l6"], { autoAlpha: 0, scale: 0.7, duration: 0.3, ease: "power2.in", stagger: 0.03 }, FIN);
+      tl.to("#couronne-g", { autoAlpha: 0, scale: 0.3, duration: 0.4, ease: "back.in(1.6)" }, FIN + 0.1);
+      tl.to("#pompier", { x: -460, duration: 0.45, ease: "power2.in" }, FIN + 0.15);
+      tl.to("#boulangere", { x: 520, duration: 0.45, ease: "power2.in" }, FIN + 0.15);
+      tl.to("#etiquette", { y: -340, duration: 0.4, ease: "power2.in" }, FIN + 0.2);
+      tl.to(["#t1", "#t2", "#accroche", "#c1", "#c2", "#c3", "#pilule", "#benef", "#p1", "#p2"],
+        { autoAlpha: 0, duration: 0.35, ease: "power1.in", stagger: 0.02 }, FIN + 0.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
