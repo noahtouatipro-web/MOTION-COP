@@ -1,6 +1,6 @@
 GALZIN – TICKETS À GRATTER « TICKET D'OR » – FICHIERS POUR L'IMPRESSION
 L'Épiphanie chez Galzin, dimanche 10 janvier 2027
-VERSION 2 : hologramme carré 30 x 30 mm (remplace le 40 x 17 mm)
+VERSION 3 : hologramme carré 30 x 30 mm, zone blanche réduite à 26 x 26 mm
 
 COMMANDE
   2 000 tickets au total, recto-verso quadri, format fini 85 x 55 mm à l'italienne :
@@ -23,6 +23,8 @@ ZONE À GRATTER
   Hologramme carré 30 x 30 mm, sur le recto, non dessiné dans les fichiers.
   Position dans le fichier 89 x 59 : à 53,5 mm du bord gauche et 22 mm du bord haut.
   Position sur le ticket fini 85 x 55 : à 51,5 mm du bord gauche et 20 mm du bord haut.
+  Zone blanche imprimée sous l'hologramme : 26 x 26 mm, soit 2 mm de recouvrement de chaque côté.
+  Position dans le fichier 89 x 59 : à 55,5 mm du bord gauche et 24 mm du bord haut.
   Le texte caché (« GAGNÉ ! » ou « PERDU ») est centré sous l'hologramme.
   Voir repere-hologramme-NE-PAS-IMPRIMER.pdf.
 

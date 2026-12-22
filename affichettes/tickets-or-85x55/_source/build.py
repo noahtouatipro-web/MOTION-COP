@@ -49,7 +49,7 @@ def recto(kind, hidden, colour, hw):
     new += (f'<path d="M418 354H470V341L496 364L470 387V374H418Z" fill="url(#OrangeRouge)"/>')
     new += txt(ZB, 'Gagné ?', CX, 440, br, size=34)
     new += txt(ZI, 'Rendez-vous', CX, 472, br, size=24) + txt(ZI, 'au dos', CX, 498, br, size=24)
-    new += f'</g><g id="SOUS_GRATTAGE_{K}"><rect x="{HX+10}" y="{HY+10}" width="280" height="280" rx="10" fill="#FFFFFF"/>'
+    new += f'</g><g id="SOUS_GRATTAGE_{K}"><rect x="{HX+20}" y="{HY+20}" width="260" height="260" rx="10" fill="#FFFFFF"/>'
     font = ANTON; cap = font['OS/2'].sCapHeight or 0
     bp = BoundsPen(font.getGlyphSet()); font.getGlyphSet()['H'].draw(bp); caph = bp.bounds[3]
     # largeur -> hauteur de capitale, pour centrer le mot verticalement
@@ -59,8 +59,8 @@ def recto(kind, hidden, colour, hw):
     s = s.replace('x="62" y="50" width="112"', 'x="46" y="30" width="112"')
     return s
 
-files = {'1-recto-gagnant/galzin-ticket-recto-gagnant-vectorise': recto('gagnant', 'GAGNÉ !', '#E30F20', 240),
-         '2-recto-perdant/galzin-ticket-recto-perdant-vectorise': recto('perdant', 'PERDU', '#5C2E15', 220),
+files = {'1-recto-gagnant/galzin-ticket-recto-gagnant-vectorise': recto('gagnant', 'GAGNÉ !', '#E30F20', 212),
+         '2-recto-perdant/galzin-ticket-recto-perdant-vectorise': recto('perdant', 'PERDU', '#5C2E15', 196),
          '3-verso/galzin-ticket-verso-vectorise': (S/'galzin-ticket-verso-vectorise.svg').read_text()
              .replace('x="728" y="50" width="100"', 'x="728" y="32" width="100"')}
 for n, s in files.items():
