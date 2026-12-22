@@ -10,11 +10,11 @@ W, H = 4000, 6000
 CRO, CHO = HERE / "images/croissant-hd.png", HERE / "images/chocolatine-hd.png"
 n = [0]
 
-def mini(p, cx, cy, w, rot=0):
+def mini(p, cx, cy, w, rot=0, px=600):
     """Photo centrée sur (cx, cy) ; la chocolatine est un peu plus compacte que le croissant."""
     k = 1.0 if p == CRO else 0.86
     n[0] += 1
-    return image(p, cx - w * k / 2, cy - w * k * 0.33, w * k, w * k * 0.66, 600, rot=rot, id=f"mini-{n[0]}")
+    return image(p, cx - w * k / 2, cy - w * k * 0.33, w * k, w * k * 0.66, px, rot=rot, id=f"mini-{n[0]}")
 
 def prix(cx, cy, rx=800):
     """Ovale 2027. Tout est ancré sur un axe (x0) : le « 3 » finit à gauche, « €90 » et la mention partent à droite,
@@ -129,7 +129,62 @@ def piste_d():
          f'<g id="LOGO_MENTIONS">{badge_fidelite(330, 5210, 1500)}{mention()}</g>']
     return "\n".join(b)
 
+def largeur_impact(txt, corps):
+    """Largeur réelle d'un texte en Impact (si la police est là), sinon estimation prudente."""
+    f = HERE / "../../.claude/skills/galzin-da/assets/fonts-apercu/Impact.TTF"
+    if f.exists():
+        from PIL import ImageFont
+        return ImageFont.truetype(str(f), 1000).getlength(txt) * corps / 1000
+    return len(txt) * corps * 0.56
+
+def eclat(cx, cy, r, n=14, rot=0):
+    """Éclat dentelé cuivré (comme « NOUVEAU ! » sur les visuels réseaux)."""
+    pts = []
+    for i in range(n * 2):
+        a = math.radians(rot + i * 180 / n)
+        rr = r * (1 + 0.12 * ((i * 5) % 3 - 1)) if i % 2 == 0 else r * 0.6
+        pts.append(f"{cx + rr * math.cos(a):.0f},{cy + rr * math.sin(a):.0f}")
+    return f'<polygon points="{" ".join(pts)}" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="26" stroke-linejoin="round"/>'
+
+def etincelle(x, y, r, fill="#EDB868"):
+    return (f'<path fill="{fill}" d="M{x} {y-r} Q{x} {y} {x+r} {y} Q{x} {y} {x} {y+r} Q{x} {y} {x-r} {y} Q{x} {y} {x} {y-r}Z"/>')
+
+def ombre(cx, cy, rx, ry, o=0.5):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#OMBRE)" opacity="{o}"/>'
+
+def piste_e():
+    """Gourmand : deux minis géants en héros qui sortent du cadre, les autres qui tombent dessus, éclat « LOT DE 8 »."""
+    courbe = "M0 2080 C 900 2450, 2200 1650, {w} 1930 V{h} H0 Z"
+    titre, large = "MINI VIENNOISERIES", W - 560
+    corps = 100 * large / largeur_impact(titre, 100)
+    b = [f'<defs><radialGradient id="CHOCO_CHAUD" cx="0.55" cy="0.55" r="0.7"><stop offset="0" stop-color="#7A4426"/>'
+         f'<stop offset="0.55" stop-color="#4A2A1C"/><stop offset="1" stop-color="{CH}"/></radialGradient>'
+         f'<radialGradient id="OMBRE"><stop offset="0" stop-color="#140904" stop-opacity="0.9"/><stop offset="1" stop-color="#140904" stop-opacity="0"/></radialGradient>'
+         f'<clipPath id="CLIP_PAGE"><rect width="{W}" height="{H}"/></clipPath><clipPath id="CLIP_COURBE"><path d="{courbe.format(w=W, h=H)}"/></clipPath></defs>',
+         f'<g id="FOND"><rect width="{W}" height="{H}" fill="{CR}"/><g clip-path="url(#CLIP_PAGE)">{motif(W, 2600, pas=420, trait=6)}</g></g>',
+         f'<g id="COURBE"><path d="{courbe.format(w=W, h=H)}" fill="url(#Cuivre2027)" transform="translate(0 -70)"/>'
+         f'<path d="{courbe.format(w=W, h=H)}" fill="url(#CHOCO_CHAUD)"/>'
+         f'<g clip-path="url(#CLIP_COURBE)" opacity="0.55">{motif(W, 4300, couleur="#5A3423", pas=420, trait=6, y0=1800, id="MOTIF_CHOCOLAT")}</g></g>',
+         '<g id="PICTOS">' + eclat(1020, 3340, 640, rot=-8)
+         + "".join(etincelle(x, y, r) for x, y, r in [(1820, 2760, 90), (300, 3950, 70), (2250, 3500, 60), (3750, 3750, 75), (2050, 2350, 50)])
+         + '<g fill="#C58243">' + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*0.7:.0f}"/>' for x, y, r in
+                                         [(2950, 2250, 16), (3800, 2600, 14), (2350, 2950, 15), (3050, 3050, 12), (3850, 3250, 16), (2500, 3650, 13), (3600, 1650, 12), (2800, 900, 12)]) + '</g></g>',
+         '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">',
+         ombre(2100, 5560, 2100, 330), ombre(3300, 2330, 380, 90, 0.35), ombre(2700, 2930, 430, 100, 0.35), ombre(3400, 3520, 500, 110, 0.35),
+         mini(CRO, 3530, 300, 640, 30), mini(CHO, 3080, 610, 720, -20),
+         mini(CRO, 2950, 4250, 2700, -10, 1700), mini(CHO, 640, 4230, 1300, 18, 900), mini(CHO, 1450, 4930, 2800, 4, 1600),
+         mini(CRO, 3330, 2080, 820, 35), mini(CHO, 2700, 2640, 960, -22), mini(CRO, 3400, 3180, 1120, 28),
+         '</g><g id="TEXTES">',
+         slab(280, 560, "Craquez pour nos", 290, CH, "start"),
+         text(280, 1010 + corps * 0.36, titre, corps, CH, anchor="start"),
+         slab(280, 1540, "4 mini croissants + 4 mini chocolatines, pur beurre", 138, CH, "start"),
+         f'<g transform="rotate(-8 1020 3340)">' + text(1020, 3300, "LE LOT", 240, CH) + text(1020, 3570, "DE 8", 300, CH) + '</g>',
+         '</g>',
+         f'<g transform="rotate(-5 2950 5280)">{prix(2950, 5280, 860)}</g>',
+         f'<g id="LOGO_MENTIONS">{badge_fidelite(280, 2260, 1000)}{mention()}</g>']
+    return "\n".join(b)
+
 if __name__ == "__main__":
-    for nom, f in (("a-miroir", piste_a), ("b-couronne", piste_b), ("c-typo", piste_c), ("d-cascade", piste_d)):
+    for nom, f in (("a-miroir", piste_a), ("b-couronne", piste_b), ("c-typo", piste_c), ("d-cascade", piste_d), ("e-gourmand", piste_e)):
         p = HERE / f"galzin-aquilux-mini-viennoiseries-40x60-piste-{nom}.svg"
         p.write_text(svg(W, H, f(), f"Galzin - Aquilux lot de 8 minis - piste {nom}"), encoding="utf-8"); print(p.name)
