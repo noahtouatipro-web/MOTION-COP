@@ -67,7 +67,7 @@ def img(nom, bloc):
             f'xlink:href="data:image/png;base64,{d}"/>')
 
 def slab(xpx, ypx, t, spx, anchor="middle"):
-    return text(X(xpx), Y(ypx), t, spx * K, hexa(CHOC), HEROICA, anchor=anchor, italic=True, bold=True)
+    return text(X(xpx), Y(ypx), t, spx * K * 0.82, hexa(CHOC), HEROICA, anchor=anchor, italic=True, bold=True)
 
 def badge():
     """Badge fidélité redessiné comme sur le visuel d'origine (texte en Myriad Pro Bold, police du client)."""
@@ -89,12 +89,12 @@ def build():
     choc = courbe(0, PW) + f" V{H} H0 Z"
     b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{hexa(CREME)}"/><path d="{choc}" fill="{hexa(CHOC)}"/></g>',
          f'<g id="PHOTOS">{img("photos-galettes-feves-minion", photos)}{img("logo-minions", minions)}</g>',
-         f'<defs><path id="LIGNE_TEXTE" d="{courbe(186, 930, dy=-13)}"/></defs>',
+         f'<defs><path id="LIGNE_TEXTE" d="{courbe(186, 1070, dy=-13)}"/></defs>',
          '<g id="TEXTES">',
          slab(530, 125, "Cette année pour l’épiphanie,", 54),
          slab(530, 185, "les Minions s’emparent de nos galettes !!", 54),
          slab(322, 428, "De nombreuses fèves à collectionner !", 40, "start"),
-         f'<text font-family="{HEROICA}" font-style="italic" font-weight="bold" font-size="{39 * K:.0f}" fill="{hexa(CHOC)}">'
+         f'<text font-family="{HEROICA}" font-style="italic" font-weight="bold" font-size="{39 * K * 0.82:.0f}" fill="{hexa(CHOC)}">'
          f'<textPath xlink:href="#LIGNE_TEXTE" startOffset="0">Galettes faites maison 100% pur beurre</textPath></text>',
          '</g>',
          f'<g id="LOGO_BADGE">{logo(X(52), Y(229), 198 * K)}{badge()}</g>']

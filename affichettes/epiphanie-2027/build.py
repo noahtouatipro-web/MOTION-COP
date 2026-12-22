@@ -8,11 +8,12 @@ from galzin_kit import C, IMPACT, HEROICA, svg, text, image, logo, ovale_prix, m
 
 CH, CR, CJ = C["chocolat_2027"], C["creme_2027"], C["creme_jaune_2027"]
 W, H = 1480, 2100
+E = 0.82   # Eroika Slab réelle (Illustrator du client) = 1,37 x Zilla : corps réduits pour garder la même largeur
 IMG = HERE / "images"
 ALCOOL = "L'abus d'alcool est dangereux pour la santé, à consommer avec modération."
 
 def slab(x, y, t, s, fill, anchor="middle"):
-    return text(x, y, t, s, fill, HEROICA, anchor=anchor, italic=True, bold=True)
+    return text(x, y, t, s * E, fill, HEROICA, anchor=anchor, italic=True, bold=True)
 
 def impact_ajuste(txt, large):
     f = HERE / "../../.claude/skills/galzin-da/assets/fonts-apercu/Impact.TTF"
@@ -42,7 +43,7 @@ def fond(courbe):
 
 def prix(cx, cy, etiquette, montant, x_etiq):
     return (text(x_etiq, cy + 34, etiquette, 96, CJ, anchor="start")
-            + ovale_prix(cx, cy, 205, 112, montant, size=92, rot=-4))
+            + ovale_prix(cx, cy, 205, 112, montant, size=75, rot=-4))
 
 def galette_cidre():
     courbe = f"M0 800 C 330 930, 820 640, {W} 760 V{H} H0 Z"
@@ -61,20 +62,20 @@ def galette_cidre():
          slab(W / 2, 250 + corps * 0.82 + 180, "24 cm ou 28 cm", 60, CH),
          '</g><g id="PRIX">', prix(505, 1850, "24 CM", "19,90€", 60), prix(1235, 1850, "28 CM", "25,90€", 790), '</g>',
          f'<g id="LOGO_MENTIONS">{logo(55, 610, 250)}',
-         text(W / 2, 2035, ALCOOL, 33, CR, HEROICA), text(W / 2, 2078, "Photos non contractuelles", 28, CR, HEROICA, italic=True), '</g>']
+         text(W / 2, 2035, ALCOOL, 29, CR, HEROICA), text(W / 2, 2078, "Photos non contractuelles", 23, CR, HEROICA, italic=True), '</g>']
     return "\n".join(b)
 
 def entete(accroche, titre, details, y=200, marge=100):
     """Les trois niveaux de texte du haut : accroche italique, titre Impact pleine largeur, détail italique."""
     corps = min(impact_ajuste(titre, W - 2 * marge), 300)
     yt = y + 50 + corps * 0.82
-    out = [slab(W / 2, y, accroche, min(88, (W - 2 * marge) / (0.52 * len(accroche))), CH), text(W / 2, yt, titre, corps, CH)]
+    out = [slab(W / 2, y, accroche, min(88, (W - 2 * marge) / (0.52 * E * len(accroche))), CH), text(W / 2, yt, titre, corps, CH)]
     out += [slab(W / 2, yt + 100 + i * 72, d, 58, CH) for i, d in enumerate(details)]
     return "".join(out)
 
 def pied(alcool=False):
-    return ((text(W / 2, 2035, ALCOOL, 33, CR, HEROICA) if alcool else "")
-            + text(W / 2, 2078, "Photos non contractuelles", 28, CR, HEROICA, italic=True))
+    return ((text(W / 2, 2035, ALCOOL, 29, CR, HEROICA) if alcool else "")
+            + text(W / 2, 2078, "Photos non contractuelles", 23, CR, HEROICA, italic=True))
 
 def eclat(cx, cy, r, n=12, rot=0):
     import math
@@ -131,7 +132,7 @@ def deux_galettes():
          '<g id="TEXTES">', entete("Plus on est de fous…", "2 GALETTES", ["Les deux galettes de 20 cm", "Frangipane, pommes ou Nutella"], y=190),
          '</g>', '<g id="PICTOS">' + eclat(215, 960, 175, rot=-8) + '</g>',
          f'<g transform="rotate(-8 215 960)">' + text(215, 995, "LES 2", 110, CH) + '</g>',
-         '<g id="PRIX">' + ovale_prix(1080, 1840, 330, 150, "33€", size=170, rot=-5)
+         '<g id="PRIX">' + ovale_prix(1080, 1840, 330, 150, "33€", size=139, rot=-5)
          + slab(430, 1880, "au lieu de 35,80€", 62, CR) + '</g>',
          f'<g id="LOGO_MENTIONS">{pied()}</g>']
     return "\n".join(b)
@@ -153,7 +154,7 @@ def royaume_cidre():
          text(W / 2, yt, titre, corps, CH),
          slab(W / 2, yt + 105, "pour l'achat d'un royaume", 66, CH),
          slab(640, yt + 180, "Brioche des rois aux fruits confits, 400 g", 50, CH),
-         '</g><g id="PRIX">', ovale_prix(760, 1855, 285, 130, "19,90€", size=118, rot=-5),
+         '</g><g id="PRIX">', ovale_prix(760, 1855, 285, 130, "19,90€", size=97, rot=-5),
          slab(80, 1835, "Le royaume", 52, CR, "start"), slab(80, 1900, "+ le cidre offert", 52, CR, "start"), '</g>',
          f'<g id="LOGO_MENTIONS">{logo(55, 610, 250)}{pied(alcool=True)}</g>']
     return "\n".join(b)

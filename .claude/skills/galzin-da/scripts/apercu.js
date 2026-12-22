@@ -8,9 +8,11 @@ const F = path.resolve(__dirname, '../assets/fonts-apercu');
   let svg = fs.readFileSync(file, 'utf8').replace(/<\?xml[^>]*>/, '');
   const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); const w = +pw, h = Math.round(w * m[2] / m[1]);
   svg = svg.replace(/width="[\d.]+mm" height="[\d.]+mm"/, `width="${w}" height="${h}"`);
-  const ff = (st, wt, f) => `@font-face{font-family:"Eroika Slab";font-style:${st};font-weight:${wt};size-adjust:112%;src:url(file://${F}/${f})}`;
-  // Vraie Impact si elle est présente (non versionnée : voir SKILL.md), sinon Anton. Zilla Slab est grossie de 12 %
-  // pour approcher la largeur réelle d'Eroika Slab : l'aperçu est ainsi plutôt pessimiste que flatteur.
+  // Largeurs calées sur ce que le client voit dans SON Illustrator (capture déc. 2026, affiche A0 Minions) :
+  // Eroika Slab Bold Italic y sort 1,37 x plus large que Zilla Slab Bold Italic (1,26 x d'après le PDF 2027 de Malissa).
+  // On prend la valeur la plus large : si ça tient à l'aperçu, ça tient dans Illustrator.
+  const ff = (st, wt, f) => `@font-face{font-family:"Eroika Slab";font-style:${st};font-weight:${wt};size-adjust:${st === 'italic' ? 137 : 128}%;src:url(file://${F}/${f})}`;
+  // Vraie Impact si elle est présente (non versionnée : voir SKILL.md), sinon Anton.
   const imp = fs.existsSync(`${F}/Impact.TTF`) ? 'Impact.TTF' : 'anton-latin-400-normal.woff2';
   const css = `@font-face{font-family:Impact;src:url(file://${F}/${imp})}` +
     ff('normal', 400, 'zilla-slab-latin-700-normal.woff2') + ff('normal', 700, 'zilla-slab-latin-700-normal.woff2') +
