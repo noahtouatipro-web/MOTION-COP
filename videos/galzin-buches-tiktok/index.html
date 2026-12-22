@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Charte Galzin : Impact → Anton, Eroika Slab → Zilla Slab (polices d'aperçu, comme les autres vidéos) */
+      @font-face { font-family: "Anton"; src: url(assets/fonts/anton-latin-400-normal.woff2); }
+      @font-face { font-family: "Zilla Slab"; font-weight: 700; font-style: normal; src: url(assets/fonts/zilla-slab-latin-700-normal.woff2); }
+      @font-face { font-family: "Zilla Slab"; font-weight: 700; font-style: italic; src: url(assets/fonts/zilla-slab-latin-700-italic.woff2); }
+
+      :root {
+        --choc: #5c2e15; --choc-f: #3b1f0e; --creme: #fdf0e2; --sable: #eeddc5; --caramel: #c58243;
+        --cuivre-f: #8a4a1c; --cuivre: #d89d58; --cuivre-c: #f1c680; --orange: #e8721d; --rouge: #e30f20; --turq: #51a3a3;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--creme); }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: radial-gradient(ellipse 85% 55% at 50% 50%, #fff8ee 0%, var(--creme) 55%, var(--sable) 100%);
+        font-family: "Zilla Slab", serif; font-weight: 700; color: var(--choc);
+      }
+      .abs { position: absolute; }
+      .sc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      img { display: block; }
+      .anton { font-family: "Anton", sans-serif; font-weight: 400; line-height: 1; text-transform: uppercase; }
+      .ctr { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+      .buche { position: absolute; filter: drop-shadow(0 26px 22px rgba(59, 31, 14, 0.32)); }
+
+      /* bandeau chocolat ondulé (plein écran pour le titre et la nouveauté, bandeau haut sinon) */
+      #band { position: absolute; left: 0; top: 0; width: 1080px; height: 2080px; }
+      #band .plein { position: absolute; left: 0; top: 0; width: 1080px; height: 1921px; background: var(--choc); }
+      #band svg { position: absolute; left: 0; top: 1920px; }
+      #vagueBas { position: absolute; left: 0; top: 1660px; }
+      .flocon { position: absolute; left: 0; top: 0; width: 26px; height: 26px; }
+
+      /* titres de bandeau */
+      .bt { position: absolute; left: 0; top: 150px; width: 1080px; text-align: center; }
+      .bt .a { font-size: 132px; color: var(--creme); letter-spacing: 1px; white-space: nowrap; }
+      .bt .b { font-style: italic; font-size: 52px; color: var(--cuivre-c); line-height: 1.1; margin-top: 6px; white-space: nowrap; }
+
+      /* ovale de prix cuivré */
+      .ovale { position: absolute; }
+      .ovale svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+      .ovale .px { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--choc-f); white-space: nowrap; line-height: 1; padding-bottom: 6px; }
+      .ovale .px i { font-style: normal; font-size: 0.66em; margin-left: 0.14em; }
+
+      /* scène 0 : titre */
+      #t0logo { left: 430px; top: 165px; width: 220px; }
+      #t0a { top: 392px; font-size: 180px; color: var(--creme); }
+      #t0b { top: 610px; font-size: 250px; }
+      #t0b span { background: linear-gradient(100deg, #d89d58 0%, #f1c680 38%, #fde3b0 52%, #d89d58 78%, #c27a3d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 12px; }
+      #t0c { top: 890px; font-style: italic; font-size: 66px; color: var(--creme); }
+      #t0c svg { display: inline-block; vertical-align: middle; margin: 0 22px 10px; }
+      #t0h { left: 215px; top: 1060px; width: 650px; }
+      #t0g { left: 10px; top: 1010px; width: 440px; }
+      #t0d { left: 630px; top: 1000px; width: 440px; }
+
+      /* scène 1 : traditions */
+      .tr-img { width: 420px; }
+      .tr-lab { position: absolute; width: 440px; }
+      .tr-lab .k { font-size: 40px; letter-spacing: 6px; color: var(--cuivre-f); }
+      .tr-lab .n { font-size: 104px; line-height: 1; color: var(--choc); }
+      #ov1 { left: 500px; top: 1320px; width: 470px; height: 240px; }
+      #ov1 .px { font-size: 122px; }
+
+      /* scène 2 : créations */
+      .cr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cr .buche { left: 130px; width: 820px; }
+      .cr .n { top: 1168px; font-size: 106px; line-height: 1; color: var(--choc); }
+      .cr .n.l2 { top: 1128px; font-size: 96px; }
+      .cr .n.l2 span { display: block; }
+      .cr .s { top: 1296px; font-style: italic; font-size: 50px; color: var(--cuivre-f); }
+      .cr .n.l2 + .s { top: 1336px; }
+      #ov2 { left: 56px; top: 430px; width: 440px; height: 226px; }
+      #ov2 .px { font-size: 114px; }
+      #glacee { left: 596px; top: 474px; width: 330px; height: 116px; border-radius: 40px; background: var(--turq); color: var(--creme); font-size: 78px;
+                display: flex; align-items: center; justify-content: center; letter-spacing: 2px; }
+      #pips { left: 0; top: 1452px; width: 1080px; display: flex; justify-content: center; gap: 22px; }
+      #pips span { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--sable); border: 4px solid var(--caramel); }
+      #pips b { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--choc); }
+
+      /* scène 3 : nouveauté */
+      #rays { left: -310px; top: -40px; width: 1700px; height: 1700px; border-radius: 50%;
+              background: repeating-conic-gradient(from 0deg, rgba(241, 198, 128, 0.16) 0deg 9deg, rgba(241, 198, 128, 0) 9deg 18deg);
+              -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 68%); mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 68%); }
+      #halo { left: 90px; top: 430px; width: 900px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(241, 198, 128, 0.5), rgba(241, 198, 128, 0)); }
+      #nv { left: 200px; top: 190px; width: 680px; height: 210px; border-radius: 60px; background: linear-gradient(90deg, var(--orange), var(--rouge)); color: #fff;
+            font-size: 158px; display: flex; align-items: center; justify-content: center; letter-spacing: 3px; box-shadow: 0 18px 0 rgba(59, 31, 14, 0.45); }
+      #pral { left: 80px; top: 500px; width: 920px; filter: drop-shadow(0 34px 30px rgba(20, 8, 2, 0.55)); }
+      #nvn { top: 1118px; font-size: 128px; line-height: 1; color: var(--creme); }
+      #nvs { top: 1262px; font-style: italic; font-size: 46px; color: var(--cuivre-c); }
+      #nvp { left: 64px; top: 1372px; width: 400px; height: 96px; border-radius: 48px; border: 5px solid var(--cuivre-c); color: var(--cuivre-c); font-size: 54px;
+             display: flex; align-items: center; justify-content: center; letter-spacing: 2px; }
+      #nvq { left: 64px; top: 1486px; width: 400px; text-align: center; font-style: italic; font-size: 60px; color: var(--creme); white-space: nowrap; }
+      #ov3 { left: 474px; top: 1338px; width: 510px; height: 262px; }
+      #ov3 .px { font-size: 134px; }
+      .sp { position: absolute; left: 729px; top: 1469px; width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+
+      /* scène 4 : fin */
+      #e-logo { left: 330px; top: 150px; width: 420px; filter: drop-shadow(0 16px 18px rgba(59, 31, 14, 0.35)); }
+      #e-a { top: 600px; font-size: 168px; color: var(--choc); }
+      #e-b { top: 806px; font-size: 168px; }
+      #e-b span { background: linear-gradient(90deg, var(--orange), var(--rouge)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 8px; }
+      #e-url { left: 220px; top: 996px; width: 640px; height: 150px; border-radius: 75px; background: var(--choc); color: var(--cuivre-c); font-size: 104px;
+               display: flex; align-items: center; justify-content: center; letter-spacing: 3px; text-transform: none; box-shadow: 0 14px 0 rgba(59, 31, 14, 0.22); }
+      #e-c { top: 1182px; font-style: italic; font-size: 58px; color: var(--choc); }
+      #e1 { left: 40px; top: 1290px; width: 330px; }
+      #e2 { left: 350px; top: 1310px; width: 400px; }
+      #e3 { left: 730px; top: 1280px; width: 310px; }
+      .mention { position: absolute; left: 0; top: 1592px; width: 1080px; text-align: center; font-style: italic; font-size: 30px; color: var(--choc); opacity: 0.75; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.5" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <linearGradient id="gCuivre" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8a4a1c" /><stop offset="0.38" stop-color="#d89d58" /><stop offset="0.55" stop-color="#f1c680" /><stop offset="0.78" stop-color="#c27a3d" /><stop offset="1" stop-color="#8a4a1c" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- vague du bas + mention -->
+      <svg id="vagueBas" width="1080" height="260" viewBox="0 0 1080 260" data-layout-allow-overlap>
+        <path d="M0 96 C 170 20, 340 130, 540 78 S 900 10, 1080 84" fill="none" stroke="#c58243" stroke-width="10" />
+        <path d="M0 120 C 170 44, 340 154, 540 102 S 900 34, 1080 108 V 260 H 0 Z" fill="#5c2e15" />
+      </svg>
+      <div class="mention" id="mention">Photos non contractuelles</div>
+
+      <!-- ═ SCÈNE 1 : LES TRADITIONS (2,0 → 5,6) ═ -->
+      <div class="sc" id="s1">
+        <img class="buche tr-img" id="tr1" src="assets/img/tradition-chocolat.png" alt="Bûche tradition chocolat" style="left: 60px; top: 392px" />
+        <div class="tr-lab" id="trl1" style="left: 520px; top: 520px"><div class="anton k">Tradition</div><div class="n">Chocolat</div></div>
+        <img class="buche tr-img" id="tr2" src="assets/img/tradition-vanille.png" alt="Bûche tradition vanille" style="left: 580px; top: 690px" />
+        <div class="tr-lab" id="trl2" style="left: 110px; top: 838px; text-align: right"><div class="anton k">Tradition</div><div class="n">Vanille</div></div>
+        <img class="buche tr-img" id="tr3" src="assets/img/tradition-cafe.png" alt="Bûche tradition café" style="left: 50px; top: 1020px" />
+        <div class="tr-lab" id="trl3" style="left: 520px; top: 1130px"><div class="anton k">Tradition</div><div class="n">Café</div></div>
+        <div class="ovale" id="ov1">
+          <svg viewBox="0 0 470 240"><ellipse cx="235" cy="120" rx="226" ry="112" fill="url(#gCuivre)" stroke="#3b1f0e" stroke-width="9" /></svg>
+          <div class="px" data-layout-allow-occlusion>24,50<i>€</i></div>
+        </div>
+      </div>
+
+      <!-- ═ SCÈNE 2 : LES CRÉATIONS (5,6 → 13,4) ═ -->
+      <div class="sc" id="s2">
+        <div class="cr" id="cr1">
+          <img class="buche" src="assets/img/3-chocolats.png" alt="Bûche 3 chocolats" style="top: 560px" />
+          <div class="ctr n">3 Chocolats</div>
+          <div class="ctr s">noir · lait · blanc</div>
+        </div>
+        <div class="cr" id="cr2">
+          <img class="buche" src="assets/img/casse-noisette.png" alt="Bûche Casse-Noisette" style="top: 555px" />
+          <div class="ctr n">Casse-Noisette</div>
+          <div class="ctr s">vanille · praliné · noisette</div>
+        </div>
+        <div class="cr" id="cr3">
+          <img class="buche" src="assets/img/citron-pistache.png" alt="Bûche citron pistache" style="left: 170px; top: 520px; width: 760px" />
+          <div class="ctr n">Citron Pistache</div>
+          <div class="ctr s">mousse citron · crémeux pistache</div>
+        </div>
+        <div class="cr" id="cr4">
+          <img class="buche" src="assets/img/coeur-hiver.png" alt="Bûche Cœur d'Hiver" style="left: 160px; top: 540px; width: 780px" />
+          <div class="ctr n">Cœur d’Hiver</div>
+          <div class="ctr s">fruits rouges · vanille · popcorn</div>
+        </div>
+        <div class="cr" id="cr5">
+          <img class="buche" src="assets/img/creme-des-bois.png" alt="Bûche Crème des Bois" style="left: 170px; top: 520px; width: 760px" />
+          <div class="ctr n">Crème des Bois</div>
+          <div class="ctr s">marron · vanille · myrtille</div>
+        </div>
+        <div class="cr" id="cr6">
+          <img class="buche" src="assets/img/omelette-norvegienne.png" alt="Bûche omelette norvégienne" style="left: 200px; top: 540px; width: 680px" />
+          <div class="ctr n l2"><span>Omelette</span><span>Norvégienne</span></div>
+          <div class="ctr s">glace vanille · sorbet framboise</div>
+          <div class="abs anton" id="glacee">Glacée</div>
+        </div>
+        <div class="ovale" id="ov2">
+          <svg viewBox="0 0 440 226"><ellipse cx="220" cy="113" rx="211" ry="105" fill="url(#gCuivre)" stroke="#3b1f0e" stroke-width="9" /></svg>
+          <div class="px" data-layout-allow-occlusion>27,50<i>€</i></div>
+        </div>
+        <div class="abs" id="pips"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="abs" id="pip" style="left: 407px; top: 1452px; width: 26px; height: 26px; border-radius: 50%; background: #5c2e15"></div>
+      </div>
+
+      <!-- bandeau chocolat ondulé -->
+      <div id="band">
+        <div class="plein"></div>
+        <svg width="1080" height="160" viewBox="0 0 1080 160">
+          <path d="M0 -2 H 1080 V 52 C 900 132, 720 8, 540 64 S 180 128, 0 48 Z" fill="#5c2e15" />
+          <path d="M1080 76 C 900 156, 720 32, 540 88 S 180 152, 0 72" fill="none" stroke="#c58243" stroke-width="10" />
+        </svg>
+      </div>
+      <div id="flocons" class="sc" data-layout-allow-overlap></div>
+
+      <!-- titres de bandeau -->
+      <div class="bt" id="bt1"><div class="anton a">Les Traditions</div><div class="b">à la crème au beurre</div></div>
+      <div class="bt" id="bt2"><div class="anton a">Les Créations</div><div class="b">pour 6 à 8 personnes</div></div>
+
+      <!-- ═ SCÈNE 0 : TITRE (0 → 2,0) ═ -->
+      <div class="sc" id="s0">
+        <img class="abs" id="t0logo" src="assets/img/galzin-logo.png" alt="Galzin" />
+        <div class="ctr anton" id="t0a">Nos bûches</div>
+        <div class="ctr anton" id="t0b"><span>de Noël</span></div>
+        <div class="ctr" id="t0c">
+          <svg width="92" height="70" viewBox="0 0 92 70" fill="none" stroke="#f1c680" stroke-width="10" stroke-linecap="round"><path d="M86 12 L 30 2 M86 35 H 6 M86 58 L 30 68" /></svg>Il est encore temps !<svg width="92" height="70" viewBox="0 0 92 70" fill="none" stroke="#f1c680" stroke-width="10" stroke-linecap="round"><path d="M6 12 L 62 2 M6 35 H 86 M6 58 L 62 68" /></svg>
+        </div>
+        <img class="buche" id="t0g" src="assets/img/casse-noisette.png" alt="" />
+        <img class="buche" id="t0d" src="assets/img/citron-pistache.png" alt="" />
+        <img class="buche" id="t0h" src="assets/img/coeur-hiver.png" alt="" />
+      </div>
+
+      <!-- ═ SCÈNE 3 : LA NOUVEAUTÉ (13,4 → 17,3) ═ -->
+      <div class="sc" id="s3">
+        <div class="abs" id="rays"></div>
+        <div class="abs" id="halo"></div>
+        <div class="abs anton" id="nv">Nouveau</div>
+        <img class="abs" id="pral" src="assets/img/pralinee.png" alt="Bûche pralinée" />
+        <div class="ctr" id="nvn">Bûche Pralinée</div>
+        <div class="ctr" id="nvs">génoise roulée · crème légère au praliné</div>
+        <div class="abs anton" id="nvp">4 à 6 personnes</div>
+        <div class="abs" id="nvq">à seulement</div>
+        <div class="ovale" id="ov3">
+          <svg viewBox="0 0 510 262"><ellipse cx="255" cy="131" rx="245" ry="122" fill="url(#gCuivre)" stroke="#3b1f0e" stroke-width="10" /></svg>
+          <div class="px" data-layout-allow-occlusion>12,90<i>€</i></div>
+        </div>
+      </div>
+
+      <!-- ═ SCÈNE 4 : FIN (17,3 → 20,5) ═ -->
+      <div class="sc" id="s4">
+        <img class="abs" id="e-logo" src="assets/img/galzin-logo.png" alt="Galzin" />
+        <div class="ctr anton" id="e-a">Commandez</div>
+        <div class="ctr anton" id="e-b"><span>votre bûche</span></div>
+        <div class="abs anton" id="e-url">galzin.fr</div>
+        <div class="ctr" id="e-c">ou directement en boulangerie</div>
+        <img class="buche" id="e1" src="assets/img/tradition-chocolat.png" alt="" />
+        <img class="buche" id="e3" src="assets/img/coeur-hiver.png" alt="" />
+        <img class="buche" id="e2" src="assets/img/pralinee.png" alt="" />
+      </div>
+    </div>
+
+    <script>
+      // ─────────────────────────────────────────────────────────────────────────────
+      // 0 titre · 2,0 traditions 24,50 € · 5,6 créations 27,50 € (6 bûches, 1,25 s chacune)
+      // 13,4 NOUVEAU bûche pralinée 12,90 € · 17,3 fin (galzin.fr) · durée 20,5 s
+      // ─────────────────────────────────────────────────────────────────────────────
+      const tl = gsap.timeline({ paused: true });
+      const BANDEAU = -1580; // le bandeau remonté : il reste 340 px de chocolat + la vague
+      const DUR = 20.5;
+
+      // flocons (positions fixes, pas de hasard)
+      const zone = document.getElementById("flocons");
+      let graine = 7;
+      const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
+      for (let i = 0; i < 24; i++) {
+        const f = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        f.setAttribute("viewBox", "0 0 26 26"); f.setAttribute("class", "flocon");
+        f.innerHTML = '<g stroke="#f1c680" stroke-width="3" stroke-linecap="round"><path d="M13 2v22M3.5 7.5l19 11M3.5 18.5l19-11"/></g>';
+        zone.appendChild(f);
+        const x = 30 + alea() * 1020, y0 = -60 - alea() * 1900, k = 0.6 + alea() * 1.1, v = 150 + alea() * 110;
+        gsap.set(f, { x, y: y0, scale: k, opacity: 0.2 + alea() * 0.35 });
+        tl.to(f, { y: y0 + v * DUR, rotation: 120 + alea() * 240, duration: DUR, ease: "none" }, 0);
+        tl.to(f, { x: x + 40 + alea() * 50, duration: 2.4 + alea() * 1.6, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      }
+
+      // étincelles de l'ovale « 12,90 € »
+      const s3 = document.getElementById("s3"), ov3 = document.getElementById("ov3");
+      const sparks = [];
+      const cols = ["#f1c680", "#fdf0e2", "#e8721d", "#d89d58"];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        s.setAttribute("viewBox", "0 0 34 34"); s.setAttribute("class", "sp");
+        s.innerHTML = '<path d="M17 0 L21 13 L34 17 L21 21 L17 34 L13 21 L0 17 L13 13 Z" fill="' + cols[i % 4] + '"/>';
+        s3.insertBefore(s, ov3);
+        sparks.push(s);
+      }
+
+      // état de départ
+      gsap.set(["#s1", "#s2", "#s3", "#s4", "#bt1", "#bt2", ".cr", "#glacee", "#mention", ".sp"], { autoAlpha: 0 });
+      gsap.set(["#s1 > *", "#s2 > .ovale", "#pips", "#pip", ".cr > *", "#s3 > *", "#s4 > *"], { autoAlpha: 0 });
+      gsap.set("#band", { y: 0 });
+      gsap.set("#t0g", { rotation: -9 }); gsap.set("#t0d", { rotation: 8 });
+      gsap.set("#ov1", { rotation: -6 }); gsap.set("#ov2", { rotation: -7 }); gsap.set("#ov3", { rotation: -5 });
+      gsap.set("#glacee", { rotation: 5 }); gsap.set("#nv", { rotation: -4 });
+      gsap.set("#e1", { rotation: -7 }); gsap.set("#e3", { rotation: 7 });
+
+      const pop = (sel, t, d = 0.4, from = 0.3) => tl.fromTo(sel, { autoAlpha: 0, scale: from }, { autoAlpha: 1, scale: 1, duration: d, ease: "back.out(2)", immediateRender: false }, t);
+      const monte = (sel, t, dy = 40, d = 0.35) => tl.fromTo(sel, { autoAlpha: 0, y: dy }, { autoAlpha: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+
+      // ═ SCÈNE 0 : TITRE ═
+      tl.fromTo("#t0logo", { autoAlpha: 0, scale: 0.3, rotation: -25 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 0.05);
+      tl.fromTo("#t0a", { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.12);
+      tl.fromTo("#t0b", { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: 0.38, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#t0c", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.62);
+      tl.fromTo("#t0g", { autoAlpha: 0, x: -360, y: 120 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.5);
+      tl.fromTo("#t0d", { autoAlpha: 0, x: 360, y: 120 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.58);
+      tl.fromTo("#t0h", { autoAlpha: 0, scale: 0.3, y: 260 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.68);
+      tl.to("#t0h", { y: -16, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.2);
+      // sortie : le fond chocolat remonte et devient le bandeau
+      tl.to(["#t0logo", "#t0a", "#t0b", "#t0c"], { autoAlpha: 0, y: -160, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 1.72);
+      tl.to(["#t0g", "#t0d", "#t0h"], { autoAlpha: 0, y: 300, scale: 0.7, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 1.72);
+      tl.to("#band", { y: BANDEAU, duration: 0.55, ease: "power3.inOut" }, 1.82);
+      tl.set("#s0", { autoAlpha: 0 }, 2.2);
+      tl.to("#mention", { autoAlpha: 0.75, duration: 0.3 }, 2.2);
+
+      // ═ SCÈNE 1 : LES TRADITIONS ═
+      tl.set("#s1", { autoAlpha: 1 }, 2.0);
+      monte("#bt1", 2.12, -40);
+      [["#tr1", "#trl1", -1], ["#tr2", "#trl2", 1], ["#tr3", "#trl3", -1]].forEach(([img, lab, cote], i) => {
+        const t = 2.3 + i * 0.36;
+        tl.fromTo(img, { autoAlpha: 0, x: cote * 340, rotation: cote * 14, scale: 0.7 }, { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, t);
+        tl.fromTo(lab, { autoAlpha: 0, x: -cote * 80 }, { autoAlpha: 1, x: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, t + 0.12);
+      });
+      pop("#ov1", 3.5, 0.45, 0.2);
+      tl.to("#ov1", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.45);
+      tl.to(["#tr1", "#tr2", "#tr3"], { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 4.0);
+      tl.to("#s1", { autoAlpha: 0, x: -140, duration: 0.25, ease: "power2.in" }, 5.3);
+      tl.to("#bt1", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, 5.3);
+
+      // ═ SCÈNE 2 : LES CRÉATIONS (une bûche par seconde, le prix reste) ═
+      tl.set("#s2", { autoAlpha: 1 }, 5.5);
+      monte("#bt2", 5.52, -40);
+      pop("#ov2", 5.62, 0.4, 0.2);
+      tl.fromTo("#pips", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 5.7);
+      tl.fromTo("#pip", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, immediateRender: false }, 5.7);
+      const PAS = 1.25, T2 = 5.75; // PAS = durée de chaque création
+      for (let i = 0; i < 6; i++) {
+        const c = "#cr" + (i + 1), t = T2 + i * PAS;
+        tl.set(c, { autoAlpha: 1 }, t);
+        tl.fromTo(c + " .buche", { autoAlpha: 0, x: 520, rotation: 10, scale: 0.75 }, { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)", immediateRender: false }, t);
+        tl.fromTo(c + " .n", { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, t + 0.1);
+        tl.fromTo(c + " .s", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, t + 0.18);
+        tl.to(c + " .buche", { scale: 1.04, duration: PAS - 0.5, ease: "none" }, t + 0.34);
+        if (i > 0) { tl.to("#pip", { x: i * 48, duration: 0.22, ease: "power3.out" }, t); tl.to("#ov2", { scale: 1.07, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + 0.16); }
+        tl.to(c + " .buche", { autoAlpha: 0, x: -520, rotation: -10, scale: 0.8, duration: 0.2, ease: "power2.in" }, t + PAS - 0.16);
+        tl.to([c + " .n", c + " .s"], { autoAlpha: 0, y: -30, duration: 0.14, ease: "power2.in" }, t + PAS - 0.14);
+        tl.set(c, { autoAlpha: 0 }, t + PAS + 0.05);
+      }
+      pop("#glacee", T2 + 5 * PAS + 0.22, 0.3, 0.3);
+      tl.to("#glacee", { autoAlpha: 0, scale: 0.5, duration: 0.14 }, T2 + 6 * PAS - 0.16);
+      tl.to(["#ov2", "#pips", "#pip"], { autoAlpha: 0, duration: 0.18 }, T2 + 6 * PAS - 0.14);
+      tl.to("#bt2", { autoAlpha: 0, y: -30, duration: 0.2, ease: "power2.in" }, T2 + 6 * PAS - 0.16);
+      tl.to("#mention", { autoAlpha: 0, duration: 0.15 }, T2 + 6 * PAS - 0.05);
+
+      // Les temps des scènes 3 et 4 sont écrits pour PAS = 1 ; D les décale si on change le rythme des créations.
+      const D = 6 * (PAS - 1);
+      ["to", "fromTo", "set"].forEach((m) => { const f = tl[m].bind(tl); tl[m] = (...a) => { if (typeof a[a.length - 1] === "number") a[a.length - 1] += D; return f(...a); }; });
+
+      // ═ SCÈNE 3 : LA NOUVEAUTÉ (le chocolat redescend plein écran) ═
+      tl.to("#band", { y: 0, duration: 0.45, ease: "power3.inOut" }, 11.68);
+      tl.set("#s2", { autoAlpha: 0 }, 12.1);
+      tl.set("#s3", { autoAlpha: 1 }, 11.9);
+      tl.fromTo(["#rays", "#halo"], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, immediateRender: false }, 12.15);
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: 4.2, ease: "none", immediateRender: false }, 12.0);
+      tl.fromTo("#nv", { autoAlpha: 0, scale: 2.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, 12.08);
+      tl.fromTo("#pral", { autoAlpha: 0, scale: 0.25, rotation: -14, y: 200 }, { autoAlpha: 1, scale: 1, rotation: 0, y: 0, duration: 0.55, ease: "back.out(1.6)", immediateRender: false }, 12.3);
+      tl.to("#pral", { y: -18, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 2 }, 12.9);
+      monte("#nvn", 12.7, 50);
+      monte("#nvs", 12.95, 30);
+      pop("#nvp", 13.25, 0.3, 0.5);
+      monte("#nvq", 13.45, 20, 0.25);
+      pop("#ov3", 13.7, 0.45, 0.1);
+      sparks.forEach((s, i) => {
+        const a = (i / sparks.length) * Math.PI * 2;
+        tl.fromTo(s, { autoAlpha: 1, x: 0, y: 0, scale: 0.4, rotation: 0 }, { x: Math.cos(a) * 330, y: Math.sin(a) * 210, scale: 1.3, rotation: 180, duration: 0.6, ease: "power3.out", immediateRender: false }, 13.76);
+        tl.to(s, { autoAlpha: 0, duration: 0.25 }, 14.15 + (i % 3) * 0.05);
+      });
+      tl.to("#ov3", { scale: 1.1, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 14.7);
+      tl.to(["#nv", "#pral", "#nvn", "#nvs", "#nvp", "#nvq", "#ov3"], { autoAlpha: 0, y: -90, duration: 0.24, ease: "power2.in", stagger: 0.02 }, 15.55);
+      tl.to(["#rays", "#halo"], { autoAlpha: 0, duration: 0.25 }, 15.55);
+
+      // ═ SCÈNE 4 : FIN ═
+      tl.to("#band", { y: BANDEAU, duration: 0.5, ease: "power3.inOut" }, 15.7);
+      tl.set("#s3", { autoAlpha: 0 }, 15.95);
+      tl.set("#s4", { autoAlpha: 1 }, 15.8);
+      tl.fromTo("#e-logo", { autoAlpha: 0, scale: 0.3, rotation: -25 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)", immediateRender: false }, 15.95);
+      monte("#e-a", 16.15, 60);
+      monte("#e-b", 16.3, 60);
+      pop("#e-url", 16.6, 0.4, 0.4);
+      monte("#e-c", 16.85, 30);
+      tl.fromTo("#e1", { autoAlpha: 0, x: -300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 17.0);
+      tl.fromTo("#e3", { autoAlpha: 0, x: 300 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, 17.08);
+      tl.fromTo("#e2", { autoAlpha: 0, y: 200, scale: 0.5 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, 17.16);
+      tl.to("#mention", { autoAlpha: 0.75, duration: 0.3 }, 16.4);
+      tl.to("#e-url", { scale: 1.07, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 17.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
