@@ -160,8 +160,7 @@ def royaume_cidre():
     return "\n".join(b)
 
 if __name__ == "__main__":
-    for nom, f in (("galette-cidre-offert", galette_cidre), ("feves-a-collectionner", feves_collection),
-                   ("tarifs-galettes", tarifs), ("offre-2-galettes", deux_galettes),
-                   ("royaume-cidre-offert", royaume_cidre)):
+    # Les quatre autres affichettes sont dans build_creatif.py (compositions variées).
+    for nom, f in (("galette-cidre-offert", galette_cidre),):
         p = HERE / f"galzin-epiphanie-{nom}-A5.svg"
         p.write_text(svg(W, H, f(), f"Galzin - Epiphanie 2027 - {nom} A5"), encoding="utf-8"); print(p.name)

@@ -156,3 +156,4 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
 - **Royaume** (brioche des rois) : **jamais de fèves Minions dessus** — les fèves Minions ne sont que dans les galettes.
 - Offre « cidre offert » : la **bouteille doit être en grand et au premier plan**, devant le produit, pas cachée derrière.
 - Livrer tous les SVG d'une campagne regroupés dans un seul zip pour qu'il les ouvre et les assemble dans Illustrator.
+- **Varier les formes d'un visuel à l'autre** (Noah, déc. 2026 : « c'est tout le temps les mêmes formes ») : dans une même campagne, ne jamais répéter « crème en haut, vague, chocolat en bas ». Alterner : chocolat en haut / crème en bas, grand rond chocolat central, vague verticale (colonne), coupe en diagonale avec textes penchés, titre calé à gauche sur deux lignes… Exemples : `affichettes/epiphanie-2027/build_creatif.py`.
