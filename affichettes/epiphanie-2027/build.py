@@ -92,7 +92,7 @@ def feves_collection():
          image(IMG / "galette-feves-minions.png", 190, 650, 1100, 930, 1100, id="galette-feves"), '</g>',
          f'<g id="PASTILLE"><rect x="60" y="1610" width="{W - 120}" height="390" rx="90" fill="{CR}"/></g>',
          '<g id="FEVES">' + "".join(feve(n, 135 + i * 134.5, 1968, 185 if i % 2 else 200) for i, n in enumerate([1, 5, 3, 9, 6, 2, 8, 4, 10, 7])) + '</g>',
-         '<g id="TEXTES">', entete("Cette année, dans nos galettes…", "LES FÈVES MINIONS", ["De nombreuses fèves à collectionner !"]),
+         '<g id="TEXTES">', entete("Cette année, dans nos galettes…", "LES FÈVES MINIONS", ["De nombreuses fèves à collectionner !", "Galettes frangipane, pommes ou Nutella"]),
          text(W / 2, 1705, "LAQUELLE SERA DANS VOTRE PART ?", 62, CH, spacing=2), '</g>',
          f'<g id="LOGO_MENTIONS">{logo(60, 640, 230)}{pied()}</g>']
     return "\n".join(b)
@@ -128,7 +128,7 @@ def deux_galettes():
          image(IMG / "galette-feuille-2.png", 560, 820, 1060, 790, 1150, id="galette-2"),
          image(IMG / "galette-losanges-2.png", -70, 1010, 1080, 810, 1150, id="galette-1"),
          feve(5, 1180, 1790, 250, 4), feve(8, 560, 1150, 235, -4), feve(1, 1090, 900, 225, 3), '</g>',
-         '<g id="TEXTES">', entete("Plus on est de fous…", "2 GALETTES", ["Les deux galettes de 20 cm"], y=190),
+         '<g id="TEXTES">', entete("Plus on est de fous…", "2 GALETTES", ["Les deux galettes de 20 cm", "Frangipane, pommes ou Nutella"], y=190),
          '</g>', '<g id="PICTOS">' + eclat(215, 960, 175, rot=-8) + '</g>',
          f'<g transform="rotate(-8 215 960)">' + text(215, 995, "LES 2", 110, CH) + '</g>',
          '<g id="PRIX">' + ovale_prix(1080, 1840, 330, 150, "33€", size=170, rot=-5)
