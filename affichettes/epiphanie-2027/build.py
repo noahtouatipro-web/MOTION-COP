@@ -136,8 +136,29 @@ def deux_galettes():
          f'<g id="LOGO_MENTIONS">{pied()}</g>']
     return "\n".join(b)
 
+def royaume_cidre():
+    """À l'achat d'un royaume, une bouteille de cidre offerte : le royaume en héros, la bouteille derrière, à droite."""
+    courbe = f"M0 800 C 330 930, 820 640, {W} 760 V{H} H0 Z"
+    titre = "CIDRE OFFERT !"
+    corps = impact_ajuste(titre, W - 200)
+    yt = 250 + corps * 0.82
+    b = [fond(courbe),
+         '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1250, 1690, 190, 40), ombre(610, 1700, 700, 95),
+         image(IMG / "cidre-val-de-rance.png", 1105, 660, 285, 1040, 1000, id="cidre"),
+         image(IMG / "royaume.png", -70, 880, 1370, 880, 1400, id="royaume"),
+         feve(9, 960, 1000, 235, 4), feve(3, 420, 985, 225, -4), '</g><g id="TEXTES">',
+         slab(W / 2, 200, "Pour l'Épiphanie, chez Galzin…", 92, CH),
+         text(W / 2, yt, titre, corps, CH),
+         slab(W / 2, yt + 105, "pour l'achat d'un royaume", 66, CH),
+         slab(W / 2, yt + 180, "Brioche des rois aux fruits confits, 400 g", 50, CH),
+         '</g><g id="PRIX">', ovale_prix(1080, 1850, 330, 145, "19,90€", size=135, rot=-5),
+         slab(120, 1835, "Le royaume + la bouteille", 54, CR, "start"), slab(120, 1905, "de cidre offerte", 54, CR, "start"), '</g>',
+         f'<g id="LOGO_MENTIONS">{logo(55, 610, 250)}{pied(alcool=True)}</g>']
+    return "\n".join(b)
+
 if __name__ == "__main__":
     for nom, f in (("galette-cidre-offert", galette_cidre), ("feves-a-collectionner", feves_collection),
-                   ("tarifs-galettes", tarifs), ("offre-2-galettes", deux_galettes)):
+                   ("tarifs-galettes", tarifs), ("offre-2-galettes", deux_galettes),
+                   ("royaume-cidre-offert", royaume_cidre)):
         p = HERE / f"galzin-epiphanie-{nom}-A5.svg"
         p.write_text(svg(W, H, f(), f"Galzin - Epiphanie 2027 - {nom} A5"), encoding="utf-8"); print(p.name)
