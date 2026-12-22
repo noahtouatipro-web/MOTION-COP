@@ -64,7 +64,80 @@ def galette_cidre():
          text(W / 2, 2035, ALCOOL, 33, CR, HEROICA), text(W / 2, 2078, "Photos non contractuelles", 28, CR, HEROICA, italic=True), '</g>']
     return "\n".join(b)
 
+def entete(accroche, titre, details, y=200, marge=100):
+    """Les trois niveaux de texte du haut : accroche italique, titre Impact pleine largeur, détail italique."""
+    corps = min(impact_ajuste(titre, W - 2 * marge), 300)
+    yt = y + 50 + corps * 0.82
+    out = [slab(W / 2, y, accroche, min(88, (W - 2 * marge) / (0.52 * len(accroche))), CH), text(W / 2, yt, titre, corps, CH)]
+    out += [slab(W / 2, yt + 100 + i * 72, d, 58, CH) for i, d in enumerate(details)]
+    return "".join(out)
+
+def pied(alcool=False):
+    return ((text(W / 2, 2035, ALCOOL, 33, CR, HEROICA) if alcool else "")
+            + text(W / 2, 2078, "Photos non contractuelles", 28, CR, HEROICA, italic=True))
+
+def eclat(cx, cy, r, n=12, rot=0):
+    import math
+    pts = []
+    for i in range(n * 2):
+        a = math.radians(rot + i * 180 / n)
+        rr = r * (1 + 0.12 * ((i * 5) % 3 - 1)) if i % 2 == 0 else r * 0.62
+        pts.append(f"{cx + rr * math.cos(a):.0f},{cy + rr * math.sin(a):.0f}")
+    return f'<polygon points="{" ".join(pts)}" fill="url(#Cuivre2027)" stroke="{CH}" stroke-width="10" stroke-linejoin="round"/>'
+
+def feves_collection():
+    """Les fèves en vedette : la galette aux fèves en héros, puis les dix fèves alignées sur une pastille crème."""
+    courbe = f"M0 760 C 380 900, 900 620, {W} 780 V{H} H0 Z"
+    b = [fond(courbe), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(740, 1560, 560, 70),
+         image(IMG / "galette-feves-minions.png", 190, 650, 1100, 930, 1100, id="galette-feves"), '</g>',
+         f'<g id="PASTILLE"><rect x="60" y="1610" width="{W - 120}" height="390" rx="90" fill="{CR}"/></g>',
+         '<g id="FEVES">' + "".join(feve(n, 135 + i * 134.5, 1968, 185 if i % 2 else 200) for i, n in enumerate([1, 5, 3, 9, 6, 2, 8, 4, 10, 7])) + '</g>',
+         '<g id="TEXTES">', entete("Cette année, dans nos galettes…", "LES FÈVES MINIONS", ["De nombreuses fèves à collectionner !"]),
+         text(W / 2, 1705, "LAQUELLE SERA DANS VOTRE PART ?", 62, CH, spacing=2), '</g>',
+         f'<g id="LOGO_MENTIONS">{logo(60, 640, 230)}{pied()}</g>']
+    return "\n".join(b)
+
+def tarifs():
+    """La carte des galettes : une galette en héros qui sort du cadre, la liste des prix sur le chocolat."""
+    courbe = f"M0 640 C 420 560, 900 820, {W} 700 V{H} H0 Z"
+    lignes = [("FRANGIPANE", None), ("Individuelle", "3,80€"), ("20 cm", "17,90€"), ("24 cm", "19,90€"), ("28 cm", "25,90€"),
+              ("POMMES", None), ("20 cm", "17,90€"), ("NUTELLA", None), ("20 cm", "17,90€"), ("ROYAUME", None), ("400 g", "19,90€")]
+    b = [fond(courbe), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1150, 1260, 480, 70),
+         image(IMG / "galette-feuille-1.png", 760, 600, 900, 660, 1100, id="galette"),
+         feve(9, 1010, 1340, 215, -4), feve(6, 1200, 1390, 235, 4), feve(3, 1380, 1345, 210, -3), '</g>', '<g id="TEXTES">',
+         entete("Pour l'Épiphanie, chez Galzin", "NOS GALETTES DES ROIS", ["Faites maison, 100 % pur beurre"], y=180)]
+    y = 900
+    for nom, px in lignes:
+        if px is None:
+            y += 38
+            b.append(text(90, y, nom, 78, CJ, anchor="start", spacing=2)); y += 78
+        else:
+            b.append(slab(110, y, nom, 60, CR, "start"))
+            b.append(f'<line x1="430" y1="{y - 14}" x2="560" y2="{y - 14}" stroke="{CR}" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>')
+            b.append(slab(820, y, px, 68, CJ, "end")); y += 80
+    b += ['</g>', '<g id="PICTOS">' + eclat(1160, 1720, 270, rot=-10) + '</g>',
+          f'<g transform="rotate(-10 1160 1720)">' + text(1160, 1690, "FÈVES", 80, CH) + text(1160, 1762, "LES MINIONS", 54, CH)
+          + slab(1160, 1814, "à collectionner", 34, CH) + '</g>',
+          f'<g id="LOGO_MENTIONS">{pied()}</g>']
+    return "\n".join(b)
+
+def deux_galettes():
+    """L'offre 2 galettes 20 cm : deux galettes en héros qui se chevauchent, éclat « LES 2 » et prix."""
+    courbe = f"M0 790 C 330 660, 860 930, {W} 760 V{H} H0 Z"
+    b = [fond(courbe), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(740, 1740, 720, 100),
+         image(IMG / "galette-feuille-2.png", 560, 820, 1060, 790, 1150, id="galette-2"),
+         image(IMG / "galette-losanges-2.png", -70, 1010, 1080, 810, 1150, id="galette-1"),
+         feve(5, 1180, 1790, 250, 4), feve(8, 560, 1150, 235, -4), feve(1, 1090, 900, 225, 3), '</g>',
+         '<g id="TEXTES">', entete("Plus on est de fous…", "2 GALETTES", ["Les deux galettes de 20 cm"], y=190),
+         '</g>', '<g id="PICTOS">' + eclat(215, 960, 175, rot=-8) + '</g>',
+         f'<g transform="rotate(-8 215 960)">' + text(215, 995, "LES 2", 110, CH) + '</g>',
+         '<g id="PRIX">' + ovale_prix(1080, 1840, 330, 150, "33€", size=170, rot=-5)
+         + slab(430, 1880, "au lieu de 35,80€", 62, CR) + '</g>',
+         f'<g id="LOGO_MENTIONS">{pied()}</g>']
+    return "\n".join(b)
+
 if __name__ == "__main__":
-    for nom, f in (("galette-cidre-offert", galette_cidre),):
+    for nom, f in (("galette-cidre-offert", galette_cidre), ("feves-a-collectionner", feves_collection),
+                   ("tarifs-galettes", tarifs), ("offre-2-galettes", deux_galettes)):
         p = HERE / f"galzin-epiphanie-{nom}-A5.svg"
         p.write_text(svg(W, H, f(), f"Galzin - Epiphanie 2027 - {nom} A5"), encoding="utf-8"); print(p.name)
