@@ -1,0 +1,16 @@
+{
+  "_mode_emploi": "Renseigner le logo et les couleurs Victoire, puis lancer : python3 build_victoire.py",
+  "logo": "victoire/victoire-logo.png",
+  "couleurs": {
+    "_fonce (remplace le chocolat Galzin)": null,
+    "_clair (remplace la crème Galzin)": null,
+    "_accent (remplace le cuivre Galzin)": null
+  },
+  "fonce": null,
+  "fonce_chaud": null,
+  "clair": null,
+  "clair_accent": null,
+  "accent_fonce": null,
+  "accent_clair": null,
+  "textes": {"chez Galzin": "chez Victoire", "Galzin - ": "Victoire - ", "Galzin x": "Victoire x"}
+}
