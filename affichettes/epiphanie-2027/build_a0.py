@@ -9,7 +9,7 @@ from scipy import ndimage
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE / "../../.claude/skills/galzin-da/scripts"))
 from galzin_kit import HEROICA, IMPACT, svg, text, logo
-from build import badge5
+from build import badge5, couronne_reelle
 
 SRC = Image.open(HERE / "a0/source-galzin-x-minions-1081px.webp").convert("RGB")
 A = np.asarray(SRC).astype(float)
@@ -77,6 +77,7 @@ def build():
     choc = courbe(0, PW) + f" V{H} H0 Z"
     b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{hexa(CREME)}"/><path d="{choc}" fill="{hexa(CHOC)}"/></g>',
          f'<g id="PHOTOS">{img("photos-galettes-feves-minion", photos)}{img("logo-minions", minions)}</g>',
+         f'<g id="COURONNE_GALETTE" transform="translate(0 {Y0:.0f}) scale({K:.4f})">{couronne_reelle(315, 1165, 145, 118)}</g>',
          f'<defs><path id="LIGNE_TEXTE" d="{courbe(96, 1081, dy=-13)}"/></defs>',
          '<g id="TEXTES">',
          slab(530, 125, "Cette année pour l’épiphanie,", 54),

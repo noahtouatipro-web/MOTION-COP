@@ -2,7 +2,7 @@
 Chaque affichette a sa propre structure : chocolat en haut / crème en bas, grand rond, vague verticale, diagonale.
 Usage : python3 build_creatif.py   (la version « vague classique » galette + cidre reste dans build.py)"""
 import math
-from build import (HERE, IMG, W, H, E, CH, CR, CJ, ALCOOL, HEROICA, slab, impact_ajuste, feve, ombre, eclat, couronne, badge5,
+from build import (HERE, IMG, W, H, E, CH, CR, CJ, ALCOOL, HEROICA, slab, impact_ajuste, feve, ombre, eclat, couronne, couronne_reelle, badge5,
                    text, image, logo, ovale_prix, motif, svg)
 
 def fond(forme, extra=""):
@@ -65,7 +65,7 @@ def tarifs():
     b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1230, 800, 420, 60, 0.35), ombre(1220, 1590, 430, 60, 0.35),
          image(IMG / "galette-feuille-1.png", 860, 320, 880, 635, 1100, id="galette"),
          image(IMG / "royaume.png", 790, 1070, 900, 600, 1300, id="royaume"),
-         feve(9, 1050, 990, 215, -4), feve(6, 1235, 1030, 230, 4), feve(3, 1395, 1000, 205, -3), '</g>', '<g id="TEXTES">',
+         couronne_reelle(1250, 590, 215, 185), feve(9, 1050, 990, 215, -4), feve(6, 1235, 1030, 230, 4), feve(3, 1395, 1000, 205, -3), '</g>', '<g id="TEXTES">',
          slab(80, 140, "Pour l'Épiphanie…", 80, CJ, "start"),
          text(80, 170 + c * 0.80, "NOS GALETTES", c, CR, anchor="start"), text(80, 170 + c * 1.72, "& ROYAUMES", c, CR, anchor="start"),
          slab(80, 170 + c * 1.72 + 80, "Galettes et royaumes réalisés", 52, CJ, "start"),
@@ -99,7 +99,7 @@ def deux_galettes():
          '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(780, 1740, 700, 90),
          image(IMG / "galette-feuille-2.png", 560, 930, 1040, 770, 1150, id="galette-2"),
          image(IMG / "galette-losanges-2.png", -110, 1070, 1000, 750, 1150, id="galette-1"),
-         feve(8, 430, 1190, 235, -4), feve(1, 1130, 1010, 225, 3), '</g>',
+         feve(8, 430, 1190, 235, -4), couronne_reelle(1090, 1215, 260, 215), '</g>',
          '<g id="PRIX">', ovale_prix(1090, 1890, 320, 140, "33€", size=140, rot=-10),
          '<g transform="rotate(-10 370 1960)">' + text(370, 1950, "LES 2 POUR", 84, CJ) + slab(370, 2020, "au lieu de 35,80€", 54, CR) + '</g>', '</g>',
          f'<g id="LOGO_MENTIONS">{logo(45, 45, 200)}{mentions(CR, x=W - 60, anchor="end")}</g>']

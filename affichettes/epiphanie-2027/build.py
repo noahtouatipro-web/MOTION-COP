@@ -55,6 +55,43 @@ def couronne(cx, cy, w, rot=0):
             f'stroke-width="3.2" stroke-linejoin="round"><path d="{pts}"/>{boules}'
             f'<path d="M-50 14 H50" fill="none" stroke-width="2.4"/>{gemmes}</g>')
 
+def couronne_reelle(cx, cy, rx, h, n=12, nom="COURONNE"):
+    """Couronne dorée en volume, posée sur une galette : (cx, cy) = centre de l'ellipse de base, rx = demi-largeur,
+    h = hauteur des pointes. L'arrière (intérieur, plus sombre) passe derrière, l'avant devant ; on voit la galette au milieu."""
+    import math
+    ry = rx * 0.36
+    def bande(t0, t1, pas=120):
+        bas, haut = [], []
+        for i in range(pas + 1):
+            t = t0 + (t1 - t0) * i / pas
+            u = (t - math.pi / 2) * n / (2 * math.pi)
+            dent = 1 - 2 * abs(u - round(u))
+            x, y = cx + rx * math.cos(t), cy + ry * math.sin(t)
+            bas.append((x, y)); haut.append((x, y - h * (0.40 + 0.60 * dent)))
+        return bas, haut
+    def trace(bas, haut):
+        return "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in bas + haut[::-1]) + " Z"
+    ba, ha = bande(math.pi, 2 * math.pi)
+    bf, hf = bande(0, math.pi)
+    lisere = lambda k: "M" + " L".join(f"{x:.0f} {y - h * k:.0f}" for x, y in bf)
+    perles = ""
+    for j in range(n // 2 + 1):
+        t = math.pi / 2 + (j - n // 4) * 2 * math.pi / n
+        if 0.05 < t < math.pi - 0.05:
+            perles += f'<circle cx="{cx + rx * math.cos(t):.0f}" cy="{cy + ry * math.sin(t) - h * 0.215:.0f}" r="{h * 0.045:.0f}"/>'
+    return (f'<defs><linearGradient id="{nom}_OR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5318"/>'
+            f'<stop offset="0.18" stop-color="#E9B95E"/><stop offset="0.36" stop-color="#FCE9B0"/><stop offset="0.55" stop-color="#D99C43"/>'
+            f'<stop offset="0.78" stop-color="#F6D488"/><stop offset="1" stop-color="#8A5318"/></linearGradient>'
+            f'<linearGradient id="{nom}_DOS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B3F14"/>'
+            f'<stop offset="0.5" stop-color="#B57A2E"/><stop offset="1" stop-color="#6B3F14"/></linearGradient>'
+            f'<radialGradient id="{nom}_OMBRE"><stop offset="0.55" stop-color="#1E0D04" stop-opacity="0.55"/><stop offset="1" stop-color="#1E0D04" stop-opacity="0"/></radialGradient></defs>'
+            f'<g id="{nom}" stroke-linejoin="round"><ellipse cx="{cx:.0f}" cy="{cy + ry * 0.25:.0f}" rx="{rx * 1.16:.0f}" ry="{ry * 1.35:.0f}" fill="url(#{nom}_OMBRE)"/>'
+            f'<path d="{trace(ba, ha)}" fill="url(#{nom}_DOS)" stroke="#5A3410" stroke-width="{h * 0.02:.1f}"/>'
+            f'<path d="{trace(bf, hf)}" fill="url(#{nom}_OR)" stroke="#6B3F14" stroke-width="{h * 0.025:.1f}"/>'
+            f'<path d="{lisere(0.10)}" fill="none" stroke="#8A5318" stroke-width="{h * 0.022:.1f}"/>'
+            f'<path d="{lisere(0.33)}" fill="none" stroke="#8A5318" stroke-width="{h * 0.022:.1f}"/>'
+            f'<g fill="#B3261E" stroke="#6B1510" stroke-width="{h * 0.012:.1f}">{perles}</g></g>')
+
 def badge5(x, y, w, sombre=True):
     """Sticker fidélité, formulation validée par Noah (déc. 2026) : « Cagnottez 5 % sur votre carte de fidélité ».
     Tout en Impact (police exacte dans Illustrator). sombre=True : pastille chocolat (sur fond chocolat ou crème)."""

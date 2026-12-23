@@ -165,3 +165,4 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
   - mettre le **royaume** en avant sur la grille des prix (titre « Nos galettes & royaumes », photo) ;
   - **petites couronnes** dessinées sur certains visuels, pas tous (`couronne` dans le même fichier) ;
   - « Photos non contractuelles » sur **tous** les visuels, à vérifier avant chaque envoi.
+  - deux couronnes à alterner : la **petite couronne dessinée** (`couronne`, picto) et la **couronne dorée en volume posée sur la galette** (`couronne_reelle`), demandée par Noah notamment sur les grands formats.
