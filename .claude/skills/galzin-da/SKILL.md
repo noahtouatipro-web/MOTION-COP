@@ -161,7 +161,7 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
   - tailles de galettes en **nombre de personnes**, jamais en cm : D200 = « 4 personnes », D240 = « 8 personnes », D280 = « 10 à 12 personnes » ;
   - ne plus écrire « faites maison, 100 % pur beurre » : écrire **« Galettes et royaumes réalisés par nos pâtissiers »** ;
   - sticker fidélité : **« Cagnottez 5 % sur votre carte de fidélité »** (fonction `badge5` dans `affichettes/epiphanie-2027/build.py`, tout en Impact) ;
-  - visuels Minions : préciser que **la boîte de collection des fèves est aussi en vente** ; les royaumes ont aussi des fèves ;
+  - fèves Minions : **uniquement sur l'affichette A5 des fèves**, dire qu'on peut acheter la boîte avec toutes les fèves et la fève **1 € à l'unité**, avec l'encart qui présente les dix fèves alignées ; les royaumes ont aussi des fèves ;
   - mettre le **royaume** en avant sur la grille des prix (titre « Nos galettes & royaumes », photo) ;
   - **petites couronnes** dessinées sur certains visuels, pas tous (`couronne` dans le même fichier) ;
   - « Photos non contractuelles » sur **tous** les visuels, à vérifier avant chaque envoi.

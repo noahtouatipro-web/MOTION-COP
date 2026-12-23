@@ -85,7 +85,6 @@ def build():
          slab(322, 428, "De nombreuses fèves à collectionner !", 40, "start"),
          f'<text font-family="{HEROICA}" font-style="italic" font-weight="bold" font-size="{36 * K * 0.82:.0f}" fill="{hexa(CHOC)}">'
          f'<textPath xlink:href="#LIGNE_TEXTE" startOffset="0">Galettes et royaumes réalisés par nos pâtissiers</textPath></text>',
-         slab(322, 468, "La boîte de collection est aussi en vente en boutique", 28, "start"),
          f'<g transform="rotate(-90 {X(22):.0f} {Y(810):.0f})">' + text(X(22), Y(810), "Photos non contractuelles", 15 * K * 0.82, hexa(CREME), HEROICA, anchor="start", italic=True) + '</g>',
          '</g>',
          f'<g id="LOGO_BADGE">{logo(X(52), Y(229), 198 * K)}<g transform="translate({X(78):.0f} {Y(596):.0f}) scale({K:.4f})">{badge5(0, 0, 340)}</g></g>']

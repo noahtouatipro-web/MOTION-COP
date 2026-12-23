@@ -36,23 +36,23 @@ def royaume_cidre():
     return "\n".join(b)
 
 def feves_collection():
-    """Grand rond chocolat au centre, la galette dedans, les dix fèves en ronde sur le bas du cercle."""
-    cx, cy, r = W / 2, 1130, 600
+    """Grand rond chocolat avec la galette, puis l'encart de présentation des fèves : les dix alignées,
+    la boîte avec toutes les fèves et la fève à 1 € l'unité (infos données par Noah, uniquement sur ce visuel)."""
+    cx, cy, r = W / 2, 955, 410
     forme = f"M{cx - r} {cy} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0 Z"
-    ronde = ""
-    for i, n in enumerate([1, 5, 3, 9, 6, 2, 8, 4, 10, 7]):
-        a = math.radians(168 - i * 156 / 9)
-        ronde += feve(n, cx + (r + 75) * math.cos(a), cy + (r + 75) * math.sin(a) + 95, 205 if i % 2 else 225, (i % 3 - 1) * 4)
+    rang = "".join(feve(n, 137 + i * 134, 1800, 195 if i % 2 else 212) for i, n in enumerate([1, 5, 3, 9, 6, 2, 8, 4, 10, 7]))
     c = impact_ajuste("LES FÈVES MINIONS", W - 160)
-    b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(cx, 1330, 430, 65),
-         image(IMG / "galette-feves-minions.png", 300, 660, 880, 745, 1100, id="galette-feves"), '</g>',
-         f'<g id="FEVES">{ronde}</g>', '<g id="TEXTES">', slab(W / 2, 150, "Dans nos galettes et nos royaumes…", 80, CH),
+    b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(cx, 1180, 380, 60),
+         image(IMG / "galette-feves-minions.png", 345, 600, 790, 668, 1100, id="galette-feves"), '</g>',
+         f'<g id="ENCART"><rect x="55" y="1425" width="{W - 110}" height="565" rx="70" fill="{CH}" stroke="url(#Cuivre2027)" stroke-width="16"/>'
+         + text(W / 2, 1520, "LAQUELLE SERA DANS VOTRE PART ?", 66, CJ, spacing=2) + '</g>',
+         f'<g id="FEVES">{rang}</g>', '<g id="TEXTES">', slab(W / 2, 150, "Dans nos galettes et nos royaumes…", 80, CH),
          text(W / 2, 185 + c * 0.82, "LES FÈVES MINIONS", c, CH),
          slab(W / 2, 185 + c * 0.82 + 90, "De nombreuses fèves à collectionner !", 66, CH),
-         text(W / 2, 1945, "LAQUELLE SERA DANS VOTRE PART ?", 64, CH, spacing=2),
-         slab(W / 2, 2012, "La boîte de collection est aussi en vente en boutique", 48, CH), '</g>',
-         '<g id="PICTOS">' + couronne(270, 610, 250, -18) + '</g>',
-         f'<g id="LOGO_MENTIONS">{logo(1195, 500, 230)}{mentions(CH)}</g>']
+         slab(W / 2, 1878, "La boîte avec toutes les fèves est en vente en boutique", 50, CR),
+         text(W / 2, 1952, "OU 1 € LA FÈVE À L'UNITÉ", 60, CJ, spacing=2), '</g>',
+         '<g id="PICTOS">' + couronne(395, 640, 230, -18) + '</g>',
+         f'<g id="LOGO_MENTIONS">{logo(1180, 560, 230)}{mentions(CH)}</g>']
     return "\n".join(b)
 
 def tarifs():
