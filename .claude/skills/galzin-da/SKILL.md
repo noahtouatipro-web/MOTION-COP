@@ -157,3 +157,11 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
 - Offre « cidre offert » : la **bouteille doit être en grand et au premier plan**, devant le produit, pas cachée derrière.
 - Livrer tous les SVG d'une campagne regroupés dans un seul zip pour qu'il les ouvre et les assemble dans Illustrator.
 - **Varier les formes d'un visuel à l'autre** (Noah, déc. 2026 : « c'est tout le temps les mêmes formes ») : dans une même campagne, ne jamais répéter « crème en haut, vague, chocolat en bas ». Alterner : chocolat en haut / crème en bas, grand rond chocolat central, vague verticale (colonne), coupe en diagonale avec textes penchés, titre calé à gauche sur deux lignes… Exemples : `affichettes/epiphanie-2027/build_creatif.py`.
+- **Vocabulaire Épiphanie validé (Noah, 23/12/2026)** :
+  - tailles de galettes en **nombre de personnes**, jamais en cm : D200 = « 4 personnes », D240 = « 8 personnes », D280 = « 10 à 12 personnes » ;
+  - ne plus écrire « faites maison, 100 % pur beurre » : écrire **« Galettes et royaumes réalisés par nos pâtissiers »** ;
+  - sticker fidélité : **« Cagnottez 5 % sur votre carte de fidélité »** (fonction `badge5` dans `affichettes/epiphanie-2027/build.py`, tout en Impact) ;
+  - visuels Minions : préciser que **la boîte de collection des fèves est aussi en vente** ; les royaumes ont aussi des fèves ;
+  - mettre le **royaume** en avant sur la grille des prix (titre « Nos galettes & royaumes », photo) ;
+  - **petites couronnes** dessinées sur certains visuels, pas tous (`couronne` dans le même fichier) ;
+  - « Photos non contractuelles » sur **tous** les visuels, à vérifier avant chaque envoi.

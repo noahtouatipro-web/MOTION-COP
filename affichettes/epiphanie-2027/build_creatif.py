@@ -2,7 +2,7 @@
 Chaque affichette a sa propre structure : chocolat en haut / crème en bas, grand rond, vague verticale, diagonale.
 Usage : python3 build_creatif.py   (la version « vague classique » galette + cidre reste dans build.py)"""
 import math
-from build import (HERE, IMG, W, H, CH, CR, CJ, ALCOOL, HEROICA, slab, impact_ajuste, feve, ombre, eclat,
+from build import (HERE, IMG, W, H, E, CH, CR, CJ, ALCOOL, HEROICA, slab, impact_ajuste, feve, ombre, eclat, couronne, badge5,
                    text, image, logo, ovale_prix, motif, svg)
 
 def fond(forme, extra=""):
@@ -25,9 +25,10 @@ def royaume_cidre():
     c = impact_ajuste("OFFERT !", 900)
     b = [fond(forme), '<g id="TEXTES">', slab(80, 175, "Pour l'Épiphanie, chez Galzin…", 78, CJ, "start"),
          text(80, 215 + c * 0.80, "CIDRE", c, CR, anchor="start"), text(80, 215 + c * 1.72, "OFFERT !", c, CR, anchor="start"),
-         slab(80, 215 + c * 1.72 + 105, "pour l'achat d'un royaume", 70, CJ, "start"), '</g>',
+         slab(80, 215 + c * 1.72 + 105, "pour l'achat d'un royaume", 70, CJ, "start"),
+         slab(80, 215 + c * 1.72 + 175, "réalisé par nos pâtissiers", 50, CR, "start"), '</g>',
          '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(520, 1590, 600, 80, 0.45),
-         image(IMG / "royaume.png", -110, 890, 1180, 780, 1400, id="royaume"), ombre(1235, 1735, 220, 42, 0.5),
+         image(IMG / "royaume.png", -110, 930, 1150, 760, 1400, id="royaume"), couronne(905, 345, 220, 14), ombre(1235, 1735, 220, 42, 0.5),
          image(IMG / "cidre-val-de-rance.png", 1070, 400, 345, 1350, 1000, id="cidre"), '</g>',
          '<g id="PRIX">', ovale_prix(370, 1850, 290, 125, "19,90€", size=95, rot=-5),
          slab(700, 1830, "Le royaume", 54, CH, "start"), slab(700, 1895, "+ la bouteille offerte", 54, CH, "start"), '</g>',
@@ -45,38 +46,46 @@ def feves_collection():
     c = impact_ajuste("LES FÈVES MINIONS", W - 160)
     b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(cx, 1330, 430, 65),
          image(IMG / "galette-feves-minions.png", 300, 660, 880, 745, 1100, id="galette-feves"), '</g>',
-         f'<g id="FEVES">{ronde}</g>', '<g id="TEXTES">', slab(W / 2, 150, "Cette année, dans nos galettes…", 80, CH),
+         f'<g id="FEVES">{ronde}</g>', '<g id="TEXTES">', slab(W / 2, 150, "Dans nos galettes et nos royaumes…", 80, CH),
          text(W / 2, 185 + c * 0.82, "LES FÈVES MINIONS", c, CH),
-         slab(W / 2, 185 + c * 0.82 + 90, "10 fèves à collectionner !", 66, CH),
-         text(W / 2, 1985, "LAQUELLE SERA DANS VOTRE PART ?", 64, CH, spacing=2), '</g>',
+         slab(W / 2, 185 + c * 0.82 + 90, "De nombreuses fèves à collectionner !", 66, CH),
+         text(W / 2, 1945, "LAQUELLE SERA DANS VOTRE PART ?", 64, CH, spacing=2),
+         slab(W / 2, 2012, "La boîte de collection est aussi en vente en boutique", 48, CH), '</g>',
+         '<g id="PICTOS">' + couronne(270, 610, 250, -18) + '</g>',
          f'<g id="LOGO_MENTIONS">{logo(1195, 500, 230)}{mentions(CH)}</g>']
     return "\n".join(b)
 
 def tarifs():
-    """Vague verticale : colonne chocolat à gauche avec la carte, galettes qui sortent du bord droit sur la crème."""
+    """Vague verticale : colonne chocolat à gauche avec la carte, galette et royaume qui sortent du bord droit sur la crème."""
     forme = "M0 0 H930 C 1090 420, 800 900, 900 1400 C 960 1700, 1010 1900, 900 2100 H0 Z"
-    lignes = [("FRANGIPANE", None), ("Individuelle", "3,80€"), ("20 cm", "17,90€"), ("24 cm", "19,90€"), ("28 cm", "25,90€"),
-              ("POMMES", None), ("20 cm", "17,90€"), ("NUTELLA", None), ("20 cm", "17,90€"), ("ROYAUME", None), ("400 g", "19,90€")]
-    c = impact_ajuste("NOS GALETTES", 760)
-    b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1230, 820, 420, 60, 0.35), ombre(1180, 1640, 420, 60, 0.35),
-         image(IMG / "galette-feuille-1.png", 850, 330, 900, 650, 1100, id="galette-1"),
-         image(IMG / "galette-losanges-2.png", 850, 1150, 900, 680, 1100, id="galette-2"),
-         feve(9, 1050, 1010, 215, -4), feve(6, 1235, 1050, 230, 4), feve(3, 1395, 1020, 205, -3), '</g>', '<g id="TEXTES">',
-         slab(80, 150, "Pour l'Épiphanie…", 80, CJ, "start"),
-         text(80, 185 + c * 0.80, "NOS GALETTES", c, CR, anchor="start"), text(80, 185 + c * 1.72, "DES ROIS", c, CR, anchor="start"),
-         slab(80, 185 + c * 1.72 + 85, "Faites maison, 100 % pur beurre", 50, CJ, "start")]
-    y = 185 + c * 1.72 + 180
+    lignes = [("GALETTE FRANGIPANE", None), ("Individuelle", "3,80€"), ("4 personnes", "17,90€"), ("8 personnes", "19,90€"),
+              ("10 à 12 personnes", "25,90€"), ("GALETTE POMMES", None), ("4 personnes", "17,90€"),
+              ("GALETTE NUTELLA", None), ("4 personnes", "17,90€"), ("ROYAUME", None), ("400 g", "19,90€")]
+    c = impact_ajuste("& ROYAUMES", 700)
+    b = [fond(forme), '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(1230, 800, 420, 60, 0.35), ombre(1220, 1590, 430, 60, 0.35),
+         image(IMG / "galette-feuille-1.png", 860, 320, 880, 635, 1100, id="galette"),
+         image(IMG / "royaume.png", 790, 1070, 900, 600, 1300, id="royaume"),
+         feve(9, 1050, 990, 215, -4), feve(6, 1235, 1030, 230, 4), feve(3, 1395, 1000, 205, -3), '</g>', '<g id="TEXTES">',
+         slab(80, 140, "Pour l'Épiphanie…", 80, CJ, "start"),
+         text(80, 170 + c * 0.80, "NOS GALETTES", c, CR, anchor="start"), text(80, 170 + c * 1.72, "& ROYAUMES", c, CR, anchor="start"),
+         slab(80, 170 + c * 1.72 + 80, "Galettes et royaumes réalisés", 52, CJ, "start"),
+         slab(80, 170 + c * 1.72 + 140, "par nos pâtissiers", 52, CJ, "start")]
+    y = 170 + c * 1.72 + 205
     for nom, px in lignes:
         if px is None:
-            y += 48
-            b.append(text(80, y, nom, 90, CJ, anchor="start", spacing=2)); y += 94
+            y += 40
+            if nom == "ROYAUME":
+                b.append(couronne(80 + 78 * 0.5 * 7 + 110, y - 38, 110, 10))
+            b.append(text(80, y, nom, 78, CJ, anchor="start", spacing=2)); y += 84
         else:
-            b.append(slab(100, y, nom, 70, CR, "start"))
-            b.append(f'<line x1="480" y1="{y - 16:.0f}" x2="560" y2="{y - 14:.0f}" stroke="{CR}" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>')
-            b.append(slab(800, y, px, 76, CJ, "end")); y += 96
-    b += ['</g>', '<g id="PICTOS">' + eclat(1200, 1900, 175, rot=-10) + '</g>',
-          '<g transform="rotate(-10 1200 1900)">' + text(1200, 1880, "FÈVES", 58, CH) + text(1200, 1932, "LES MINIONS", 40, CH) + '</g>',
-          f'<g id="LOGO_MENTIONS">{logo(1215, 60, 210)}{mentions(CR, x=80, anchor="start")}</g>']
+            fin = 100 + len(nom) * 0.57 * 54 * E
+            b.append(slab(100, y, nom, 54, CR, "start"))
+            if 600 - fin > 90:
+                b.append(f'<line x1="{fin + 25:.0f}" y1="{y - 16:.0f}" x2="595" y2="{y - 16:.0f}" stroke="{CR}" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>')
+            b.append(slab(810, y, px, 64, CJ, "end")); y += 84
+    b += ['</g>', '<g id="PICTOS">' + eclat(1200, 1880, 185, rot=-10) + '</g>',
+          '<g transform="rotate(-10 1200 1880)">' + text(1200, 1860, "FÈVES", 60, CH) + text(1200, 1914, "LES MINIONS", 42, CH) + '</g>',
+          f'<g id="LOGO_MENTIONS">{logo(1215, 60, 210)}{badge5(80, y + 15, 470)}{mentions(CR, x=80, anchor="start")}</g>']
     return "\n".join(b)
 
 def deux_galettes():
@@ -85,7 +94,7 @@ def deux_galettes():
     c = impact_ajuste("2 GALETTES", 1180)
     b = [fond(forme), '<g id="TEXTES" transform="rotate(-10 740 620)">',
          slab(740, 300, "Plus on est de fous…", 92, CH), text(740, 330 + c * 0.80, "2 GALETTES", c, CH),
-         slab(740, 330 + c * 0.80 + 95, "Les deux galettes de 20 cm", 62, CH),
+         slab(740, 330 + c * 0.80 + 95, "Les deux galettes 4 personnes", 62, CH),
          slab(740, 330 + c * 0.80 + 170, "Frangipane, pommes ou Nutella", 62, CH), '</g>',
          '<g id="PHOTOS" clip-path="url(#CLIP_PAGE)">', ombre(780, 1740, 700, 90),
          image(IMG / "galette-feuille-2.png", 560, 930, 1040, 770, 1150, id="galette-2"),

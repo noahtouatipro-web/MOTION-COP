@@ -9,6 +9,7 @@ from scipy import ndimage
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE / "../../.claude/skills/galzin-da/scripts"))
 from galzin_kit import HEROICA, IMPACT, svg, text, logo
+from build import badge5
 
 SRC = Image.open(HERE / "a0/source-galzin-x-minions-1081px.webp").convert("RGB")
 A = np.asarray(SRC).astype(float)
@@ -69,19 +70,6 @@ def img(nom, bloc):
 def slab(xpx, ypx, t, spx, anchor="middle"):
     return text(X(xpx), Y(ypx), t, spx * K * 0.82, hexa(CHOC), HEROICA, anchor=anchor, italic=True, bold=True)
 
-def badge():
-    """Badge fidélité redessiné comme sur le visuel d'origine (texte en Myriad Pro Bold, police du client)."""
-    cr, cu = hexa(CREME), "#C27A3D"
-    t = lambda x, y, txt, s: (f'<text x="{X(x):.0f}" y="{Y(y):.0f}" font-family="Myriad Pro, Arial" font-weight="bold" '
-                              f'font-size="{s * K:.0f}" fill="{cr}">{txt}</text>')
-    return ('<g id="badge-fidelite">'
-            f'<rect x="{X(82):.0f}" y="{Y(598):.0f}" width="{346 * K:.0f}" height="{107 * K:.0f}" rx="{53.5 * K:.0f}" fill="#3A2213" stroke="{cr}" stroke-width="{2.6 * K:.0f}"/>'
-            f'<path d="M{X(177):.0f} {Y(604):.0f} A{90 * K:.0f} {90 * K:.0f} 0 0 1 {X(177):.0f} {Y(699):.0f}" fill="none" stroke="{cu}" stroke-width="{2.4 * K:.0f}"/>'
-            + text(X(137), Y(689), "5%", 70 * K, cr)
-            + t(203, 634, "toujours crédités", 24) + t(203, 657, "en plus sur votre", 24)
-            + f'<rect x="{X(198):.0f}" y="{Y(663):.0f}" width="{204 * K:.0f}" height="{35 * K:.0f}" rx="{9 * K:.0f}" fill="url(#Cuivre2027)"/>'
-            + text(X(300), Y(691), "CARTE DE FIDÉLITÉ", 25 * K, "#3A2213") + '</g>')
-
 def build():
     minions = decoupe((258, 250, 1010, 395), CREME, [(262, 254), (1005, 390)])
     photos = decoupe((0, 430, PW, PH), CHOC, [(450, 720), (30, 1200), (1050, 1300), (470, 800)], zone_creme=True,
@@ -89,15 +77,17 @@ def build():
     choc = courbe(0, PW) + f" V{H} H0 Z"
     b = [f'<g id="FOND"><rect width="{W}" height="{H}" fill="{hexa(CREME)}"/><path d="{choc}" fill="{hexa(CHOC)}"/></g>',
          f'<g id="PHOTOS">{img("photos-galettes-feves-minion", photos)}{img("logo-minions", minions)}</g>',
-         f'<defs><path id="LIGNE_TEXTE" d="{courbe(186, 1070, dy=-13)}"/></defs>',
+         f'<defs><path id="LIGNE_TEXTE" d="{courbe(96, 1081, dy=-13)}"/></defs>',
          '<g id="TEXTES">',
          slab(530, 125, "Cette année pour l’épiphanie,", 54),
          slab(530, 185, "les Minions s’emparent de nos galettes !!", 54),
          slab(322, 428, "De nombreuses fèves à collectionner !", 40, "start"),
-         f'<text font-family="{HEROICA}" font-style="italic" font-weight="bold" font-size="{39 * K * 0.82:.0f}" fill="{hexa(CHOC)}">'
-         f'<textPath xlink:href="#LIGNE_TEXTE" startOffset="0">Galettes faites maison 100% pur beurre</textPath></text>',
+         f'<text font-family="{HEROICA}" font-style="italic" font-weight="bold" font-size="{36 * K * 0.82:.0f}" fill="{hexa(CHOC)}">'
+         f'<textPath xlink:href="#LIGNE_TEXTE" startOffset="0">Galettes et royaumes réalisés par nos pâtissiers</textPath></text>',
+         slab(322, 468, "La boîte de collection est aussi en vente en boutique", 28, "start"),
+         f'<g transform="rotate(-90 {X(22):.0f} {Y(810):.0f})">' + text(X(22), Y(810), "Photos non contractuelles", 15 * K * 0.82, hexa(CREME), HEROICA, anchor="start", italic=True) + '</g>',
          '</g>',
-         f'<g id="LOGO_BADGE">{logo(X(52), Y(229), 198 * K)}{badge()}</g>']
+         f'<g id="LOGO_BADGE">{logo(X(52), Y(229), 198 * K)}<g transform="translate({X(78):.0f} {Y(596):.0f}) scale({K:.4f})">{badge5(0, 0, 340)}</g></g>']
     return svg(W, H, "\n".join(b), "Galzin x Minions - Epiphanie - A0")
 
 if __name__ == "__main__":
