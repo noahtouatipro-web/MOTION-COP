@@ -8,7 +8,7 @@ from PIL import Image
 HERE = Path(__file__).parent
 
 # couleurs Galzin présentes dans les SVG -> clé de la palette Victoire
-ROLES = {"fonce": ["#351F17", "#422918", "#3A2213", "#4A2A1C"], "fonce_chaud": ["#7A4426", "#5A3423"],
+ROLES = {"fonce": ["#351F17", "#422918", "#3A2213", "#4A2A1C"], "fonce_chaud": ["#7A4426"], "fonce_motif": ["#5A3423"],
          "clair": ["#FDE9D4", "#FFEFE0"], "clair_accent": ["#FDEABD", "#F2D8BC"],
          "accent_fonce": ["#8A4A1C", "#AE5828", "#C27A3D"], "accent_clair": ["#F1C680", "#D89D58", "#EDB868"]}
 
@@ -24,7 +24,7 @@ def logo_victoire(m, chemin):
             f'xlink:href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
 
 def decliner(svg, cfg, racine):
-    manque = [k for k in ROLES if not cfg.get(k)]
+    manque = [k for k in ("fonce", "clair") if not cfg.get(k)]
     if manque:
         sys.exit("Couleurs Victoire à renseigner dans le JSON : " + ", ".join(manque))
     logo = racine / cfg["logo"]
@@ -35,7 +35,7 @@ def decliner(svg, cfg, racine):
     morceaux = re.split(r'(base64,[A-Za-z0-9+/=]+)', svg)          # ne jamais toucher aux photos
     for i in range(0, len(morceaux), 2):
         for role, anciennes in ROLES.items():
-            for a in anciennes:
+            for a in anciennes if cfg.get(role) else ():   # rôle non renseigné : on garde la teinte Galzin
                 morceaux[i] = re.sub(a, cfg[role].upper(), morceaux[i], flags=re.I)
         for a, b in cfg.get("textes", {}).items():
             morceaux[i] = morceaux[i].replace(a, b)

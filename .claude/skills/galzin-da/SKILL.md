@@ -166,3 +166,10 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
   - **petites couronnes** dessinées sur certains visuels, pas tous (`couronne` dans le même fichier) ;
   - « Photos non contractuelles » sur **tous** les visuels, à vérifier avant chaque envoi.
   - deux couronnes à alterner : la **petite couronne dessinée** (`couronne`, picto) et la **couronne dorée en volume posée sur la galette** (`couronne_reelle`), demandée par Noah notamment sur les grands formats.
+
+## Déclinaison « Boulangerie Victoire » (1952)
+
+- Mêmes visuels que Galzin, **mises en page strictement identiques**, avec le logo et les couleurs Victoire (demande de Noah, déc. 2026).
+- Logo : `affichettes/epiphanie-2027/victoire/victoire-logo.png` (PNG détouré 1373 × 1282, fourni par Noah ; pas de version vectorielle).
+- Couleurs relevées sur le logo : rouge `#771A19`, bordeaux foncé `#571B1F`. Palette utilisée : fond foncé `#4F171B` (dégradé vers `#8A2220`), clair `#FFF7F0`, clair accent `#F7E3D3` ; le cuivre des prix est gardé.
+- Outil : `affichettes/epiphanie-2027/build_victoire.py` + `victoire/victoire.json` — part des SVG Galzin et ne change que logo, palette et « chez Galzin » → « chez Victoire ».

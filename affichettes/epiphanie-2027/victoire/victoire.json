@@ -1,16 +1,16 @@
 {
-  "_mode_emploi": "Renseigner le logo et les couleurs Victoire, puis lancer : python3 build_victoire.py",
+  "_mode_emploi": "Couleurs relevées sur le logo Victoire (rouge #771A19, bordeaux foncé du centre). Valeur null = on garde la teinte Galzin. Lancer : python3 build_victoire.py",
   "logo": "victoire/victoire-logo.png",
-  "couleurs": {
-    "_fonce (remplace le chocolat Galzin)": null,
-    "_clair (remplace la crème Galzin)": null,
-    "_accent (remplace le cuivre Galzin)": null
-  },
-  "fonce": null,
-  "fonce_chaud": null,
-  "clair": null,
-  "clair_accent": null,
+  "fonce": "#4F171B",
+  "fonce_chaud": "#8A2220",
+  "clair": "#FFF7F0",
+  "clair_accent": "#F7E3D3",
   "accent_fonce": null,
   "accent_clair": null,
-  "textes": {"chez Galzin": "chez Victoire", "Galzin - ": "Victoire - ", "Galzin x": "Victoire x"}
+  "textes": {
+    "chez Galzin": "chez Victoire",
+    "Galzin - ": "Victoire - ",
+    "Galzin x": "Victoire x"
+  },
+  "fonce_motif": "#6E2023"
 }
