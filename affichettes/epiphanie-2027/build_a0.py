@@ -14,6 +14,7 @@ from build import badge5, couronne_reelle
 SRC = Image.open(HERE / "a0/source-galzin-x-minions-1081px.webp").convert("RGB")
 A = np.asarray(SRC).astype(float)
 PW, PH = SRC.size
+HR = Image.open(HERE / "a0/source-agrandie-x4.jpg").convert("RGB")
 W, H = 8410, 11890
 K = W / PW
 Y0 = H - PH * K                      # la galette est coupée par le bas : le supplément de hauteur va en haut
@@ -37,7 +38,7 @@ def courbe(x0, x1, dy=0, pas=60, debut="M"):
               f"{X(b):.0f} {Y(p(b) + dy):.0f}")
     return d
 
-def decoupe(box, fond, graines, zone_creme=False, efface=(), facteur=3):
+def decoupe(box, fond, graines, zone_creme=False, efface=(), facteur=4):
     """Morceau de l'image source rendu transparent là où c'est le fond uni, puis agrandi."""
     x0, y0, x1, y1 = box
     a = A[y0:y1, x0:x1]
@@ -55,8 +56,10 @@ def decoupe(box, fond, graines, zone_creme=False, efface=(), facteur=3):
         alpha[(xx < 5) | (xx > PW - 6)] = 0                 # colonnes de bord de l'image source (filet clair à gauche vu sur le PDF d'impression)
     for ex0, ey0, ex1, ey1 in efface:
         alpha[max(ey0 - y0, 0):ey1 - y0, max(ex0 - x0, 0):ex1 - x0] = 0
-    rgb = Image.fromarray(a.astype("uint8")).resize(((x1 - x0) * facteur, (y1 - y0) * facteur), Image.LANCZOS)
-    rgb = rgb.filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
+    # couleurs : source lissée (2/3) puis agrandie ×4 par super-résolution (a0/source-agrandie-x4.jpg),
+    # sinon les contours en dents de scie de l'image 1081 px se voient énormément en A0
+    rgb = HR.crop((x0 * 4, y0 * 4, x1 * 4, y1 * 4)).resize(((x1 - x0) * facteur, (y1 - y0) * facteur), Image.LANCZOS)
+    alpha = ndimage.gaussian_filter(alpha, 0.7)
     al = Image.fromarray((alpha * 255).astype("uint8")).resize(rgb.size, Image.BICUBIC)
     rgb.putalpha(al)
     buf = io.BytesIO(); rgb.save(buf, "PNG", optimize=True)
