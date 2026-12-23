@@ -52,7 +52,7 @@ def decoupe(box, fond, graines, zone_creme=False, efface=(), facteur=3):
         alpha[yy < bord + 4] = 0
         alpha[(yy < bord + 18) & (dist < 70)] = 0          # liseré de compression le long de la courbe
         alpha[(yy < bord + 50) & (dist < 45)] = 0          # ombre floue sous la courbe (laisserait une bande)
-        alpha[((xx < 3) | (xx > PW - 4)) & (dist < 70)] = 0  # colonnes de bord de l'image source
+        alpha[(xx < 5) | (xx > PW - 6)] = 0                 # colonnes de bord de l'image source (filet clair à gauche vu sur le PDF d'impression)
     for ex0, ey0, ex1, ey1 in efface:
         alpha[max(ey0 - y0, 0):ey1 - y0, max(ex0 - x0, 0):ex1 - x0] = 0
     rgb = Image.fromarray(a.astype("uint8")).resize(((x1 - x0) * facteur, (y1 - y0) * facteur), Image.LANCZOS)

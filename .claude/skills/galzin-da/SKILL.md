@@ -173,3 +173,9 @@ Le client a ouvert un SVG dans Illustrator : prix qui se chevauchait dans l'oval
 - Logo : `affichettes/epiphanie-2027/victoire/victoire-logo.png` (PNG détouré 1373 × 1282, fourni par Noah ; pas de version vectorielle).
 - Couleurs relevées sur le logo : rouge `#771A19`, bordeaux foncé `#571B1F`. Palette utilisée : fond foncé `#4F171B` (dégradé vers `#8A2220`), clair `#FFF7F0`, clair accent `#F7E3D3` ; le cuivre des prix est gardé.
 - Outil : `affichettes/epiphanie-2027/build_victoire.py` + `victoire/victoire.json` — part des SVG Galzin et ne change que logo, palette et « chez Galzin » → « chez Victoire ».
+
+## Contrôle du PDF d'impression de Noah (23/12/2026)
+
+- Son PDF assemblé dans Illustrator (« IMPRESIN PREPA.pdf », 11 pages) confirme que **les A5 s'ouvrent chez lui comme sur nos aperçus** (calage Eroika 137 % correct, polices Impact et Eroika Slab Regular / Bold / Bold Italic incorporées).
+- Gros fichiers : le connecteur Drive est limité à 10 Mo ; il met le fichier en « tous les utilisateurs disposant du lien » et on le télécharge par `curl` sur `drive.usercontent.google.com/download?id=…&export=download&confirm=t`, puis il remet « Limité ».
+- Toujours vérifier dans un PDF d'impression : filets clairs sur les bords (images source), fonds perdus (ses plans de travail n'en ont pas), résolution réelle des photos, versions de texte à jour sur chaque page.
