@@ -107,6 +107,9 @@ Les pubs TV doivent pouvoir **tourner en boucle** : vraie end card + fondu de so
 - **Galette des rois** : `galzin-minions-tiktok` (22 s), `galzin-minions-tv` (15 s) — Galzin × Les Minions.
   `galzin-galette-odp` (écran 15 s en boucle, Fabrègues) — opération solidaire avec l'Œuvre des Pupilles (ODP) :
   visuel officiel ODP découpé en calques animés + panneau Galzin.
+  `galzin-galettes-formats` (TV 15 s) — formats : 4 parts/20 cm, 8 parts/24 cm, 10-12 parts/28 cm (pas de 6 parts) ;
+  pommes et Nutella uniquement en 4 parts. `galzin-cidre-offert` (TV 15 s) — cidre offert avec le royaume 400 g ou
+  une galette frangipane 8 ou 10-12 parts.
 - **Divers** : `galzin-outro` (end card), `galzin-beignet-pop` (overlay Halloween).
 - **PLV / print** (`affichettes/`) : petit-déj A5, formule matin A3, pizza de la semaine A3, menus
   boissons chaudes/fraîches, stop-trottoir, stickers (Wi-Fi, allergènes, table), flyer recrutement,
