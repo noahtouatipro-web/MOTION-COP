@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Polices de la charte Galzin : Anton tient lieu d'Impact, Zilla Slab d'Eroika Slab (fichiers locaux). */
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Zilla Slab"; src: url("assets/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "Zilla Slab"; src: url("assets/fonts/zilla-slab-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+      :root {
+        --choco: #5c2e15;
+        --fonce: #3b1f0e;
+        --creme: #fdf0e2;
+        --cuivre: #f1c680;
+        --promo: linear-gradient(90deg, #e8721d 0%, #e30f20 100%);
+        --or: linear-gradient(120deg, #c58243 0%, #f1c680 45%, #d89d58 100%);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fonce); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Anton", sans-serif; color: var(--creme); text-transform: uppercase; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #7a3d1c 0%, var(--choco) 38%, var(--fonce) 100%); }
+      .slab { font-family: "Zilla Slab", serif; font-weight: 700; text-transform: none; }
+      .it { font-style: italic; }
+      .abs { position: absolute; }
+      .c { text-align: center; }
+      .cuivre { color: var(--cuivre); }
+      .pill { display: inline-block; background: var(--promo); color: #fff; border-radius: 999px; white-space: nowrap; }
+      .ovale { position: absolute; border-radius: 50%; background: #f1c680 var(--or); border: 9px solid #2a1509; color: var(--fonce); display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+      .gal { position: absolute; filter: drop-shadow(0 22px 20px rgba(20, 8, 2, 0.55)); }
+      #vague-bas { position: absolute; left: 0; top: 940px; width: 1920px; height: 140px; }
+
+      /* En-tête commun aux scènes 2 et 3 */
+      #tete { left: 0; top: 0; width: 1920px; height: 240px; }
+      #tete svg { position: absolute; inset: 0; }
+      #tete img { position: absolute; left: 70px; top: 20px; width: 128px; height: 128px; }
+      .tete-t { left: 228px; top: 36px; font-size: 88px; line-height: 1.1; white-space: nowrap; }
+
+      /* Scène 1 */
+      #s1-t1 { left: 90px; top: 210px; width: 900px; font-size: 184px; line-height: 1.12; white-space: nowrap; }
+      #s1-t2 { left: 90px; top: 434px; width: 900px; font-size: 184px; line-height: 1.12; white-space: nowrap; }
+      #s1-t3 { left: 90px; top: 720px; width: 900px; font-size: 62px; line-height: 1.1; }
+      #s1-g { left: 1010px; top: 230px; width: 830px; }
+
+      /* Scène 2 : les trois formats, à l'échelle 20 / 24 / 28 cm */
+      .col { position: absolute; top: 0; width: 600px; height: 1080px; }
+      .parts { left: 0; top: 618px; width: 600px; font-size: 118px; line-height: 1.15; white-space: nowrap; }
+      .cm { left: 0; top: 752px; width: 600px; font-size: 48px; line-height: 1.1; }
+      .prix { left: 110px; top: 826px; width: 380px; height: 176px; font-size: 104px; }
+
+      /* Scène 3 */
+      .nom { top: 636px; width: 760px; font-size: 128px; line-height: 1.15; }
+      #s3-ou { left: 860px; top: 420px; width: 200px; font-size: 84px; line-height: 1; }
+      #s3-pill { left: 200px; top: 838px; font-size: 104px; line-height: 1; padding: 22px 64px 30px; }
+      #s3-prix { left: 1330px; top: 806px; width: 430px; height: 206px; font-size: 120px; }
+
+      /* Scène 4 */
+      #s4-l { left: 840px; top: 90px; width: 240px; height: 240px; }
+      #s4-t { left: 0; top: 372px; width: 1920px; font-size: 190px; line-height: 1.12; }
+      #s4-p { left: 0; top: 610px; width: 1920px; }
+      #s4-p span { font-size: 124px; line-height: 1; padding: 26px 80px 36px; }
+      #s4-b { left: 0; top: 850px; width: 1920px; font-size: 62px; line-height: 1.1; }
+      #legal { left: 0; top: 1030px; width: 1880px; text-align: right; font-size: 28px; line-height: 1.1; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-fps="30" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <svg id="vague-bas" viewBox="0 0 1920 140" fill="none" data-layout-allow-overflow>
+        <path d="M0 62C260 20 520 100 860 66C1200 32 1480 96 1920 44V160H0Z" fill="#3b1f0e" fill-opacity="0.55" />
+        <path d="M0 62C260 20 520 100 860 66C1200 32 1480 96 1920 44" stroke="#c58243" stroke-width="7" />
+      </svg>
+
+      <div id="tete" class="abs">
+        <svg viewBox="0 0 1920 240" fill="none">
+          <path d="M0 0H1920V150C1500 220 1020 96 600 160C380 194 170 200 0 180Z" fill="#2a1509" />
+          <path d="M1920 172C1500 242 1020 118 600 182C380 216 170 222 0 202" stroke="#c58243" stroke-width="6" />
+        </svg>
+        <img src="assets/img/galzin-logo.png" alt="Galzin" />
+      </div>
+
+      <div id="s1">
+        <div id="s1-t1" class="abs">Nos galettes</div>
+        <div id="s1-t2" class="abs cuivre">des Rois</div>
+        <div id="s1-t3" class="abs slab it">Faites maison, 100 % pur beurre</div>
+        <img id="s1-g" class="gal" src="assets/img/galette-3.png" alt="" />
+      </div>
+
+      <div id="s2">
+        <div id="s2-h" class="abs tete-t">Galette <span class="cuivre">frangipane</span></div>
+        <div id="cols"></div>
+      </div>
+
+      <div id="s3">
+        <div id="s3-h" class="abs tete-t">Et aussi…</div>
+        <img id="s3-g1" class="gal" style="left: 230px; top: 226px; width: 560px" src="assets/img/galette-1.png" alt="" />
+        <img id="s3-g2" class="gal" style="left: 1130px; top: 196px; width: 560px" src="assets/img/galette-2.png" alt="" />
+        <div id="s3-n1" class="abs c nom" style="left: 130px">Pommes</div>
+        <div id="s3-ou" class="abs c slab it cuivre">ou</div>
+        <div id="s3-n2" class="abs c nom" style="left: 1030px">Nutella</div>
+        <div id="s3-pill" class="abs pill">Uniquement en 4 parts</div>
+        <div id="s3-prix" class="ovale"><span>17,90 €</span></div>
+      </div>
+
+      <div id="s4">
+        <img id="s4-l" class="abs" src="assets/img/galzin-logo.png" alt="Galzin" />
+        <div id="s4-t" class="abs c">Nos galettes des Rois</div>
+        <div id="s4-p" class="abs c"><span class="pill">Disponibles dès maintenant</span></div>
+        <div id="s4-b" class="abs c slab it cuivre">dans votre boutique Galzin</div>
+      </div>
+      <div id="legal" class="abs slab it">Photos non contractuelles</div>
+    </div>
+
+    <script>
+      // ── CONTENU — à modifier ici
+      const FORMATS = [
+        { parts: "4 parts", cm: 20, prix: "17,90 €" },
+        { parts: "8 parts", cm: 24, prix: "19,90 €" },
+        { parts: "10-12 parts", cm: 28, prix: "25,90 €" },
+      ];
+      const X = [30, 640, 1290], BAS = 612;
+      document.getElementById("cols").innerHTML = FORMATS.map((f, i) => {
+        const w = Math.round(f.cm * 19.6), h = Math.round((w * 711) / 960);
+        return '<div class="col" id="col' + i + '" style="left:' + X[i] + 'px">' +
+          '<img class="gal" id="g' + i + '" src="assets/img/galette-3.png" alt="" style="left:' + (300 - w / 2) + "px;top:" + (BAS - h) + "px;width:" + w + 'px" />' +
+          '<div class="abs c parts" id="pa' + i + '">' + f.parts + "</div>" +
+          '<div class="abs c cm slab it cuivre" id="cm' + i + '">' + f.cm + " cm</div>" +
+          '<div class="ovale prix" id="px' + i + '"><span>' + f.prix + "</span></div></div>";
+      }).join("");
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const entre = (s, from, to, t) => tl.fromTo(s, { autoAlpha: 0, ...from }, { autoAlpha: 1, ...to }, t);
+      const gauche = { x: 0, duration: 0.45, ease: "power3.out" };
+      const pop = (r) => ({ scale: 1, rotation: r, duration: 0.45, ease: "back.out(1.9)" });
+      const sort = (s, t) => tl.to(s, { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, t);
+
+      // ── 0 → 2.7 ouverture
+      entre("#s1-t1", { x: -120 }, gauche, 0.15);
+      entre("#s1-t2", { x: -120 }, gauche, 0.3);
+      entre("#s1-g", { scale: 0.5, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.5)" }, 0.3);
+      entre("#s1-t3", { y: 40 }, { y: 0, duration: 0.4, ease: "power3.out" }, 0.75);
+      entre("#legal", {}, { autoAlpha: 0.85, duration: 0.3 }, 0.9);
+      sort("#s1", 2.5);
+
+      // ── 2.7 → 8.6 frangipane : un format après l'autre
+      tl.fromTo("#tete", { y: -250 }, { y: 0, duration: 0.45, ease: "power3.out" }, 2.65);
+      entre("#s2-h", { x: -60 }, gauche, 2.9);
+      FORMATS.forEach((f, i) => {
+        const t = 3.05 + i * 1.05;
+        entre("#g" + i, { y: -260, scale: 0.8 }, { y: 0, scale: 1, duration: 0.55, ease: "back.out(1.3)" }, t);
+        entre("#pa" + i, { y: 40 }, { y: 0, duration: 0.35, ease: "power3.out" }, t + 0.25);
+        entre("#cm" + i, { y: 30 }, { y: 0, duration: 0.3, ease: "power3.out" }, t + 0.35);
+        entre("#px" + i, { scale: 0.3, rotation: -14 }, pop(-4), t + 0.45);
+        tl.to("#px" + i, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.6 + i * 0.3);
+      });
+      sort("#s2", 8.45);
+
+      // ── 8.7 → 12.4 pommes / Nutella : 4 parts seulement
+      entre("#s3-h", { x: -60 }, gauche, 8.75);
+      entre("#s3-g1", { x: -300 }, { x: 0, duration: 0.55, ease: "power3.out" }, 8.8);
+      entre("#s3-n1", { y: 40 }, { y: 0, duration: 0.35, ease: "power3.out" }, 9.05);
+      entre("#s3-ou", { scale: 0.4 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 9.2);
+      entre("#s3-g2", { x: 300 }, { x: 0, duration: 0.55, ease: "power3.out" }, 9.1);
+      entre("#s3-n2", { y: 40 }, { y: 0, duration: 0.35, ease: "power3.out" }, 9.35);
+      entre("#s3-pill", { scale: 0.5, rotation: 0 }, pop(-2), 9.8);
+      entre("#s3-prix", { scale: 0.3, rotation: -14 }, pop(-4), 10.15);
+      tl.to("#s3-pill", { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.2);
+      sort("#s3", 11.85);
+      tl.to("#tete", { y: -250, duration: 0.35, ease: "power2.in" }, 11.85);
+
+      // ── 12.5 → 14.6 carte de fin, puis retour au fond nu pour la boucle
+      entre("#s4-l", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 12.15);
+      entre("#s4-t", { y: 50 }, { y: 0, duration: 0.4, ease: "power3.out" }, 12.2);
+      entre("#s4-p", { scale: 0.7 }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 12.3);
+      entre("#s4-b", { y: 30 }, { y: 0, duration: 0.35, ease: "power3.out" }, 12.4);
+      sort(["#s4", "#legal"], 14.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
