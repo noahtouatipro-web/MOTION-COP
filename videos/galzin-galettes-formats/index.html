@@ -99,7 +99,7 @@
         <div id="s3-n1" class="abs c nom" style="left: 130px">Pommes</div>
         <div id="s3-ou" class="abs c slab it cuivre">ou</div>
         <div id="s3-n2" class="abs c nom" style="left: 1030px">Nutella</div>
-        <div id="s3-pill" class="abs pill">Uniquement en 4 parts</div>
+        <div id="s3-pill" class="abs pill">Uniquement en 4-6 parts</div>
         <div id="s3-prix" class="ovale"><span>17,90 €</span></div>
       </div>
 
@@ -115,7 +115,7 @@
     <script>
       // ── CONTENU — à modifier ici
       const FORMATS = [
-        { parts: "4 parts", cm: 20, prix: "17,90 €" },
+        { parts: "4-6 parts", cm: 20, prix: "17,90 €" },
         { parts: "8 parts", cm: 24, prix: "19,90 €" },
         { parts: "10-12 parts", cm: 28, prix: "25,90 €" },
       ];
@@ -157,7 +157,7 @@
       });
       sort("#s2", 8.45);
 
-      // ── 8.7 → 12.4 pommes / Nutella : 4 parts seulement
+      // ── 8.7 → 12.4 pommes / Nutella : 4-6 parts seulement
       entre("#s3-h", { x: -60 }, gauche, 8.75);
       entre("#s3-g1", { x: -300 }, { x: 0, duration: 0.55, ease: "power3.out" }, 8.8);
       entre("#s3-n1", { y: 40 }, { y: 0, duration: 0.35, ease: "power3.out" }, 9.05);
