@@ -1,0 +1,7 @@
+# Dépôt public : la bande son (Hatikva, droits inconnus) et tout ce qui la contient restent hors de Git
+audio/bande-son-originale.mp3
+audio/*.wav
+# Reconstruits par telecharger.py et monter.py
+medias/
+tmp/
+renders/
